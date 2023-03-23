@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+      <!-- Favicons -->
+<link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+<!-- Vendor CSS Files -->
+
+{% comment %} <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"> {% endcomment %}
+
+<link href="/static/vendor/icons/css/boxicons.min.css" rel="stylesheet">
+<link href="/static/vendor/swiper/css/swiper-bundle.min.css" rel="stylesheet">
+
+<!-- Template Main CSS File -->
+<link href="/static/css/home.css" rel="stylesheet">
+</head>
+<body>
+    
+  <!-- ======= Header ======= -->
+<header class="header" id="header">
+  <nav class="nav container">
+    <a href="" class="nav__logo">ClaimCrypto</a>
+
+    <div class="nav__menu" id="nav-menu">
+      <ul class="nav__list grid">
+        <li class="nav__item">
+          <a href="#home" class="nav__link">
+            <i class='bx bxs-home-heart nav__icon'></i> Home
+          </a>
+        </li>
+        <li class="nav__item">
+          <a href="#stats" class="nav__link">
+            <i class='bx bxs-bar-chart-square nav__icon'></i> Stats
+          </a>
+        </li>
+        <li class="nav__item">
+          <a href="features" class="nav__link">
+            <i class='bx bxs-widget nav__icon'></i> Features
+          </a>
+        </li>
+        <li class="nav__item">
+          <a href="payment-proofs" class="nav__link">
+            <i class='bx bxs-dollar-circle nav__icon'></i> Payment Proofs
+          </a>
+        </li>
+        <li class="nav__item">
+          <a href="withdrawal-options" class="nav__link">
+            <i class='bx bxs-wallet nav__icon'></i> Withdrawal Options
+          </a>
+        </li>
+        <li class="nav__item">
+          <a href="contact-us" class="nav__link">
+            <i class='bx bxs-conversation nav__icon'></i> Contact Us
+          </a>
+        </li>
+      </ul>
+      <i class='bx bx-x nav__close' id="nav-close"></i>
+    </div>
+    <div class="nav__btns">
+      <div class="nav__toggle" id="nav-toggle">
+        <i class='bx bxs-grid-alt'></i>
+      </div>
+    </div>
+  </nav>
+</header>
+<!-- End Header -->
+
+<!-- ======= Main ======= -->
+<main class="main">
+<!-- ======= Home ======= -->
+<section class="home section" id="home">
+  <div class="home__container container grid">
+    <div class="home__content grid">
+      <div class="home__img">
+        <img src="/static/img/hero.png" >        
+      </div>
+
+      <div class="home__data">
+        <h1 class="home__title">Welcome to ClaimCrypto</h1>
+        <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
+        <div class="home__buttons">
+          <a href="#" class="button button--ghost button--flex">Login
+            <i class='bx bx-log-in-circle button__icon'></i>
+          </a>
+          <a href="" class="button button--flex">Register
+            <i class='bx bx-user-plus button__icon'></i>
+          </a>
+        </div>
+      </div>
+    </div>      
+    <div class="home__scroll">
+      <a href="" class="home__scroll-button button--flex">
+        <i class='bx bx-mouse home__scroll-mouse'></i>
+        <span class="home__scroll-name">Scroll Down</span>
+        <i class='bx bx-down-arrow-alt home__scroll-arrow'></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======= Stats ======= -->
+
+<section class="stats section" id="stats">
+  <h2 class="section__title">Statistics</h2>
+  <div class="stats__container container grid">
+    <img src="/static/img/statsimg.jpg" alt="" class="stats__img">
+  
+  <div class="stats__data">
+    <div class="stats__info">
+      <div class="stats__box">
+        <i class='bx bx-wink-smile stats__icon'></i>
+        <h3 class="stats__count">585</h3>
+        <span class="stats__title">Happy Users</span>
+      </div>
+      <div class="stats__box">
+        <i class='bx bxl-bitcoin stats__icon'></i>
+        <h3 class="stats__count">125455</h3>
+        <span class="stats__title">Coins Earned</span>
+      </div>
+      <div class="stats__box">
+        <i class='bx bx-download stats__icon'></i>
+        <h3 class="stats__count">215</h3>
+        <span class="stats__title">Withdrawals</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</section>
+
+<!-- ======= Features ======= -->
+
+<section class="features section" id="features">
+  <h2 class="section__title">Features</h2>
+  <div class="features__container container grid">
+
+    {% comment %} feature 1 {% endcomment %}
+    <div class="features__content">
+      <div>
+        <i class='bx bxs-gift features__icon'></i>
+        <h3 class="features__title">Faucet</h3>
+      </div>
+    
+
+      <span class="button button--flex button--small button--link features__button">
+        view more
+        <i class='bx bx-right-arrow-alt button__icon'></i>  
+      </span>
+    </div>
+    <div class="features__modal">
+      <div class="features__modal-content">
+        <h4 class="features__modal-title">Faucet</h4>
+        <i class='bx bx-x-circle features__modal-close'></i>
+        <p>Earn litecoin in every 1 minutes</p>
+      </div>
+    </div>
+    {% comment %} feature 2 {% endcomment %}
+    <div class="features__content">
+      <div>
+        <i class='bx bxs-gift features__icon'></i>
+        <h3 class="features__title">Faucet</h3>
+      </div>
+    
+
+      <span class="button button--flex button--small button--link features__button">
+        view more
+        <i class='bx bx-right-arrow-alt button__icon'></i>  
+      </span>
+    </div>
+    <div class="features__modal">
+      <div class="features__modal-content">
+        <h4 class="features__modal-title">Faucet</h4>
+        <i class='bx bx-x-circle features__modal-close'></i>
+        <p>Earn litecoin in every 1 minutes</p>
+      </div>
+    </div>
+    {% comment %} feature 3 {% endcomment %}
+    <div class="features__content">
+      <div>
+        <i class='bx bxs-gift features__icon'></i>
+        <h3 class="features__title">Faucet</h3>
+      </div>
+    
+
+      <span class="button button--flex button--small button--link features__button">
+        view more
+        <i class='bx bx-right-arrow-alt button__icon'></i>  
+      </span>
+    </div>
+    <div class="features__modal">
+      <div class="features__modal-content">
+        <h4 class="features__modal-title">Faucet</h4>
+        <i class='bx bx-x-circle features__modal-close'></i>
+        <p>Earn litecoin in every 1 minutes</p>
+      </div>
+    </div>
+    {% comment %} feature 4 {% endcomment %}
+    <div class="features__content">
+      <div>
+        <i class='bx bxs-gift features__icon'></i>
+        <h3 class="features__title">Faucet</h3>
+      </div>
+    
+
+      <span class="button button--flex button--small button--link features__button">
+        view more
+        <i class='bx bx-right-arrow-alt button__icon'></i>  
+      </span>
+    </div>
+    <div class="features__modal">
+      <div class="features__modal-content">
+        <h4 class="features__modal-title">Faucet</h4>
+        <i class='bx bx-x-circle features__modal-close'></i>
+        <p>Earn litecoin in every 1 minutes</p>
+      </div>
+    </div>
+    {% comment %} feature 5 {% endcomment %}
+    <div class="features__content">
+      <div>
+        <i class='bx bxs-gift features__icon'></i>
+        <h3 class="features__title">Faucet</h3>
+      </div>
+    
+
+      <span class="button button--flex button--small button--link features__button">
+        view more
+        <i class='bx bx-right-arrow-alt button__icon'></i>  
+      </span>
+    </div>
+    <div class="features__modal">
+      <div class="features__modal-content">
+        <h4 class="features__modal-title">Faucet</h4>
+        <i class='bx bx-x-circle features__modal-close'></i>
+        <p>Earn litecoin in every 1 minutes</p>
+      </div>
+    </div>
+    {% comment %} feature 6 {% endcomment %}
+    <div class="features__content">
+      <div>
+        <i class='bx bxs-gift features__icon'></i>
+        <h3 class="features__title">Faucet</h3>
+      </div>
+    
+
+      <span class="button button--flex button--small button--link features__button">
+        view more
+        <i class='bx bx-right-arrow-alt button__icon'></i>  
+      </span>
+    </div>
+    <div class="features__modal">
+      <div class="features__modal-content">
+        <h4 class="features__modal-title">Faucet</h4>
+        <i class='bx bx-x-circle features__modal-close'></i>
+        <p>Earn litecoin in every 1 minutes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= Withdrawal Options ======= -->
+<section class="withdrawal-options section">
+  <h2 class="section__title">Withdrawal Options</h2>
+  <div class="wo__container container swiper">
+    <div class="slide-content">
+      <div class="card-wrapper swiper-wrapper">
+
+      
+        {% comment %} options swiper {% endcomment %}
+        <div class="wo__card swiper-slide">
+          <div class="wo__img-content">
+            <span class="wo__overlay">
+
+            </span>
+            <div class="wo__card-img">
+              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+            </div>
+          </div>
+          <div class="wo__card-title">
+            <h2 class="wo__currency-name">Litecoin</h2>
+          </div>
+        </div>
+        {% comment %} options swiper {% endcomment %}
+        <div class="wo__card swiper-slide">
+          <div class="wo__img-content">
+            <span class="wo__overlay">
+
+            </span>
+            <div class="wo__card-img">
+              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+            </div>
+          </div>
+          <div class="wo__card-title">
+            <h2 class="wo__currency-name">Litecoin</h2>
+          </div>
+        </div>
+        {% comment %} options swiper {% endcomment %}
+        <div class="wo__card swiper-slide">
+          <div class="wo__img-content">
+            <span class="wo__overlay">
+
+            </span>
+            <div class="wo__card-img">
+              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+            </div>
+          </div>
+          <div class="wo__card-title">
+            <h2 class="wo__currency-name">Litecoin</h2>
+          </div>
+        </div>
+        {% comment %} options swiper {% endcomment %}
+        <div class="wo__card swiper-slide">
+          <div class="wo__img-content">
+            <span class="wo__overlay">
+
+            </span>
+            <div class="wo__card-img">
+              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+            </div>
+          </div>
+          <div class="wo__card-title">
+            <h2 class="wo__currency-name">Litecoin</h2>
+          </div>
+        </div>
+        {% comment %} options swiper {% endcomment %}
+        <div class="wo__card swiper-slide">
+          <div class="wo__img-content">
+            <span class="wo__overlay">
+
+            </span>
+            <div class="wo__card-img">
+              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+            </div>
+          </div>
+          <div class="wo__card-title">
+            <h2 class="wo__currency-name">Litecoin</h2>
+          </div>
+        </div>
+        {% comment %} options swiper {% endcomment %}
+        <div class="wo__card swiper-slide">
+          <div class="wo__img-content">
+            <span class="wo__overlay">
+
+            </span>
+            <div class="wo__card-img">
+              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+            </div>
+          </div>
+          <div class="wo__card-title">
+            <h2 class="wo__currency-name">Litecoin</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+<!-- ======= Main ======= -->
+<!-- ======= Main ======= -->
+<!-- ======= Main ======= -->
+</main>
+
+
+
+
+<!-- End Main -->
+
+
+
+
+
+
+<!-- End Heade -->
+  
+  <script src="/static/vendor/swiper/js/swiper-bundle.min.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>
