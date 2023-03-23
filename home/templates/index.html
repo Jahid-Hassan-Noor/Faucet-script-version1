@@ -31,7 +31,7 @@
     <div class="nav__menu" id="nav-menu">
       <ul class="nav__list grid">
         <li class="nav__item">
-          <a href="#home" class="nav__link">
+          <a href="#home" class="nav__link active-link">
             <i class='bx bxs-home-heart nav__icon'></i> Home
           </a>
         </li>
@@ -41,22 +41,22 @@
           </a>
         </li>
         <li class="nav__item">
-          <a href="features" class="nav__link">
+          <a href="#features" class="nav__link">
             <i class='bx bxs-widget nav__icon'></i> Features
           </a>
         </li>
         <li class="nav__item">
-          <a href="payment-proofs" class="nav__link">
+          <a href="#payment-proofs" class="nav__link">
             <i class='bx bxs-dollar-circle nav__icon'></i> Payment Proofs
           </a>
         </li>
         <li class="nav__item">
-          <a href="withdrawal-options" class="nav__link">
+          <a href="#withdrawal-options" class="nav__link">
             <i class='bx bxs-wallet nav__icon'></i> Withdrawal Options
           </a>
         </li>
         <li class="nav__item">
-          <a href="contact-us" class="nav__link">
+          <a href="#contact-us" class="nav__link">
             <i class='bx bxs-conversation nav__icon'></i> Contact Us
           </a>
         </li>
@@ -86,10 +86,10 @@
         <h1 class="home__title">Welcome to ClaimCrypto</h1>
         <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
         <div class="home__buttons">
-          <a href="#" class="button button--ghost button--flex">Login
+          <a href="#" class="button button--login button--flex">Login
             <i class='bx bx-log-in-circle button__icon'></i>
           </a>
-          <a href="" class="button button--flex">Register
+          <a href="" class="button button--flex button--register">Register
             <i class='bx bx-user-plus button__icon'></i>
           </a>
         </div>
@@ -265,8 +265,29 @@
   </div>
 </section>
 
+<!-- ======= Support ======= -->
+<section class="support section">
+  <div class="support__bg">
+    <div class="support__container container grid">
+      <div class="support__data">
+        <h2 class="support__title">24/7 Support Available</h2>
+        <p class="support__description">
+          If you are facing any problems plz join our Telegram group for 24/7 support and other discussion. You can also get updates via telegram.
+        </p>
+        <a href="#telegram-group-link" class="button button--flex button--white">
+          Join Telegram group
+          <i class='bx bxl-telegram support__icon button__icon'></i>
+        </a>
+      </div>
+      <img src="/static/img/support.svg" alt="" class="support__img">
+    </div>
+  </div>
+</section>
+
+<!-- ======= Payment Proofs ======= -->
+
 <!-- ======= Withdrawal Options ======= -->
-<section class="withdrawal-options section">
+<section class="withdrawal-options section" id="withdrawal-options">
   <h2 class="section__title">Withdrawal Options</h2>
   <div class="wo__container container swiper">
     <div class="slide-content">
@@ -359,14 +380,49 @@
         </div>
       </div>
     </div>
-    <div class="swiper-button-next"></div>
-    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next swiper__nav-btn"></div>
+    <div class="swiper-button-prev swiper__nav-btn"></div>
     <div class="swiper-pagination"></div>
   </div>
 </section>
-<!-- ======= Main ======= -->
-<!-- ======= Main ======= -->
-<!-- ======= Main ======= -->
+
+<!-- ======= Contact Us ======= -->
+
+
+<!-- ======= Footer ======= -->
+<section class="footer">
+  <div class="footer__bg">
+    <div class="footer__container container grid">
+      <div>
+        <h1 class="footer__title">ClaimCrypto</h1>
+        <span class="footer__subtitle">Earn free Crypto Currencies</span>
+      </div>
+
+      <ul class="footer__links">
+        <li>
+          <a href="#stats" class="footer__link">Statistics</a>
+        </li>
+
+        <li>
+          <a href="#features" class="footer__link">Features</a>
+        </li>
+
+        <li>
+          <a href="#withdrawal-options" class="footer__link">Withdrawal Options</a>
+        </li>
+      </ul>
+
+      <div class="footer__socials">
+        <a href="#telegram" target="_blank" class="footer__social">
+          <i class='bx bxl-telegram'></i>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer__copyright">&#169; ClaimCrypto. All right reserved</p>
+  </div>
+</section>
+
 </main>
 
 

@@ -239,10 +239,14 @@ img {
 }
 
 /* Active link */
-
+.active-link{
+  color: var(--first-color);
+}
 
 /* Change background header */
-
+.scroll-header{
+  box-shadow: 0 -1px 4px rgba(0, 0, 0, .15);
+}
 
 /*==================== HOME ====================*/
 .home__container{
@@ -322,11 +326,31 @@ img {
   background-color: var(--first-color-alt);
   color: var(--body-color);
 }
-.button--ghost{
+.button--login{
   background-color: transparent;
   border: 2px solid var(--first-color);
   color: var(--first-color);
+  box-shadow: 0 5px 8px rgba(0, 0, 0, .15);
 }
+
+.button--white{
+  background-color: #fff;
+  color: var(--first-color);
+}
+
+.button--white:hover{
+  background-color: var(--first-color-alt);
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .15);
+}
+.button--register:hover{
+  background-color: #fff;
+  color: var(--first-color-alt);
+  border: 2px solid var(--first-color-alt);
+  box-shadow: 0 5px 8px rgba(0, 0, 0, .15);
+}
+
 
 .button__icon{
   font-size: 1.25rem;
@@ -489,21 +513,39 @@ img {
 /*==================== PORTFOLIO ====================*/
 
 
-/*==================== PROJECT IN MIND ====================*/
-
-
-/*==================== Withdrawal Options ====================*/
-
-.wo__container{
-  max-width: 1080px;
-  width: 100%;
-  padding: 40px 0;
+/*==================== Support section ====================*/
+.support{
+  text-align: center;
 }
 
+.support__bg{
+  background-color: var(--first-color-second);
+  margin-bottom: var(--mb-0-75);
+}
+
+.support__description{
+  margin-bottom: var(--mb-1-5);
+}
+
+.support__title,
+.support__description{
+  color: #fff;
+}
+
+.support__img{
+  width: 232px;
+  justify-self: center;
+}
+/*==================== Withdrawal Options ====================*/
+
+/* .wo__container{
+  width: 90%;
+  padding: 40px 0;
+} */
+
 .wo__card{
-  /* width: 200px; */
   border-radius: 25px;
-  background-color: var(--slide-card-color);
+  background-color: var(--stats-box-color);
 }
 
 .wo__img-content,
@@ -518,9 +560,6 @@ img {
   position: relative;
   row-gap: 5px;
 }
-.slide-content{
-  margin: 0 40px;
-}
 
 .wo__overlay{
   position: absolute;
@@ -529,23 +568,7 @@ img {
   height: 100%;
   width: 100%;
   background-color: var(--first-color);
-  border-radius: 25px 25px 0 25px;
-}
-
-.wo__overlay::before,
-.wo__overlay::after{
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: -40px;
-  height: 40px;
-  width: 40px;
-  background-color: var(--first-color);
-}
-
-.wo__overlay::after{
-  border-radius: 0 25px 0 0;
-  background-color: var(--stats-box-color);
+  border-radius: 25px;
 }
 
 .wo__card-img{
@@ -576,12 +599,76 @@ img {
   overflow: hidden;
   border-radius: 25px;
 }
+
+.swiper-button-next{
+  right: 0;
+}
+
+.swiper-button-prev{
+  left:0;
+}
+
+@media screen and (max-width: 768px) {
+  .slide-content{
+    margin: 0 15px;
+  }
+  .swiper__nav-btn{
+    display: none;
+  }
+}
 /*==================== CONTACT ME ====================*/
 
 
 /*==================== FOOTER ====================*/
+.footer{
+  padding-top: 2rem;
+}
 
+.footer__container{
+  row-gap: 3.5rem;
+}
 
+.footer__bg{
+  background-color: var(--first-color-second);
+  margin-bottom: var(--mb-0-25);
+}
+
+.footer__subtitle{
+  font-size: var(--small-font-size);
+}
+
+.footer__links{
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.5rem;
+}
+
+.footer__link:hover{
+  color: var(--first-color-lighter);
+}
+
+.footer__social{
+  font-size: 1.25rem;
+  margin-right: var(--mb-1-5);
+}
+
+.footer__social:hover{
+  color: var(--first-color-lighter);
+}
+
+.footer__copyright{
+  font-size: var(--smaller-font-size);
+  text-align: center;
+  color: var(--text-color-light);
+  margin-top: var(--mb-3);
+}
+
+.footer__title,
+.footer__subtitle,
+.footer__link,
+.footer__social{
+  color: #fff;
+}
 /*========== SCROLL UP ==========*/
 
 
