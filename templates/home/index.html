@@ -26,7 +26,7 @@
   <!-- ======= Header ======= -->
 <header class="header" id="header">
   <nav class="nav container">
-    <a href="" class="nav__logo">ClaimCrypto</a>
+    <a href="#" class="nav__logo">ClaimCrypto</a>
 
     <div class="nav__menu" id="nav-menu">
       <ul class="nav__list grid">
@@ -64,6 +64,8 @@
       <i class='bx bx-x nav__close' id="nav-close"></i>
     </div>
     <div class="nav__btns">
+      {% comment %} Change theme button {% endcomment %}
+      <i class='bx bxs-moon change-theme' id="theme-button"></i>
       <div class="nav__toggle" id="nav-toggle">
         <i class='bx bxs-grid-alt'></i>
       </div>
@@ -78,12 +80,19 @@
 <section class="home section" id="home">
   <div class="home__container container grid">
     <div class="home__content grid">
+      <div class="home__features-box">
+        <div class="home_features">
+          <a href="#support" class="home__features-icon">
+            <i class='bx bx-support'></i>
+          </a>
+        </div>
+      </div>
       <div class="home__img">
-        <img src="/static/img/hero.png" >        
+        <img src="/static/img/hero-img.png" class="animated" >        
       </div>
 
       <div class="home__data">
-        <h1 class="home__title">Welcome to ClaimCrypto</h1>
+        <h2 class="home__title">Welcome to<br>ClaimCrypto</h2>
         <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
         <div class="home__buttons">
           <a href="#" class="button button--login button--flex">Login
@@ -96,7 +105,7 @@
       </div>
     </div>      
     <div class="home__scroll">
-      <a href="" class="home__scroll-button button--flex">
+      <a href="#stats" class="home__scroll-button button--flex">
         <i class='bx bx-mouse home__scroll-mouse'></i>
         <span class="home__scroll-name">Scroll Down</span>
         <i class='bx bx-down-arrow-alt home__scroll-arrow'></i>
@@ -111,27 +120,27 @@
 <section class="stats section" id="stats">
   <h2 class="section__title">Statistics</h2>
   <div class="stats__container container grid">
-    <img src="/static/img/statsimg.jpg" alt="" class="stats__img">
+    <img src="/static/img/stats.jpg" alt="" class="stats__img">
   
-  <div class="stats__data">
-    <div class="stats__info">
-      <div class="stats__box">
-        <i class='bx bx-wink-smile stats__icon'></i>
-        <h3 class="stats__count">585</h3>
-        <span class="stats__title">Happy Users</span>
-      </div>
-      <div class="stats__box">
-        <i class='bx bxl-bitcoin stats__icon'></i>
-        <h3 class="stats__count">125455</h3>
-        <span class="stats__title">Coins Earned</span>
-      </div>
-      <div class="stats__box">
-        <i class='bx bx-download stats__icon'></i>
-        <h3 class="stats__count">215</h3>
-        <span class="stats__title">Withdrawals</span>
+    <div class="stats__data">
+      <div class="stats__info">
+        <div class="stats__box">
+          <i class='bx bx-wink-smile stats__icon'></i>
+          <h3 class="stats__count">585</h3>
+          <span class="stats__title">Happy Users</span>
+        </div>
+        <div class="stats__box">
+          <i class='bx bxl-bitcoin stats__icon'></i>
+          <h3 class="stats__count">125455</h3>
+          <span class="stats__title">Coins Earned</span>
+        </div>
+        <div class="stats__box">
+          <i class='bx bx-download stats__icon'></i>
+          <h3 class="stats__count">215</h3>
+          <span class="stats__title">Withdrawals</span>
+        </div>
       </div>
     </div>
-  </div>
   </div>
 
 </section>
@@ -265,31 +274,109 @@
   </div>
 </section>
 
-<!-- ======= Support ======= -->
-<section class="support section">
-  <div class="support__bg">
-    <div class="support__container container grid">
-      <div class="support__data">
-        <h2 class="support__title">24/7 Support Available</h2>
-        <p class="support__description">
-          If you are facing any problems plz join our Telegram group for 24/7 support and other discussion. You can also get updates via telegram.
-        </p>
-        <a href="#telegram-group-link" class="button button--flex button--white">
-          Join Telegram group
-          <i class='bx bxl-telegram support__icon button__icon'></i>
-        </a>
-      </div>
-      <img src="/static/img/support.svg" alt="" class="support__img">
-    </div>
-  </div>
-</section>
-
 <!-- ======= Payment Proofs ======= -->
+
+<section class="payment-proofs section" id="payment-proofs">
+  <h2 class="section__title">Payment Proofs</h2>
+  <div class="pp__table container ">   
+    <div class="table__header">
+      <h1>Last 15 Withdrawals</h1>
+    </div>
+    <div class="table__body">
+      <table>
+          <thead>
+              <tr>
+                  <th> Sr. No. </th>
+                  <th> UserID </th>
+                  <th> Amount </th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td> 1 </td>
+                  <td> ZinzuChanLee585@gmail.com </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 2 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 3 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 4 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 5 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 6 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 7 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 8 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 9 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 10 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 11 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 12 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 13 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 14 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+              <tr>
+                  <td> 15 </td>
+                  <td> Zinzu Chan Lee </td>
+                  <td> <strong> $128.90 </strong></td>                        
+              </tr>
+          </tbody>
+      </table>
+    </div>
+  </div> 
+</section>
 
 <!-- ======= Withdrawal Options ======= -->
 <section class="withdrawal-options section" id="withdrawal-options">
   <h2 class="section__title">Withdrawal Options</h2>
-  <div class="wo__container container swiper">
+  <div class="wo__container container grid swiper">
     <div class="slide-content">
       <div class="card-wrapper swiper-wrapper">
 
@@ -386,6 +473,27 @@
   </div>
 </section>
 
+<!-- ======= Support ======= -->
+<section class="support section" id="support">
+  <div class="support__bg">
+    <div class="support__container container grid">
+      <div class="support__data">
+        <h2 class="support__title">24/7 Support Available</h2>
+        <p class="support__description">
+          If you are facing any problems plz join our Telegram group for 24/7 support and other discussion. You can also get updates via telegram.
+        </p>
+        <a href="#telegram-group-link" class="button button--flex button--white">
+          Join Telegram group
+          <i class='bx bxl-telegram support__icon button__icon'></i>
+        </a>
+      </div>
+      <img src="/static/img/support.svg" alt="" class="support__img">
+    </div>
+  </div>
+</section>
+
+
+
 <!-- ======= Contact Us ======= -->
 
 
@@ -425,15 +533,13 @@
 
 </main>
 
-
-
-
 <!-- End Main -->
 
 
-
-
-
+<!-- ======= Scroll top ======= -->
+<a href="#" class="scrollup" id="scroll-up">
+  <i class='bx bx-up-arrow-alt scrollup__icon'></i>
+</a>
 
 <!-- End Heade -->
   
