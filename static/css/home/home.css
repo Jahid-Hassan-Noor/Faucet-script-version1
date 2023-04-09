@@ -211,6 +211,12 @@ img {
 }
 
 @media screen and (max-width: 767px) {
+  
+  .nav{
+    margin-bottom: 15px;
+    align-items: center;
+  }
+
   .nav__menu{
     position: fixed;
     bottom: -100%;
@@ -501,7 +507,7 @@ img {
 }
 
 
-/*==================== SERVICES ====================*/
+/*==================== Features ====================*/
 .features__container{
   gap: 1.5rem;
   grid-template-columns: repeat(2, 1fr);

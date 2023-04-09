@@ -12,15 +12,17 @@
 <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
 
 <!-- Vendor CSS Files -->
-
-{% comment %} <link href="/static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"> {% endcomment %}
-
 <link href="/static/vendor/icons/css/boxicons.min.css" rel="stylesheet">
 <link href="/static/vendor/swiper/css/swiper-bundle.min.css" rel="stylesheet">
 
 <!-- Template Main CSS File -->
-<link href="/static/css/home.css" rel="stylesheet">
+<link href="/static/css/home/home.css" rel="stylesheet">
+<link href="/static/css/includes/scss/alert/alerts.css" rel="stylesheet">
+
+
 </head>
+
+
 <body>
     
   <!-- ======= Header ======= -->
@@ -93,12 +95,13 @@
 
       <div class="home__data">
         <h2 class="home__title">Welcome to<br>ClaimCrypto</h2>
+        {% include 'includes/alerts.html' %}
         <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
         <div class="home__buttons">
-          <a href="#" class="button button--login button--flex">Login
+          <a href="{% url 'login' %}" class="button button--login button--flex">Login
             <i class='bx bx-log-in-circle button__icon'></i>
           </a>
-          <a href="" class="button button--flex button--register">Register
+          <a href="{% url 'register' %}" class="button button--flex button--register">Register
             <i class='bx bx-user-plus button__icon'></i>
           </a>
         </div>
@@ -544,6 +547,9 @@
 <!-- End Heade -->
   
   <script src="/static/vendor/swiper/js/swiper-bundle.min.js"></script>
-  <script src="/static/js/home.js"></script>
+  <script src="/static/js/home/home.js"></script>
+  <script src="/static/js/includes/alert.js"></script>
+
+
 </body>
 </html>
