@@ -299,9 +299,10 @@ img {
 }
 
 .home__features-box{
-  justify-content: center;
   text-align: center;
-  padding: 0.25rem 0.5rem;
+  height: 3rem;
+  width: 3rem;
+  padding: 3px;
   background-color: var(--stats-box-color);
   border-radius: 25%;
 }
@@ -407,6 +408,18 @@ img {
   background-color: var(--first-color-alt);
   color: var(--body-color);
 }
+
+.button--dashboard{
+  border: 2px solid var(--first-color);
+}
+
+.button--dashboard:hover{
+  background-color: transparent;
+  color: var(--first-color-alt);
+  border: 2px solid var(--first-color-alt);
+  box-shadow: 0 5px 8px rgba(0, 0, 0, .15);
+}
+
 .button--login{
   background-color: transparent;
   border: 2px solid var(--first-color);
@@ -425,10 +438,15 @@ img {
   box-shadow: 0 5px 8px rgba(0, 0, 0, .15);
 }
 
-
 .button__icon{
   font-size: 1.25rem;
   margin-left: var(--mb-0-25);
+  transition: 0.3s;
+}
+
+.button__logged-icon{
+  font-size: 1.25rem;
+  margin-right: var(--mb-0-25);
   transition: 0.3s;
 }
 
@@ -484,6 +502,7 @@ img {
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
   margin-bottom: 2rem;
+  margin-top: 2rem;
 }
 
 .stats__box{

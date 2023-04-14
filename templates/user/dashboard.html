@@ -3,11 +3,17 @@
 {% block title %} Dashboard {% endblock title %}
 
 <!-- Specific CSS goes HERE -->
-{% block stylesheets %}<link rel="stylesheet" href="/static/css/user/dashboard.css">{% endblock stylesheets %}
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
 
 {% block page_name %}Dashboard{% endblock page_name %}
 
 {% block content %}
+
+{% include 'includes/beautyToast.html' %}
 
 <ul class="box-info">
     <li>
@@ -129,4 +135,6 @@
 
 
 <!-- Specific JS goes HERE --> 
-{% block javascripts %}{% endblock javascripts %}
+{% block javascripts %}
+
+{% endblock javascripts %}

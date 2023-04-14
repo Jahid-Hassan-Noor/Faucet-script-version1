@@ -1,0 +1,18 @@
+from django.urls import path
+from manager_app.views import *
+
+
+urlpatterns = [
+    path('manager_dashboard', manager_dashboard , name='manager_dashboard'),
+    path('manager_withdrawals', manager_withdrawals , name='manager_withdrawals'),
+    path('manager_currencies', manager_currencies , name='manager_currencies'),
+    path('manager_faucet', manager_faucet , name='manager_faucet'),
+    path('manager_autofaucet', manager_autofaucet , name='manager_autofaucet'),
+    path('manager_shortlinks', manager_shortlinks , name='manager_shortlinks'),
+    path('manager_offerwall', manager_offerwall , name='manager_offerwall'),
+    path('manager_ptc', manager_ptc , name='manager_ptc'),
+    path('manager_createads', manager_createads , name='manager_createads'),
+    path('manager_manageads', manager_manageads , name='manager_manageads'),
+    path('manager_profile', manager_profile , name='manager_profile'),
+    path('manager_settings', manager_settings , name='manager_settings'),
+]

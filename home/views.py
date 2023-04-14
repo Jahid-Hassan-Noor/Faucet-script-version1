@@ -1,48 +1,37 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib import messages
-from django.contrib.auth import authenticate, login as auth_login, logout
-from django.http import HttpResponseRedirect
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseRedirect, HttpResponse
+from .models import Profile
 
 # Create your views here.
+
 
 def home(request):
     return render(request , "home/index.html")
 
 
-def login(request):
-    # sourcery skip: hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, use-named-expression
-    
-    if  request.method == 'POST':
-        log_email = request.POST.get('log_email')
-        log_pass = request.POST.get('log_pass')
+def error404(request, exception):
+    return render(request , "home/error_pages/error404.html")
 
-        log_user = User.objects.filter(email = log_email)
+def error500(request):
+    return render(request , "home/error_pages/error500.html")
 
-        if not log_user.exists():
-            messages.error(request, "Account not Found.")
-            return HttpResponseRedirect(request.path_info)
-        
-        else:
-            log_user = authenticate(email = log_email, password = log_pass)
-            
-
-            if log_user:
-
-                auth_login(request, log_user)
-                messages.success(request, "Logged in successfully.")
-                return redirect('home')
-
-            messages.error(request, "Invalid Credentials, Please try again.")
-            return HttpResponseRedirect(request.path_info)
-        
-
-    return render(request , "home/login.html")
+def error403(request, exception):
+    return render(request , "home/error_pages/error403.html")
 
 
 def register(request):
 
-    if  request.method == 'POST':
+    if request.user.is_authenticated:
+        if request.user.is_staff:
+            return redirect('manager_dashboard')
+        else:
+            return redirect('dashboard')
+        
+    elif request.method == 'POST':
         first_name = request.POST.get('fname')
         last_name = request.POST.get('lname')
         username = request.POST.get('username')
@@ -81,19 +70,73 @@ def register(request):
                 return HttpResponseRedirect(request.path_info)
 
                 #Create the User
-            myuser = User.objects.create_user(first_name = first_name, last_name = last_name, username = username, email = email, )
+            myuser = User.objects.create_user(first_name = first_name, last_name = last_name, username = username, email = email )
             myuser.set_password(pass1)
             myuser.save()
-            messages.success(request, "Your account has been created.")
-            return redirect('account_activation')
+            messages.success(request, "Your account has been created. Please go to your email inbox and activate your account.")
+            return redirect('home')
 
+    else:
     
-    return render(request , "home/register.html")
+        return render(request , "home/register.html")
    
+def login(request):
+    # sourcery skip: assign-if-exp, extract-duplicate-method, extract-method, hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, remove-unnecessary-else, swap-if-else-branches, use-named-expression
+    if request.user.is_authenticated:
+        if request.user.is_staff:
+            return redirect('manager_dashboard')
+        else:
+            return redirect('dashboard')
+        
+    elif request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
 
-def account_activation(request):
-    return render(request , "home/account_activation.html")
 
+        log_user = User.objects.filter(username = username)
+        
+        # Check for errorneous inputs
+
+        if not log_user.exists():
+            messages.error(request, "Account not Found.")
+            return HttpResponseRedirect(request.path_info)
+        
+        if not log_user[0].profile.is_email_verified:
+            messages.warning(request, "Your account is not verified.")
+            return HttpResponseRedirect(request.path_info)
+
+        log_user = authenticate(request, username = username, password = password)
+
+        if log_user is not None:
+            if log_user.is_staff:
+                auth_login(request, log_user)
+                messages.success(request, "Logged in successfully, Admin.")
+                return redirect('manager_dashboard')
+
+            else:
+                auth_login(request, log_user)
+                messages.success(request, "Logged in successfully.")
+                return redirect('dashboard')
+
+        else:
+            messages.error(request, "Invalid Credentials, Please try again.")
+            return HttpResponseRedirect(request.path_info)
+        
+    else:
+        return render(request , "home/login.html")
+    
+def activate_email(request , email_token):
+    try:
+        user = Profile.objects.get(email_token = email_token)
+        user.is_email_verified = True
+        user.save()
+        return redirect('/')
+    except Exception as e:
+        return HttpResponse("Invalid token")
     
 
-    
+@login_required(login_url='login')
+def logout(request):
+    auth_logout(request)
+    messages.success(request, "Logged out successfully.")
+    return redirect('home')

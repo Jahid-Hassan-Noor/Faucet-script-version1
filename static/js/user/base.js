@@ -47,16 +47,10 @@ imgProfile.addEventListener('click', function(){
 
 // collapse Profile Dropdown on outside click
 window.addEventListener('click', function (e) {
-	if(e.target !== imgProfile) {
-		if(e.target !== dropdownProfile){
-			if(dropdownProfile.classList.contains('show')){
-				dropdownProfile.classList.remove('show');
-			}
-		}
-	}
+	if (e.target !== imgProfile && e.target !== dropdownProfile && dropdownProfile.classList.contains('show')) {
+       dropdownProfile.classList.remove('show');
+ }
 })
-
-
 
 const searchButton = document.querySelector('#content nav form .form-input button');
 const searchButtonIcon = document.querySelector('#content nav form .form-input button .bx');

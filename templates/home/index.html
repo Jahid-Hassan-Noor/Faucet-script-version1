@@ -14,11 +14,10 @@
 <!-- Vendor CSS Files -->
 <link href="/static/vendor/icons/css/boxicons.min.css" rel="stylesheet">
 <link href="/static/vendor/swiper/css/swiper-bundle.min.css" rel="stylesheet">
+<link href="/static/vendor/aos/aos.css" rel="stylesheet">
 
 <!-- Template Main CSS File -->
 <link href="/static/css/home/home.css" rel="stylesheet">
-<link href="/static/css/includes/scss/alert/alerts.css" rel="stylesheet">
-
 
 </head>
 
@@ -66,7 +65,7 @@
       <i class='bx bx-x nav__close' id="nav-close"></i>
     </div>
     <div class="nav__btns">
-      {% comment %} Change theme button {% endcomment %}
+       <!-- Theme Change Button -->
       <i class='bx bxs-moon change-theme' id="theme-button"></i>
       <div class="nav__toggle" id="nav-toggle">
         <i class='bx bxs-grid-alt'></i>
@@ -76,27 +75,40 @@
 </header>
 <!-- End Header -->
 
+
 <!-- ======= Main ======= -->
 <main class="main">
 <!-- ======= Home ======= -->
 <section class="home section" id="home">
   <div class="home__container container grid">
     <div class="home__content grid">
-      <div class="home__features-box">
+      <div class="home__features-box" data-aos="fade-right">
         <div class="home_features">
           <a href="#support" class="home__features-icon">
             <i class='bx bx-support'></i>
           </a>
         </div>
       </div>
-      <div class="home__img">
+      <div class="home__img" data-aos="fade-left" data-aos-delay="200">
         <img src="/static/img/hero-img.png" class="animated" >        
       </div>
 
-      <div class="home__data">
+      <div class="home__data" data-aos="fade-up" data-aos-delay="400">
         <h2 class="home__title">Welcome to<br>ClaimCrypto</h2>
-        {% include 'includes/alerts.html' %}
+        {% include 'includes/sweetalert.html' %}
         <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
+
+        {% if user.is_authenticated %}
+
+        <div class="home__buttons">
+          <a href="{% url 'dashboard' %}" class="button button--dashboard button--flex">
+            <i class='bx bxs-dashboard button__logged-icon'></i>
+            Go to Dashboard
+          
+          </a>
+        </div>
+
+        {% else %}
         <div class="home__buttons">
           <a href="{% url 'login' %}" class="button button--login button--flex">Login
             <i class='bx bx-log-in-circle button__icon'></i>
@@ -105,9 +117,10 @@
             <i class='bx bx-user-plus button__icon'></i>
           </a>
         </div>
+        {% endif %}
       </div>
     </div>      
-    <div class="home__scroll">
+    <div class="home__scroll" data-aos="zoom-out">
       <a href="#stats" class="home__scroll-button button--flex">
         <i class='bx bx-mouse home__scroll-mouse'></i>
         <span class="home__scroll-name">Scroll Down</span>
@@ -121,11 +134,11 @@
 <!-- ======= Stats ======= -->
 
 <section class="stats section" id="stats">
-  <h2 class="section__title">Statistics</h2>
-  <div class="stats__container container grid">
-    <img src="/static/img/stats.jpg" alt="" class="stats__img">
+  <h2 class="section__title" data-aos="fade-up">Statistics</h2>
+  <div class="stats__container container grid" >
+    <img src="/static/img/stats.jpg" alt="" class="stats__img" data-aos="fade-right">
   
-    <div class="stats__data">
+    <div class="stats__data" data-aos="fade-left">
       <div class="stats__info">
         <div class="stats__box">
           <i class='bx bx-wink-smile stats__icon'></i>
@@ -151,8 +164,8 @@
 <!-- ======= Features ======= -->
 
 <section class="features section" id="features">
-  <h2 class="section__title">Features</h2>
-  <div class="features__container container grid">
+  <h2 class="section__title" data-aos="fade-up">Features</h2>
+  <div class="features__container container grid" data-aos="zoom-in">
 
     {% comment %} feature 1 {% endcomment %}
     <div class="features__content">
@@ -280,8 +293,8 @@
 <!-- ======= Payment Proofs ======= -->
 
 <section class="payment-proofs section" id="payment-proofs">
-  <h2 class="section__title">Payment Proofs</h2>
-  <div class="pp__table container ">   
+  <h2 class="section__title" data-aos="fade-up">Payment Proofs</h2>
+  <div class="pp__table container" data-aos="zoom-in">   
     <div class="table__header">
       <h1>Last 15 Withdrawals</h1>
     </div>
@@ -378,8 +391,8 @@
 
 <!-- ======= Withdrawal Options ======= -->
 <section class="withdrawal-options section" id="withdrawal-options">
-  <h2 class="section__title">Withdrawal Options</h2>
-  <div class="wo__container container grid swiper">
+  <h2 class="section__title" data-aos="fade-up">Withdrawal Options</h2>
+  <div class="wo__container container grid swiper" data-aos="fade-up">
     <div class="slide-content">
       <div class="card-wrapper swiper-wrapper">
 
@@ -478,7 +491,7 @@
 
 <!-- ======= Support ======= -->
 <section class="support section" id="support">
-  <div class="support__bg">
+  <div class="support__bg" data-aos="zoom-in">
     <div class="support__container container grid">
       <div class="support__data">
         <h2 class="support__title">24/7 Support Available</h2>
@@ -548,8 +561,14 @@
   
   <script src="/static/vendor/swiper/js/swiper-bundle.min.js"></script>
   <script src="/static/js/home/home.js"></script>
-  <script src="/static/js/includes/alert.js"></script>
-
+  <script src="/static/vendor/aos/aos.js"></script>
+  <script>
+    AOS.init({
+      offset: 0,
+      duration: 1000,
+      easing: 'ease-in-sine',
+    });
+  </script>
 
 </body>
 </html>

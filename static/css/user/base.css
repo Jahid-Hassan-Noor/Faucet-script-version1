@@ -17,13 +17,15 @@ li {
 :root {
 	--poppins: 'Poppins', sans-serif;
 	--lato: 'Lato', sans-serif;
-
 	--light: #F9F9F9;
+	--light-inverse: #0C0C1E;
 	--blue: #3C91E6;
 	--light-blue: #CFE8FF;
 	--grey: #eee;
+	--grey-inverse: #060714;
 	--dark-grey: #AAAAAA;
 	--dark: #342E37;
+	--dark-inverse: #FBFBFB;
 	--red: #DB504A;
 	--yellow: #FFCE26;
 	--light-yellow: #FFF2C6;
@@ -31,6 +33,7 @@ li {
 	--light-orange: #FFE0D3;
     --side-active: #CFE8FF;
     --theme-change-button: #060714;
+	--beautyToast-progress-color: #CCCCFF;
 	--scroll-bar-color: hsl(250, 12%, 90%);
     --scroll-thumb-color: hsl(250, 12%, 80%);
 }
@@ -41,10 +44,14 @@ html {
 
 body.dark-theme {
 	--light: #0C0C1E;
+	--light-inverse: #F9F9F9;
 	--grey: #060714;
+	--grey-inverse: #eee;
 	--dark: #FBFBFB;
+	--dark-inverse: #342E37;
     --side-active: #eee;
     --theme-change-button: #FBFBFB;
+	--beautyToast-progress-color: #7D3C98;
 	--scroll-bar-color: hsl(250, 12%, 48%);
 	--scroll-thumb-color: hsl(250, 12%, 36%);
 }
