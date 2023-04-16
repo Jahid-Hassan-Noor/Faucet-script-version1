@@ -10,6 +10,9 @@ from core.emails import send_account_activation_email
 
 class Profile(core_model):
     user = models.OneToOneField(User, on_delete=models.CASCADE , related_name="profile")
+    balance = models.FloatField(max_length=20 , default=0, blank=True, null=True)
+    dep_balance = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
+    energy = models.IntegerField(max_length=20 , default=0 , blank=True, null=True)
     is_email_verified = models.BooleanField(default=False)
     email_token = models.CharField(max_length=100 , null=True , blank=True)
 
