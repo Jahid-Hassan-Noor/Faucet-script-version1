@@ -1,140 +1,186 @@
-{% extends "user/base.html" %}
-
-{% block title %} Dashboard {% endblock title %}
+{% extends "user/base.html" %} {% block title %} Dashboard {% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
-<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
-
+<link rel="stylesheet" href="/static/css/user/dashboard.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 {% endblock stylesheets %}
 
-{% block page_name %}Dashboard{% endblock page_name %}
+{% block dashboard_active %}active{% endblock dashboard_active %}
+{% block withdraw_active %}{% endblock withdraw_active %}
+{% block faucet_active %}{% endblock faucet_active %} 
+{% block autofaucet_active %}{% endblock autofaucet_active %} 
+{% block shortlinks_active %}{% endblock shortlinks_active %} 
+{% block offerwall_active %}{% endblock offerwall_active %}
+{% block ptc_active %}{% endblock ptc_active %}
+{% block createads_active %}{% endblock createads_active %} 
+{% block manageads_active %}{% endblock manageads_active %} 
 
-{% block content %}
+{% block page_name %}Dashboard{% endblock page_name %} 
+
+{% block content %} 
 
 {% include 'includes/beautyToast.html' %}
 
 <ul class="box-info">
-    <li>
-        <i class='bx bxs-calendar-check' ></i>
-        <span class="text">
-            <h3>1020</h3>
-            <p>New Order</p>
-        </span>
-    </li>
-    <li>
-        <i class='bx bxs-group' ></i>
-        <span class="text">
-            <h3>2834</h3>
-            <p>Visitors</p>
-        </span>
-    </li>
-    <li>
-        <i class='bx bxs-dollar-circle' ></i>
-        <span class="text">
-            <h3>$2543</h3>
-            <p>Total Sales</p>
-        </span>
-    </li>
+  <li>
+    <i class="bx bxs-dollar-circle"></i>
+    <span class="text">
+      <h3>{{ request.user.profile.balance }}</h3>
+      <p>User Balance</p>
+    </span>
+  </li>
+  <li>
+    <i class="bx bxs-bolt"></i>
+    <span class="text">
+      <h3>{{ request.user.profile.energy }}</h3>
+      <p>Energy</p>
+    </span>
+  </li>
+  <li>
+    <i class="bx bxs-dollar-circle"></i>
+    <span class="text">
+      <h3>{{ request.user.profile.dep_balance }}</h3>
+      <p>Deposit Balance</p>
+    </span>
+  </li>
+  <li>
+    <i class="bx bxs-group"></i>
+    <span class="text">
+      <h3>{{ request.user.profile.total_refferals }}</h3>
+      <p>Total Refferals</p>
+    </span>
+  </li>
+  <li>
+    <i class="bx bxs-chevrons-up"></i>
+    <span class="text">
+      <h3>{{ request.user.profile.level }}</h3>
+      <p>Current Level</p>
+    </span>
+  </li>
 </ul>
 
 
-<div class="table-data">
-    <div class="order">
-        <div class="head">
-            <h3>Recent Orders</h3>
-            <i class='bx bx-search' ></i>
-            <i class='bx bx-filter' ></i>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>User</th>
-                    <th>Date Order</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status process">Process</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
-            </tbody>
-        </table>
+
+<!-- Refferal link -->
+
+<div id="refferal">
+
+    <div class="refferal-img">
+      <img src="/static/img/refferal-img.jpg" alt="Refferal image" />
     </div>
-    <div class="todo">
-        <div class="head">
-            <h3>Todos</h3>
-            <i class='bx bx-plus' ></i>
-            <i class='bx bx-filter' ></i>
+
+    <div class="refferal-details">
+        <h1>Your Refferal Link</h1>
+
+        <p class="refferal-information">
+            Reffer your friends to earn 10% comission.
+            
+            <br><span class="refferal-link">{{ request.user.profile.refferal_link }}</span>
+        
+        </p>
+
+        <div class="refferal-control">
+            <!-- Start Button buying -->
+            <button class="refferal-btn">
+                <span class="copy-refferal"><i class='bx bxs-copy-alt'></i> Copy Now</span>
+            </button>
         </div>
-        <ul class="todo-list">
-            <li class="completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="not-completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="not-completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-        </ul>
     </div>
+
 </div>
 
-{% endblock content %}
+{% comment %}
+<div class="table-data">
+  <div class="order">
+    <div class="head">
+      <h3>Recent Orders</h3>
+      <i class="bx bx-search"></i>
+      <i class="bx bx-filter"></i>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Date Order</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <img src="img/people.png" />
+            <p>John Doe</p>
+          </td>
+          <td>01-10-2021</td>
+          <td><span class="status completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>
+            <img src="img/people.png" />
+            <p>John Doe</p>
+          </td>
+          <td>01-10-2021</td>
+          <td><span class="status pending">Pending</span></td>
+        </tr>
+        <tr>
+          <td>
+            <img src="img/people.png" />
+            <p>John Doe</p>
+          </td>
+          <td>01-10-2021</td>
+          <td><span class="status process">Process</span></td>
+        </tr>
+        <tr>
+          <td>
+            <img src="img/people.png" />
+            <p>John Doe</p>
+          </td>
+          <td>01-10-2021</td>
+          <td><span class="status pending">Pending</span></td>
+        </tr>
+        <tr>
+          <td>
+            <img src="img/people.png" />
+            <p>John Doe</p>
+          </td>
+          <td>01-10-2021</td>
+          <td><span class="status completed">Completed</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="todo">
+    <div class="head">
+      <h3>Todos</h3>
+      <i class="bx bx-plus"></i>
+      <i class="bx bx-filter"></i>
+    </div>
+    <ul class="todo-list">
+      <li class="completed">
+        <p>Todo List</p>
+        <i class="bx bx-dots-vertical-rounded"></i>
+      </li>
+      <li class="completed">
+        <p>Todo List</p>
+        <i class="bx bx-dots-vertical-rounded"></i>
+      </li>
+      <li class="not-completed">
+        <p>Todo List</p>
+        <i class="bx bx-dots-vertical-rounded"></i>
+      </li>
+      <li class="completed">
+        <p>Todo List</p>
+        <i class="bx bx-dots-vertical-rounded"></i>
+      </li>
+      <li class="not-completed">
+        <p>Todo List</p>
+        <i class="bx bx-dots-vertical-rounded"></i>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endcomment %} {% endblock content %}
 
-
-
-<!-- Specific JS goes HERE --> 
-{% block javascripts %}
-
-{% endblock javascripts %}
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

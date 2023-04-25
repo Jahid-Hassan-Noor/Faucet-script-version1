@@ -25,13 +25,14 @@
 			<span class="text">AdminHub</span>
 		</a>
 		<ul class="side-menu top">
-			<li class="active">
+			<li class="{% block dashboard_active %}{% endblock dashboard_active %}">
 				<a href="{% url 'dashboard' %}">
 					<i class='bx bxs-dashboard' ></i>
 					<span class="text">Dashboard</span>
 				</a>
 			</li>
-			<li>
+			
+			<li class="{% block withdraw_active %}{% endblock withdraw_active %}">
 				<a href="{% url 'withdraw' %}">
 					<i class='bx bxs-wallet-alt'></i>
 					<span class="text">Withdraw</span>
@@ -40,31 +41,35 @@
 
 			<li class="sidebar__section-title" data-text="Earn Coins">Earn Coins</li> 
 
-			<li>
+			<li class="{% block faucet_active %}{% endblock faucet_active %}">
 				<a href="{% url 'faucet' %}">
 					<i class='bx bxs-gift'></i>
 					<span class="text">Faucet</span>
 				</a>
 			</li>
-			<li>
+
+			<li class="{% block autofaucet_active %}{% endblock autofaucet_active %}">
 				<a href="{% url 'autofaucet' %}">
 					<i class='bx bxs-timer'></i>
 					<span class="text">Auto Faucet</span>
 				</a>
 			</li>
-			<li>
+
+			<li class="{% block shortlinks_active %}{% endblock shortlinks_active %}">
 				<a href="{% url 'shortlinks' %}">
 					<i class='bx bx-link'></i>
 					<span class="text">Shortlinks</span>
 				</a>
 			</li>
-			<li>
+
+			<li class="{% block offerwall_active %}{% endblock offerwall_active %}">
 				<a href="{% url 'offerwall' %}">
 					<i class='bx bxl-slack'></i>
 					<span class="text">Offerwall</span>
 				</a>
 			</li>
-			<li>
+
+			<li class="{% block ptc_active %}{% endblock ptc_active %}">
 				<a href="{% url 'ptc' %}">
 					<i class='bx bx-show-alt'></i>
 					<span class="text">PTC</span>
@@ -73,13 +78,14 @@
 
 			<li class="sidebar__section-title" data-text="Advertise">Advertise</li> 
 
-			<li>
+			<li class="{% block createads_active %}{% endblock createads_active %}">
 				<a href="{% url 'createads' %}">
 					<i class='bx bxs-paper-plane'></i>
 					<span class="text">Create Ads</span>
 				</a>
 			</li>
-			<li>
+
+			<li class="{% block manageads_active %}{% endblock manageads_active %}">
 				<a href="{% url 'manageads' %}">
 					<i class='bx bx-edit'></i>
 					<span class="text">Manage Ads</span>
@@ -103,7 +109,7 @@
 		<!-- NAVBAR -->
 		<nav>
 			<i class='bx bx-menu' ></i>
-			<a href="#" class="nav-link">Welcom, {{ request.user.first_name }}</a>
+			<a href="#" class="nav-link">Welcome, {{ request.user.first_name }}</a>
 			<form action="#">
 				<div class="form-input">
 					<input type="search" placeholder="Search...">
@@ -141,14 +147,47 @@
 
 			{% block content %}{% endblock content %}
 
+			<!-- ======= Footer ======= -->
+			<footer class="footer">
+				<div class="footer__bg">
+					<div class="footer__container container grid">
+						<div>
+							<h1 class="footer__title">ClaimCrypto</h1>
+							<span class="footer__subtitle">Earn free Crypto Currencies.</span>
+						</div>
+				
+						<div class="footer__socials">
+							<a href="#telegram" target="_blank" class="footer__social">
+								<i class='bx bxl-telegram'></i>
+							</a>
+						</div>
+					</div>
+				
+					<p class="footer__copyright">
+				
+						Code with <i class='bx bxs-heart footer__love'></i> 
+						&#169; <span id="currentYear"></span> ClaimCrypto. All rights reserved.
+					
+					</p>
+					</div>
+				</div>
+			</footer>
+		</section>
+			
 		</main>
 		<!-- MAIN -->
-	</section>
 	<!-- CONTENT -->
-
+	
     <!-- Specific JS goes HERE --> 
     {% block javascripts %}{% endblock javascripts %}
 	
 	<script src="/static/js/user/base.js"></script>
+	<script>
+
+		let today = new Date();
+		let year = today.getFullYear();
+		document.getElementById('currentYear').innerHTML = year;
+
+	</script>
 </body>
 </html>

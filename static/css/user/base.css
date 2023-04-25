@@ -31,11 +31,17 @@ li {
 	--light-yellow: #FFF2C6;
 	--orange: #FD7238;
 	--light-orange: #FFE0D3;
-    --side-active: #CFE8FF;
-    --theme-change-button: #060714;
+	--purple: #8C3BAE;
+	--light-purple: #E1A9F8;
+	--aqua: #0ED6DA;
+	--light-aqua: #97F7F9;
+	--green: #0ED42A;
+	--light-green: #9FFBAC;
+    --side-active: #0C0C1E;
+    --theme-change-button: #0C0C1E;
 	--beautyToast-progress-color: #CCCCFF;
-	--scroll-bar-color: hsl(250, 12%, 90%);
-    --scroll-thumb-color: hsl(250, 12%, 80%);
+	--scroll-bar-color: hsl(0, 0%, 97%);
+    --scroll-thumb-color: hsl(260, 3%, 45%);
 }
 
 html {
@@ -79,10 +85,22 @@ body {
 
 .sidebar::-webkit-scrollbar{
 	display: none;
+	
 }
-
 .sidebar:hover::-webkit-scrollbar{
 	display: flex;
+	
+}
+
+.sidebar::-webkit-scrollbar-track{
+	margin-top: 72px;
+	display: none;
+	
+}
+
+.sidebar:hover::-webkit-scrollbar-track{
+	display: flex;
+
 }
 
 #sidebar.hide {
@@ -114,7 +132,7 @@ body {
 	margin-top: 10px;
 }
 
-.sidebar__section-title{
+#sidebar .sidebar__section-title{
 	text-align: center;
 	margin-top: 10px;
 	font-size: 15px;
@@ -375,7 +393,7 @@ nav .profile .profile-link a:hover{
 /* MAIN */
 #content main {
 	width: 100%;
-	padding: 36px 24px;
+	padding: 36px 24px 0;
 	font-family: var(--poppins);
 	max-height: calc(100vh - 56px);
 	overflow-y: auto;
@@ -394,12 +412,68 @@ nav .profile .profile-link a:hover{
 	color: var(--dark);
 }
 
+/*==================== FOOTER ====================*/
+
+
+.footer{
+	padding-top: 2rem;
+	position: relative;
+	margin-bottom: 0;
+	bottom: 0;
+}
+  
+.footer__container{
+	padding: 2rem 2rem 0;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	grid-gap: 24px;
+}
+  
+.footer__bg{
+	background-color: var(--light);
+	border-radius: 20px;
+}
+  
+.footer__subtitle{
+	font-size: 15px;
+}
+  
+  
+.footer__social{
+	display: block;
+	font-size: 2.5rem;
+	text-align: center;
+}
+  
+.footer__social:hover{
+	color: var(--blue);
+}
+  
+.footer__copyright{
+	font-size: 20px;
+	text-align: center;
+	color: var(--dark);
+	margin-top: 1rem;
+	padding: 0 0.75rem 1.5rem;
+}
+.footer__love {
+	color: #FF1200;
+}
+  
+.footer__title,
+.footer__subtitle,
+.footer__link,
+.footer__social{
+	color: var(--dark);
+}
+
 /* ========== SCROLL BAR ========== */
 ::-webkit-scrollbar{
 	width: 0.60rem;
 	background-color: var(--scroll-bar-color);
 	border-radius: 0.5rem;
-  }
+}
   
 ::-webkit-scrollbar-thumb{
 	background-color: var(--scroll-thumb-color);
@@ -426,9 +500,6 @@ nav .profile .profile-link a:hover{
 		display: none;
 	}
 }
-
-
-
 
 
 
@@ -469,5 +540,9 @@ nav .profile .profile-link a:hover{
 	#content nav form.show ~ .notification,
 	#content nav form.show ~ .profile {
 		display: none;
+	}
+
+	.footer__container{
+		grid-template-columns: 1fr;
 	}
 }

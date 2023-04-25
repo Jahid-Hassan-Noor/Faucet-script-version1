@@ -22,12 +22,12 @@
 	align-items: center;
 }
 #content main .box-info li:nth-child(1) .bx {
-	background: var(--light-blue);
-	color: var(--blue);
-}
-#content main .box-info li:nth-child(2) .bx {
 	background: var(--light-yellow);
 	color: var(--yellow);
+}
+#content main .box-info li:nth-child(2) .bx {
+	background: var(--light-blue);
+	color: var(--blue);
 }
 #content main .box-info li:nth-child(3) .bx {
 	background: var(--light-orange);
@@ -44,7 +44,7 @@
 
 
 
-
+/* table */
 
 #content main .table-data {
 	display: flex;

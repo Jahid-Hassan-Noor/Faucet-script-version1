@@ -853,10 +853,17 @@ tbody tr.hide td p {
 }
 
 .footer__copyright{
-  font-size: var(--smaller-font-size);
+  font-size: 20px;
+  /* font-size: var(--smaller-font-size); */
   text-align: center;
   color: var(--text-color-light);
   margin-top: var(--mb-3);
+  margin-bottom: var(--mb-3);
+  padding-bottom: 1.5rem;
+}
+
+.footer__love {
+  color: #FF1200;
 }
 
 .footer__title,
@@ -1112,7 +1119,7 @@ tbody tr.hide td p {
 }
 
 .footer__copyright{
-  margin-top: 4.5rem;
+  margin-top: 3.5rem;
 }
 
 }
