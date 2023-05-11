@@ -26,7 +26,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',
 ]
+
+SITE_ID = 1
 
 EXTERNAL_APPS = [
     'home',
@@ -108,7 +111,9 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_TZ = True
+USE_TZ = False
+
+USF_FORMAT='usf_timestamp'
 
 
 # Static files (CSS, JavaScript, Images)

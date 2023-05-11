@@ -7,3 +7,7 @@ class core_model(models.Model):
 
     class Meta:
         abstract = True
+
+
+# class site_settings():
+#     domain = models.CharField( max_length=100 , null=True , blank=True )

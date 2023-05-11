@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/user/faucet.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -19,11 +19,74 @@
 {% block createads_active %}{% endblock createads_active %}
 {% block manageads_active %}{% endblock manageads_active %}
 
-{% block page_name %}{% endblock page_name %}
+{% block page_name %}Faucet{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
+
+
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-coin-stack'></i>
+        <span class="text">
+            <h3>{{ request.user.profile.balance }}</h3>
+            <p>Coin Rewards</p>
+        </span>
+    </li>
+    <li>
+        <i class="bx bxs-bolt"></i>
+        <span class="text">
+            <h3>{{ request.user.profile.energy }}</h3>
+            <p>Energy Gain</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-time-five'></i>
+        <span class="text">
+            <h3>{{ request.user.profile.dep_balance }}</h3>
+            <p>Timer</p>
+        </span>
+    </li>
+</ul>
+
+
+<!-- Faucet Claim Container -->
+
+
+<div class="faucet_container">
+
+    <div class="faucet_left_ad"></div>
+    
+    <div class="faucet">
+        <span class="faucet_header">Claim Faucet Rewards</span>
+        <div class="faucet__reward">
+            <p>254.99</p>
+        </div>
+
+        <form method="post" class="claim__faucet">
+            {% csrf_token %}
+            <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait }}</span>
+            <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
+            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
+            {% comment %} <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait|date:"U" }}</span> {% endcomment %}
+            <div class="claim__div">
+                <button disabled type="submit" class="claim__button" id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="faucet_right_ad"></div>
+
+</div>
+
+
+
+
+
+
 
 
 {% endblock content %}
@@ -32,5 +95,6 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
+<script src="/static/js/user/faucet.js"></script>
 
 {% endblock javascripts %}

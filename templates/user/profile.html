@@ -1,19 +1,55 @@
 {% extends "user/base.html" %}
 
-{% block title %}{% endblock title %}
+{% block title %}Profile{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/user/profile.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
 
-{% block page_name %}{% endblock page_name %}
+{% block page_name %}Profile{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
+
+<div class="user__profile-details">
+
+    <div class="user__profile-img">
+        <img src="/static/img/robogirl.jpg" alt="Profile Image">
+    </div>
+    <div class="user__profile-text">
+        <span class="user__username">Hello, {{ request.user.username }} </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+                <i class='bx bxs-user' ></i>
+                <span> {{ request.user.first_name }} {{ request.user.last_name }} </span>
+            </div>
+            <!-- Box 2 -->
+            <div class="info-box">
+                <i class='bx bxs-envelope' ></i>
+                <span class="user__email" title=" {{ request.user.email }} "> {{ request.user.email }} </span>
+            </div>
+            <!-- Box 3 -->
+            <div class="info-box">
+                <i class='bx bxs-user-voice'></i>
+                <span>Referred by: {{ request.user.profile.referred_by }}</span>
+            </div>
+        </div>
+        <div class="update__button">
+            <a href="{% url 'settings' %}" class="button button__settings button--flex">
+              <i class='bx bxs-cog button__settings-icon'></i>
+              Update Profile
+              
+            </a>
+        </div>
+    </div>
+
+
+</div>
 
 
 {% endblock content %}

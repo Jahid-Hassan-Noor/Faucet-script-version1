@@ -3,8 +3,10 @@ from django.contrib.auth.models import User
 from core.models import core_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from django.contrib.sites.models import Site
 import uuid
 from core.emails import send_account_activation_email
+from unixtimestampfield.fields import UnixTimeStampField
 
 # Create your models here.
 
@@ -13,24 +15,64 @@ class Profile(core_model):
     balance = models.FloatField(max_length=20 , default=0, blank=True, null=True)
     dep_balance = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     energy = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
-    total_refferals = models.IntegerField(default=0 , blank=True, null=True)
+    total_referrals = models.IntegerField(default=0 , blank=True, null=True)
     level = models.IntegerField(default=0 , blank=True, null=True)
     exp = models.IntegerField(default=0 , blank=True, null=True)
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
-    refferal_link = models.CharField( max_length=100 , null=True , blank=True )
-    reffered_by = models.CharField( max_length=100 , null=True , blank=True )
+    referral_link = models.CharField( max_length=100 , null=True , blank=True )
+    referral_code = models.CharField( max_length=50 , null=True , blank=True )
+    referred_by = models.ForeignKey(User, on_delete= models.CASCADE, blank=True, null=True, related_name='ref_by')
     is_email_verified = models.BooleanField(default=False)
-    email_token = models.CharField(max_length=100 , null=True , blank=True)
+    email_token = models.CharField(max_length=50 , null=True , blank=True)
+    created_at = UnixTimeStampField(auto_now_add=True, null=True, blank=True )
+    # updated_at = models.DateTimeField(auto_now=True, null=True, blank=True )
+    updated_at = UnixTimeStampField(auto_now=True, null=True, blank=True )
+    last_faucet_claim = UnixTimeStampField(auto_now=True, null=True, blank=True )
+    faucet_wait = UnixTimeStampField( default = 1683179400 )
+
+    def __str__(self):
+        return self.user.username
+        # return f"{self.user.username} - {self.updated_at}"
+
+    def get_referred_porfiles(self):
+        qs = Profile.objects.all()
+
+        return [profile for profile in qs if profile.referred_by == self.user]
+
+    def save(self, *args, **kwargs):
+        if self.email_token is None:
+            email_token = str(uuid.uuid4())[:20]
+            self.email_token = email_token
+
+        if self.referral_code is None:
+            referral_code = str(uuid.uuid4())[:20]
+            self.referral_code = referral_code
+
+        super().save(*args, **kwargs)
 
 
-@receiver(post_save, sender = User)
-def send_email_token(sender, instance , created , **kwargs):
+
+@receiver( post_save, sender = User)
+def send_email_token( sender, instance , created , **kwargs):
+    current_site = Site.objects.get_current()
     try:
         if created:
-            email_token = str(uuid.uuid4())
-            Profile.objects.create(user = instance , email_token = email_token)
+            email_token = str(uuid.uuid4())[:20]
+            Profile.objects.create(
+                user=instance,
+                email_token=email_token,
+                referral_code=email_token,
+            )
             email = instance.email
-            send_account_activation_email(email , email_token)
-
+            send_account_activation_email(email, email_token, current_site)
     except Exception as e:
         print(e)
+
+
+class Setting(models.Model):
+    setting_name = models.CharField( max_length=100 , null=True , blank=True, default= "My name is Jahid Hassan Noor")
+    setting_value = models.TextField( null=True , blank=True, default= "What else you want to know???" )
+
+
+    def __str__(self):
+        return f"{self.id} - {self.setting_name}"

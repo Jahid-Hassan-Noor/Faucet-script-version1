@@ -26,7 +26,7 @@
 		</a>
 		<ul class="side-menu top">
 			<li class="active">
-				<a href="{% url 'dashboard' %}">
+				<a href="{% url 'manager_dashboard' %}">
 					<i class='bx bxs-dashboard' ></i>
 					<span class="text">Dashboard</span>
 				</a>
@@ -103,21 +103,31 @@
 		<!-- NAVBAR -->
 		<nav>
 			<i class='bx bx-menu' ></i>
-			<a href="#" class="nav-link">Welcom, {{ request.user.first_name }}</a>
-			<form action="#">
-				<div class="form-input">
-					<input type="search" placeholder="Search...">
-					<button type="submit" class="search-btn"><i class='bx bx-search' ></i></button>
-				</div>
-			</form>
-            <div class="nav__btns">
-                {% comment %} Change theme button {% endcomment %}
-                <i class='bx bxs-moon change-theme theme__change-button' id="theme-button"></i>
-            </div>
+			<a href="#" class="nav-welcome">Welcome, {{ request.user.first_name }}</a>
+			
+			{% if user.is_staff %}
+			
+			<div class="switch__buttons">
+				<a href="{% url 'dashboard' %}" class="button button--dashboard button--flex">
+					<i class='bx bxs-user-rectangle button__logged-icon'></i>
+					User Dashboard
+					
+				</a>
+			</div>
+			
+			{% endif %}
+
+			<div class="nav__btns">
+				{% comment %} Change theme button {% endcomment %}
+				<i class='bx bxs-moon change-theme theme__change-button' id="theme-button"></i>
+			</div>
+			
 			<a href="#" class="notification">
 				<i class='bx bxs-bell' ></i>
 				<span class="num">8</span>
 			</a>
+
+
 			<div class="profile">
 				<img src="/static/img/robogirl.jpg" alt="Profile">
 				<ul class="profile-link">
@@ -140,6 +150,33 @@
 			</div>
 
 			{% block content %}{% endblock content %}
+			
+			<!-- ======= Footer ======= -->
+			<footer class="footer">
+				<div class="footer__bg">
+					<div class="footer__container container grid">
+						<div>
+							<h1 class="footer__title">ClaimCrypto</h1>
+							<span class="footer__subtitle">Earn free Crypto Currencies.</span>
+						</div>
+				
+						<div class="footer__socials">
+							<a href="#telegram" target="_blank" class="footer__social">
+								<i class='bx bxl-telegram'></i>
+							</a>
+						</div>
+					</div>
+				
+					<p class="footer__copyright">
+				
+						Code with <i class='bx bxs-heart footer__love'></i> 
+						&#169; <span id="currentYear"></span> ClaimCrypto. All rights reserved.
+					
+					</p>
+					</div>
+				</div>
+			</footer>
+					
 
 		</main>
 		<!-- MAIN -->

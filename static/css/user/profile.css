@@ -1,0 +1,116 @@
+#content .user__profile-details {
+  position: relative;
+  background-color: var(--light);
+  width: 100%;
+  display: grid;
+  padding: 1rem;
+  border-radius: 1rem;
+  color: var(--dark);
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+#content .user__profile-img {
+  margin: auto;
+}
+
+#content .user__profile-img img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: solid 5px var(--blue);
+  border-radius: 50%;
+}
+#content .user__profile-text {
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#content .user__profile-text .user__username {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.user__profile-text .information {
+  margin: 1rem 0 1.4rem;
+  
+}
+
+.user__profile-text .information .info-box {
+  display: flex;
+  margin-bottom: 0.5rem;
+
+}
+.user__profile-text .information .info-box .bx {
+  font-size: 22px;
+}
+.user__profile-text .information .info-box span {
+  font-weight: 400;
+  margin-left: 1rem;
+
+}
+
+.user__profile-text .user__email {
+	width: 90%;
+	overflow: hidden;
+	position: relative;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+
+#content .update__button {
+  width: 100%;
+  margin-top: 2rem;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+#content .button__settings-icon {
+  font-size: 1.25rem;
+  margin-right: 0.25rem;
+  transition: 0.3s;
+}
+
+#content .button__settings {
+  border: 2px solid #38b9ff;
+}
+
+#content .button__settings:hover {
+  background-color: transparent;
+  color: var(--dark);
+  border: 2px solid #38b9ff;
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media screen and (max-width: 576px) {
+  #content .user__profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  #content .user__profile-img img {
+    width: 160px;
+    height: 160px;
+  }
+
+  #content .user__profile-text {
+	padding: 0px;
+  }
+
+  .user__profile-text .information .info-box .bx {
+	padding-top: 3px;
+	font-size: 15px;
+  }
+
+  .user__profile-text .information .info-box span {
+	font-size: 15px;
+	margin-left: 0.5rem;
+  }
+
+}

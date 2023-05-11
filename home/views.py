@@ -3,14 +3,33 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.sites.shortcuts import get_current_site
 from django.http import HttpResponseRedirect, HttpResponse
 from .models import Profile
 
 # Create your views here.
 
 
-def home(request):
+                        #  Home View 
+
+
+def home(request, *args, **kwargs):
+    # current_site = get_current_site(request)
+    referral_code = str(kwargs.get('referral_code'))
+    try:
+        profile = Profile.objects.get(referral_code = referral_code)
+        request.session['ref_profile'] = str(profile.uid)
+        print('id', profile.uid)
+
+    except Exception as e:
+        pass
+        # return render(request , "home/error_pages/error500.html")
     return render(request , "home/index.html")
+
+
+
+                        # Errors View 
+
 
 
 def error404(request, exception):
@@ -23,8 +42,14 @@ def error403(request, exception):
     return render(request , "home/error_pages/error403.html")
 
 
-def register(request):
 
+                        #    Register View 
+
+
+
+def register(request):    # sourcery skip: extract-method, low-code-quality
+    profile_id = request.session.get('ref_profile')
+    print('profile_id', profile_id)
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('manager_dashboard')
@@ -41,7 +66,8 @@ def register(request):
     
         username_check = User.objects.filter(username=username)
         email_check = User.objects.filter(email=email)
-    
+
+
         #Check for errorneous inputs
         if pass1 != pass2 :
             messages.error(request, "Passwords don't match")
@@ -70,15 +96,30 @@ def register(request):
                 return HttpResponseRedirect(request.path_info)
 
                 #Create the User
-            myuser = User.objects.create_user(first_name = first_name, last_name = last_name, username = username, email = email )
-            myuser.set_password(pass1)
-            myuser.save()
+            newuser = User.objects.create_user(first_name = first_name, last_name = last_name, username = username, email = email )
+            newuser.set_password(pass1)
+            newuser.save()
+
+                # Referral system 
+            if profile_id is not None:
+                referred_by_profile = Profile.objects.get(uid = profile_id)
+                registered_user = User.objects.get(username = username)
+                registered_profile = Profile.objects.get(user = registered_user)
+                registered_profile.referred_by = referred_by_profile.user
+                registered_profile.save()
             messages.success(request, "Your account has been created. Please go to your email inbox and activate your account.")
             return redirect('home')
 
     else:
     
         return render(request , "home/register.html")
+    
+
+
+
+                # Login View 
+
+
    
 def login(request):
     # sourcery skip: assign-if-exp, extract-duplicate-method, extract-method, hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, remove-unnecessary-else, swap-if-else-branches, use-named-expression
@@ -125,6 +166,13 @@ def login(request):
     else:
         return render(request , "home/login.html")
     
+
+
+
+            #   Activate Email View 
+
+
+    
 def activate_email(request , email_token):
     try:
         user = Profile.objects.get(email_token = email_token)
@@ -135,8 +183,14 @@ def activate_email(request , email_token):
         return HttpResponse("Invalid token")
     
 
+
+            # Logout View 
+            
+
 @login_required(login_url='login')
 def logout(request):
     auth_logout(request)
     messages.success(request, "Logged out successfully.")
     return redirect('home')
+
+

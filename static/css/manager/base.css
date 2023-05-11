@@ -31,11 +31,20 @@ li {
 	--light-yellow: #FFF2C6;
 	--orange: #FD7238;
 	--light-orange: #FFE0D3;
-    --side-active: #CFE8FF;
-    --theme-change-button: #060714;
+	--purple: #8C3BAE;
+	--light-purple: #E1A9F8;
+	--aqua: #0ED6DA;
+	--light-aqua: #97F7F9;
+	--green: #0ED42A;
+	--light-green: #9FFBAC;
+	--table-background-color: #d6f8e8;
+	--table-hr-color: hsl(250, 69%, 61%);
+	--table-hover-color: rgba(255, 255, 255, 0.815);
+    --side-active: #0C0C1E;
+    --theme-change-button: #0C0C1E;
 	--beautyToast-progress-color: #CCCCFF;
-	--scroll-bar-color: hsl(250, 12%, 90%);
-    --scroll-thumb-color: hsl(250, 12%, 80%);
+	--scroll-bar-color: #F9F9F9;
+    --scroll-thumb-color: hsl(260, 3%, 45%);
 }
 
 html {
@@ -50,9 +59,12 @@ body.dark-theme {
 	--dark: #FBFBFB;
 	--dark-inverse: #342E37;
     --side-active: #eee;
+	--table-background-color: #231c4d;
+	--table-hr-color: hsl(205, 30%, 8%);
+	--table-hover-color: rgba(81, 58, 123, 0.635);
     --theme-change-button: #FBFBFB;
 	--beautyToast-progress-color: #7D3C98;
-	--scroll-bar-color: hsl(250, 12%, 48%);
+	--scroll-bar-color: #0C0C1E;
 	--scroll-thumb-color: hsl(250, 12%, 36%);
 }
 
@@ -61,7 +73,19 @@ body {
 	overflow-x: hidden;
 }
 
+.button{
+	display: inline-block;
+	background-color: #38b9ff;
+	color: var(--dark);
+	padding: 0.5rem;
+	border-radius: 0.5rem;
+	transition: .4rem;
+}
 
+.button--flex{
+	display: inline-flex;
+	align-items: center;
+}
 
 /* SIDEBAR */
 #sidebar {
@@ -79,10 +103,22 @@ body {
 
 .sidebar::-webkit-scrollbar{
 	display: none;
+	
 }
-
 .sidebar:hover::-webkit-scrollbar{
 	display: flex;
+	
+}
+
+.sidebar::-webkit-scrollbar-track{
+	margin-top: 72px;
+	display: none;
+	
+}
+
+.sidebar:hover::-webkit-scrollbar-track{
+	display: flex;
+
 }
 
 #sidebar.hide {
@@ -114,7 +150,7 @@ body {
 	margin-top: 10px;
 }
 
-.sidebar__section-title{
+#sidebar .sidebar__section-title{
 	text-align: center;
 	margin-top: 10px;
 	font-size: 15px;
@@ -247,48 +283,58 @@ body {
 	cursor: pointer;
 	color: var(--dark);
 }
-#content nav .nav-link {
+
+
+#content nav .nav-welcome {
 	font-size: 16px;
 	transition: .3s ease;
 }
-#content nav .nav-link:hover {
+#content nav .nav-welcome:hover {
 	color: var(--blue);
 }
-#content nav form {
-	max-width: 400px;
+
+
+
+#content .switch__buttons{
 	width: 100%;
-	margin-right: auto;
-}
-#content nav form .form-input {
-	display: flex;
-	align-items: center;
-	height: 36px;
-}
-#content nav form .form-input input {
-	flex-grow: 1;
-	padding: 0 16px;
-	height: 100%;
-	border: none;
-	background: var(--grey);
-	border-radius: 36px 0 0 36px;
-	outline: none;
-	width: 100%;
-	color: var(--dark);
-}
-#content nav form .form-input button {
-	width: 36px;
-	height: 100%;
+	margin: auto;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background: var(--blue);
-	color: var(--light);
-	font-size: 18px;
-	border: none;
-	outline: none;
-	border-radius: 0 36px 36px 0;
-	cursor: pointer;
+	gap: 1rem;
+  }
+
+
+#content .button__logged-icon{
+	font-size: 1.25rem;
+	margin-right: 0.25rem;
+	transition: 0.3s;
+  }
+
+
+#content .button--dashboard{
+border: 2px solid #38b9ff;
 }
+
+#content .button--dashboard:hover{
+background-color: transparent;
+color: var(--dark);
+border: 2px solid #38b9ff;
+box-shadow: 0 5px 8px rgba(0, 0, 0, .15);
+}
+
+
+.theme__change-button{
+    color: var(--theme-change-button);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.theme__change-button:hover{
+    color: var(--blue);
+}
+
+
 #content nav .notification {
 	font-size: 20px;
 	position: relative;
@@ -312,7 +358,9 @@ body {
 
 nav .profile{
 	position: relative;
+	left: 10px;
 }
+
 
 nav .profile img {
 	width: 36px;
@@ -357,15 +405,6 @@ nav .profile .profile-link a:hover{
 	background: var(--grey);
 }
 
-.theme__change-button{
-    color: var(--theme-change-button);
-    font-size: 1.5rem;
-    cursor: pointer;
-}
-
-.theme__change-button:hover{
-    color: var(--blue);
-}
 /* NAVBAR */
 
 
@@ -375,7 +414,7 @@ nav .profile .profile-link a:hover{
 /* MAIN */
 #content main {
 	width: 100%;
-	padding: 36px 24px;
+	padding: 36px 24px 0;
 	font-family: var(--poppins);
 	max-height: calc(100vh - 56px);
 	overflow-y: auto;
@@ -394,12 +433,68 @@ nav .profile .profile-link a:hover{
 	color: var(--dark);
 }
 
+/*==================== FOOTER ====================*/
+
+
+.footer{
+	padding-top: 2rem;
+	position: relative;
+	margin-bottom: 0;
+	bottom: 0;
+}
+  
+.footer__container{
+	padding: 2rem 2rem 0;
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	grid-gap: 24px;
+}
+  
+.footer__bg{
+	background-color: var(--light);
+	border-radius: 20px;
+}
+  
+.footer__subtitle{
+	font-size: 15px;
+}
+  
+  
+.footer__social{
+	display: block;
+	font-size: 2.5rem;
+	text-align: center;
+}
+  
+.footer__social:hover{
+	color: var(--blue);
+}
+  
+.footer__copyright{
+	font-size: 20px;
+	text-align: center;
+	color: var(--dark);
+	margin-top: 1rem;
+	padding: 0 0.75rem 1.5rem;
+}
+.footer__love {
+	color: #FF1200;
+}
+  
+.footer__title,
+.footer__subtitle,
+.footer__link,
+.footer__social{
+	color: var(--dark);
+}
+
 /* ========== SCROLL BAR ========== */
 ::-webkit-scrollbar{
 	width: 0.60rem;
 	background-color: var(--scroll-bar-color);
 	border-radius: 0.5rem;
-  }
+}
   
 ::-webkit-scrollbar-thumb{
 	background-color: var(--scroll-thumb-color);
@@ -422,13 +517,8 @@ nav .profile .profile-link a:hover{
 		left: 200px;
 	}
 
-	#content nav .nav-link {
-		display: none;
-	}
+
 }
-
-
-
 
 
 
@@ -442,32 +532,20 @@ nav .profile .profile-link a:hover{
 		left: 0;
 	}
 
-	#content nav form .form-input input {
+	#content nav {
+		grid-gap: 8px;
+
+	}
+
+	#content nav .nav-welcome {
 		display: none;
 	}
 
-	#content nav form .form-input button {
-		width: auto;
-		height: auto;
-		background: transparent;
-		border-radius: none;
-		color: var(--dark);
+	#content .switch__buttons{
+		font-size: 0.75rem;
 	}
 
-	#content nav form.show .form-input input {
-		display: block;
-		width: 100%;
-	}
-	#content nav form.show .form-input button {
-		width: 36px;
-		height: 100%;
-		border-radius: 0 36px 36px 0;
-		color: var(--light);
-		background: var(--red);
-	}
-
-	#content nav form.show ~ .notification,
-	#content nav form.show ~ .profile {
-		display: none;
+	.footer__container{
+		grid-template-columns: 1fr;
 	}
 }

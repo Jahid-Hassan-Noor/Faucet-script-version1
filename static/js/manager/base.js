@@ -47,52 +47,17 @@ imgProfile.addEventListener('click', function(){
 
 // collapse Profile Dropdown on outside click
 window.addEventListener('click', function (e) {
-	if(e.target !== imgProfile) {
-		if(e.target !== dropdownProfile){
-			if(dropdownProfile.classList.contains('show')){
-				dropdownProfile.classList.remove('show');
-			}
-		}
-	}
+	if (e.target !== imgProfile && e.target !== dropdownProfile && dropdownProfile.classList.contains('show')) {
+       dropdownProfile.classList.remove('show');
+ }
 })
 
 
-
-const searchButton = document.querySelector('#content nav form .form-input button');
-const searchButtonIcon = document.querySelector('#content nav form .form-input button .bx');
-const searchForm = document.querySelector('#content nav form');
-
-searchButton.addEventListener('click', function (e) {
-	if(window.innerWidth < 576) {
-		e.preventDefault();
-		searchForm.classList.toggle('show');
-		if(searchForm.classList.contains('show')) {
-			searchButtonIcon.classList.replace('bx-search', 'bx-x');
-		} else {
-			searchButtonIcon.classList.replace('bx-x', 'bx-search');
-		}
-	}
-})
-
-
-
-
+// Auto Toggle sidebar
 
 if(window.innerWidth < 768) {
 	sidebar.classList.add('hide');
-} else if(window.innerWidth > 576) {
-	searchButtonIcon.classList.replace('bx-x', 'bx-search');
-	searchForm.classList.remove('show');
 }
-
-
-window.addEventListener('resize', function () {
-	if(this.innerWidth > 576) {
-		searchButtonIcon.classList.replace('bx-x', 'bx-search');
-		searchForm.classList.remove('show');
-	}
-})
-
 
 
 /*==================== DARK LIGHT THEME ====================*/ 
