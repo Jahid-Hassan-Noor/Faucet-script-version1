@@ -41,16 +41,29 @@
 
 .user__profile-text .information .info-box {
   display: flex;
+  align-items: center;
   margin-bottom: 0.5rem;
 
 }
 .user__profile-text .information .info-box .bx {
-  font-size: 22px;
+  font-size: 20px;
 }
 .user__profile-text .information .info-box span {
   font-weight: 400;
-  margin-left: 1rem;
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
 
+}
+
+.user__profile-details .info-box .user__banned {
+  color: #ff0000;
+  padding-left: 2px;
+}
+
+.user__profile-details .info-box .user__all-ok {
+  color: #18c401;
+  padding-left: 2px;
 }
 
 .user__profile-text .user__email {

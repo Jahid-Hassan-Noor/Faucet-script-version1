@@ -41,6 +41,9 @@
   font-weight: 600;
   color: var(--dark);
 }
+#content main .timer_from_model {
+  display: none;
+}
 #content main .box-info li .text p {
   color: var(--dark);
 }
@@ -48,7 +51,6 @@
 
 
         /* Faucet Container  */
-
 
 .faucet_container {
   display: grid;
@@ -109,6 +111,12 @@
   font-weight: 300;
 }
 
+
+/* Post form starts from here  */
+.hide__input-display {
+  display: none;
+}
+
 .faucet_wait {
   display: none;
 }
@@ -136,9 +144,6 @@
   transition: all 0.3s ease;
 }
 
-.hide__input-display {
-  display: none;
-}
 
 .claim__div .claim__button span {
   background: #000446;
@@ -152,7 +157,6 @@
 
 .claim__div .claim__button:hover {
   transform: translateY(-3%);
-  box-shadow: 0 3px 10px rgba(207, 212, 222, 0.9);
 }
 
 .claim__div i {

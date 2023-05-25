@@ -7,6 +7,7 @@ urlpatterns = [
     path('faucet',faucet , name='faucet'),
     path('autofaucet', autofaucet , name='autofaucet'),
     path('shortlinks', shortlinks , name='shortlinks'),
+    path('rps', rps , name='rps'),
     path('offerwall', offerwall , name='offerwall'),
     path('ptc', ptc , name='ptc'),
     path('createads', createads , name='createads'),

@@ -38,6 +38,17 @@
                 <i class='bx bxs-user-voice'></i>
                 <span>Referred by: {{ request.user.profile.referred_by }}</span>
             </div>
+            <div class="info-box">
+                <i class='bx bxs-check-shield'></i>
+                {% if request.user.profile.is_account_banned %}
+                <span>Account status: Banned <i class='bx bx-x-circle user__banned'></i></span>
+
+                {% else %}
+                <span>Account status: All OK <i class='bx bx-check-circle user__all-ok'></i></span>
+
+                {% endif %}
+                
+            </div>
         </div>
         <div class="update__button">
             <a href="{% url 'settings' %}" class="button button__settings button--flex">

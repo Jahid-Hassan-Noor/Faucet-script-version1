@@ -1,20 +1,68 @@
-{% extends "manager/base.html" %}
+{% extends "user/base.html" %}
 
 {% block title %}{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/user/deposit.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
 
-{% block page_name %}{% endblock page_name %}
+{% block page_name %}Deposit or Transfer{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
 
+<!-- Box of showing setting Data -->
+
+<ul class="box-info">
+    <li>
+        <i class="bx bxs-dollar-circle"></i>
+        <span class="text">
+        <h3>{{ balance }}</h3>
+        <p>User Balance</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-megaphone'></i>
+        <span class="text">
+        <h3>{{ advertiser_balance }}</h3>
+        <p>Advertiser Balance</p>
+        </span>
+    </li>
+</ul>
+
+<!-- Transfer Balance Card --> 
+<div class="transfer_card_container">
+
+    <div class="transfer_card_left_ad"></div>
+
+    <div class="transfer_card">
+        <div class="icon"><i class='bx bx-transfer-alt'></i></div>
+        <div class="content">
+            <span class="title">Transfer Balance</span>
+            <p class="message">Once you transfer the balance to advertiser balance, you won't be able to retrieve it. The process is irreversible.</p>
+        </div>
+
+            <form method="post" class="claim__faucet">
+                {% csrf_token %}
+                <div class="input-field">
+                    <input type="text" id="transfer-coin-amount" name="transfer-coin-amount" placeholder="Enter coin amount" required>
+                    <i class='bx bxs-user-circle'></i>
+                </div>
+                <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
+                <div class="actions">
+                    <button type="submit" class="transfer">Transfer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="transfer_card_right_ad"></div>
+
+</div>
 
 {% endblock content %}
 

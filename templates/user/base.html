@@ -62,6 +62,13 @@
 				</a>
 			</li>
 
+			<li class="{% block rps_active %}{% endblock rps_active %}">
+				<a href="{% url 'rps' %}">
+					<i class='bx bxs-joystick'></i>
+					<span class="text">RPS</span>
+				</a>
+			</li>
+
 			<li class="{% block offerwall_active %}{% endblock offerwall_active %}">
 				<a href="{% url 'offerwall' %}">
 					<i class='bx bxl-slack'></i>
@@ -197,7 +204,7 @@
     <!-- Specific JS goes HERE -->
 	
 	
-	<script src="/static/vendor/JQuery/JQuery.min.js"></script>
+	{% comment %} <script src="/static/vendor/JQuery/JQuery.min.js"></script> {% endcomment %}
 	<script src="/static/js/user/base.js"></script>
     {% block javascripts %}{% endblock javascripts %}
 

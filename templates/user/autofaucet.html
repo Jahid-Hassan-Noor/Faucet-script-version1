@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/user/autofaucet.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -19,11 +19,62 @@
 {% block createads_active %}{% endblock createads_active %}
 {% block manageads_active %}{% endblock manageads_active %}
 
-{% block page_name %}{% endblock page_name %}
+{% block page_name %}Auto Faucet{% endblock page_name %}
 
 {% block content %}
 
-{% include 'includes/beautyToast.html' %}
+{% include 'includes/sweetalert.html' %}
+
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-coin-stack'></i>
+        <span class="text">
+            <h3>{{ autofaucet_coin }}</h3>
+            <p>Coin Rewards</p>
+        </span>
+    </li>
+    <li>
+        <i class="bx bxs-bolt"></i>
+        <span class="text">
+            <h3>{{ autofaucet_energy_cost }}</h3>
+            <p>Energy Cost</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-time-five'></i>
+        <span class="text">
+            <h3 class="timer_from_model" id="timer-from-model">{{ autofaucet_wait }}</h3>
+            <h3 id="autofaucet-timer"></h3>
+            <p>Timer</p>
+        </span>
+    </li>
+</ul>
+
+
+<div class="autofaucet-container">
+
+    <div class="autofaucet_left_ad"></div>
+
+    <div class="progressbar-container">
+        <div class="circular-progress">
+            <div class="value-container">0%</div>
+        </div>
+
+        <form method="post" class="claim__autofaucet">
+            {% csrf_token %}
+            <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
+            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
+            <div class="claim__div" id="claim-button-div">
+                <button disabled type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="autofaucet_right_ad"></div>
+
+</div>
 
 
 {% endblock content %}
@@ -32,5 +83,5 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-
+<script src="/static/js/user/autofaucet.js"></script>
 {% endblock javascripts %}

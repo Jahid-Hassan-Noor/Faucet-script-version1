@@ -5,46 +5,38 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/user/faucet.css">
-<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
-
-{% block dashboard_active %}{% endblock dashboard_active %}
-{% block withdraw_active %}{% endblock withdraw_active %}
 {% block faucet_active %}active{% endblock faucet_active %}
-{% block autofaucet_active %}{% endblock autofaucet_active %}
-{% block shortlinks_active %}{% endblock shortlinks_active %}
-{% block offerwall_active %}{% endblock offerwall_active %}
-{% block ptc_active %}{% endblock ptc_active %}
-{% block createads_active %}{% endblock createads_active %}
-{% block manageads_active %}{% endblock manageads_active %}
-
 {% block page_name %}Faucet{% endblock page_name %}
 
 {% block content %}
 
-{% include 'includes/beautyToast.html' %}
+{% comment %} {% include 'includes/beautyToast.html' %} {% endcomment %}
+{% include 'includes/sweetalert.html' %}
 
 
+<!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
         <i class='bx bxs-coin-stack'></i>
         <span class="text">
-            <h3>{{ request.user.profile.balance }}</h3>
+            <h3>{{ faucet_coin }}</h3>
             <p>Coin Rewards</p>
         </span>
     </li>
     <li>
         <i class="bx bxs-bolt"></i>
         <span class="text">
-            <h3>{{ request.user.profile.energy }}</h3>
+            <h3>{{ faucet_energy }}</h3>
             <p>Energy Gain</p>
         </span>
     </li>
     <li>
         <i class='bx bxs-time-five'></i>
         <span class="text">
-            <h3>{{ request.user.profile.dep_balance }}</h3>
+            <h3 class="timer_from_model" id="timer-from-model">{{ faucet_wait }}</h3>
+            <h3 id="faucet-timer"></h3>
             <p>Timer</p>
         </span>
     </li>
@@ -61,7 +53,7 @@
     <div class="faucet">
         <span class="faucet_header">Claim Faucet Rewards</span>
         <div class="faucet__reward">
-            <p>254.99</p>
+            <p> {{ faucet_coin }} </p>
         </div>
 
         <form method="post" class="claim__faucet">
@@ -71,7 +63,7 @@
             <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
             {% comment %} <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait|date:"U" }}</span> {% endcomment %}
             <div class="claim__div">
-                <button disabled type="submit" class="claim__button" id= "claim-button" >
+                <button disabled type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
                 </button>
             </div>
@@ -81,10 +73,6 @@
     <div class="faucet_right_ad"></div>
 
 </div>
-
-
-
-
 
 
 

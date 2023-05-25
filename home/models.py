@@ -13,22 +13,28 @@ from unixtimestampfield.fields import UnixTimeStampField
 class Profile(core_model):
     user = models.OneToOneField(User, on_delete=models.CASCADE , related_name="profile")
     balance = models.FloatField(max_length=20 , default=0, blank=True, null=True)
-    dep_balance = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
+    advertiser_balance = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     energy = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     total_referrals = models.IntegerField(default=0 , blank=True, null=True)
     level = models.IntegerField(default=0 , blank=True, null=True)
     exp = models.IntegerField(default=0 , blank=True, null=True)
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
+    referral_rewards = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     referral_link = models.CharField( max_length=100 , null=True , blank=True )
     referral_code = models.CharField( max_length=50 , null=True , blank=True )
     referred_by = models.ForeignKey(User, on_delete= models.CASCADE, blank=True, null=True, related_name='ref_by')
     is_email_verified = models.BooleanField(default=False)
+    is_account_banned = models.BooleanField(default=False)
     email_token = models.CharField(max_length=50 , null=True , blank=True)
     created_at = UnixTimeStampField(auto_now_add=True, null=True, blank=True )
     # updated_at = models.DateTimeField(auto_now=True, null=True, blank=True )
     updated_at = UnixTimeStampField(auto_now=True, null=True, blank=True )
-    last_faucet_claim = UnixTimeStampField(auto_now=True, null=True, blank=True )
+    last_faucet_claim = UnixTimeStampField( default = 1683179400 )
+    last_autofaucet_claim = UnixTimeStampField( default = 1683179400 )
+    last_rps_played = UnixTimeStampField( default = 1683179400 )
     faucet_wait = UnixTimeStampField( default = 1683179400 )
+    autofaucet_violation_checker = UnixTimeStampField( default = 1683179400 )
+    
 
     def __str__(self):
         return self.user.username
@@ -70,9 +76,9 @@ def send_email_token( sender, instance , created , **kwargs):
 
 
 class Setting(models.Model):
-    setting_name = models.CharField( max_length=100 , null=True , blank=True, default= "My name is Jahid Hassan Noor")
-    setting_value = models.TextField( null=True , blank=True, default= "What else you want to know???" )
+    setting_name = models.CharField( max_length=100 , null=True , blank=True, default= "setting name")
+    setting_value = models.TextField( null=True , blank=True, default= "setting value" )
 
 
     def __str__(self):
-        return f"{self.id} - {self.setting_name}"
+        return self.setting_name
