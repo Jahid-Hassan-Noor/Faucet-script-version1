@@ -3,19 +3,48 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
-from django.contrib.sites.shortcuts import get_current_site
 from django.http import HttpResponseRedirect, HttpResponse
-from .models import Profile
+from home.models import *
+from user_app.views.views_common_functions import *
 
 # Create your views here.
 
 
                         #  Home View 
 
-
 def home(request, *args, **kwargs):
-    # current_site = get_current_site(request)
     referral_code = str(kwargs.get('referral_code'))
+
+    def get_total_users():
+        qs = Profile.objects.all()
+        return len(list(qs))
+
+    # Name Settings 
+    website_name_get = "website_name"
+    website_total_coins_claimed_get = "website_total_coins_claimed"
+    website_total_withdrawals_get = "website_total_withdrawals"
+
+
+    # Getting Settings 
+    website_name_setting = Setting.objects.get( setting_name = website_name_get )
+    website_total_coins_claimed_setting = Setting.objects.get( setting_name = website_total_coins_claimed_get )
+    website_total_withdrawals_setting = Setting.objects.get( setting_name = website_total_withdrawals_get )
+
+
+    # Converting Settings Value 
+    website_name = website_name_setting.setting_value
+    website_total_users = convert_userdata_in_MK(get_total_users())
+    website_total_coins_claimed = convert_userdata_in_MK(float(website_total_coins_claimed_setting.setting_value))
+    website_total_withdrawals = convert_userdata_in_MK(int(website_total_withdrawals_setting.setting_value))
+
+
+    context = { 
+                'website_name': website_name,
+                'website_total_users': website_total_users,
+                'website_total_coins_claimed': website_total_coins_claimed,
+                'website_total_withdrawals': website_total_withdrawals,
+
+               }
     try:
         profile = Profile.objects.get(referral_code = referral_code)
         request.session['ref_profile'] = str(profile.uid)
@@ -23,14 +52,11 @@ def home(request, *args, **kwargs):
 
     except Exception as e:
         pass
-        # return render(request , "home/error_pages/error500.html")
-    return render(request , "home/index.html")
+    return render(request , "home/index.html", context)
 
 
 
-                        # Errors View 
-
-
+                        # Errors Views 
 
 def error404(request, exception):
     return render(request , "home/error_pages/error404.html")
@@ -44,8 +70,6 @@ def error403(request, exception):
 
 
                         #    Register View 
-
-
 
 def register(request):    # sourcery skip: extract-method, low-code-quality
     profile_id = request.session.get('ref_profile')
@@ -186,7 +210,6 @@ def activate_email(request , email_token):
 
             # Logout View 
             
-
 @login_required(login_url='login')
 def logout(request):
     auth_logout(request)

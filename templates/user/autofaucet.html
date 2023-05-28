@@ -25,6 +25,10 @@
 
 {% include 'includes/sweetalert.html' %}
 
+
+<!-- Check the status of the page -->
+{% if autofaucet_status == "on" %}
+<!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
         <i class='bx bxs-coin-stack'></i>
@@ -76,7 +80,9 @@
 
 </div>
 
-
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 {% endblock content %}
 
 

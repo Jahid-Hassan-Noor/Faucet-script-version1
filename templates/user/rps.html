@@ -12,7 +12,8 @@
 
 {% block content %}
 
-
+<!-- Check the status of the page -->
+{% if rps_status == "on" %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -69,7 +70,7 @@
 <form method="post" class="rps__send-result-backend" id="rps-form">
     {% csrf_token %}
     <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
-    <input type="text" class="hide__input-display" name="current-time" id="rps-result" value="">
+    <input type="text" class="hide__input-display" name="rps-result" id="rps-result" value="">
     <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
     <div class="claim__div">
         <button type="submit" class="claim__button" id="claim-button">
@@ -78,7 +79,9 @@
     </div>
 </form>
 
-
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 {% endblock content %}
 
 

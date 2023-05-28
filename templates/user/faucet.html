@@ -12,10 +12,10 @@
 
 {% block content %}
 
-{% comment %} {% include 'includes/beautyToast.html' %} {% endcomment %}
 {% include 'includes/sweetalert.html' %}
 
-
+<!-- Check the status of the page -->
+{% if faucet_status == "on" %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -74,9 +74,9 @@
 
 </div>
 
-
-
-
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 {% endblock content %}
 
 

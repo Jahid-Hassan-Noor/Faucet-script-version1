@@ -27,9 +27,6 @@ let progress = setInterval(() => {
       #aec7fa ${progressValue * 3.6}deg
   )`;
 
-  const now = new Date().getTime();
-  const curTime = Math.floor(now / 1000);
-  currentTime.value = curTime;
 
   if (progressValue == progressEndValue) {
     clearInterval(progress);
@@ -47,3 +44,12 @@ let progress = setInterval(() => {
 if (window.history.replaceState) {
   window.history.replaceState(null, null, window.location.href);
 }
+
+setInterval(() => {
+
+  const now = new Date().getTime();
+  const curTime = Math.floor(now / 1000);
+  currentTime.value = curTime;
+
+
+}, 1000);

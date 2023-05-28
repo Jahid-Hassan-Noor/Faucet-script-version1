@@ -27,7 +27,7 @@
   <!-- ======= Header ======= -->
 <header class="header" id="header">
   <nav class="nav container">
-    <a href="#" class="nav__logo">ClaimCrypto</a>
+    <a href="#" class="nav__logo">{{ website_name }}</a>
 
     <div class="nav__menu" id="nav-menu">
       <ul class="nav__list grid">
@@ -94,7 +94,7 @@
       </div>
 
       <div class="home__data" data-aos="fade-up" data-aos-delay="400">
-        <h2 class="home__title">Welcome to<br>ClaimCrypto</h2>
+        <h2 class="home__title">Welcome to<br>{{ website_name }}</h2>
         {% include 'includes/sweetalert.html' %}
         <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
 
@@ -120,7 +120,7 @@
         {% endif %}
       </div>
     </div>      
-    <div class="home__scroll" data-aos="zoom-out">
+    <div class="home__scroll" data-aos="zoom-in">
       <a href="#stats" class="home__scroll-button button--flex">
         <i class='bx bx-mouse home__scroll-mouse'></i>
         <span class="home__scroll-name">Scroll Down</span>
@@ -136,23 +136,23 @@
 <section class="stats section" id="stats">
   <h2 class="section__title" data-aos="fade-up">Statistics</h2>
   <div class="stats__container container grid" >
-    <img src="/static/img/stats.jpg" alt="" class="stats__img" data-aos="fade-right">
+    <img src="/static/img/stats.jpg" alt="" class="stats__img" data-aos="zoom-in">
   
-    <div class="stats__data" data-aos="fade-left">
+    <div class="stats__data" data-aos="zoom-in">
       <div class="stats__info">
         <div class="stats__box">
           <i class='bx bx-wink-smile stats__icon'></i>
-          <h3 class="stats__count">585</h3>
+          <h3 class="stats__count"> {{ website_total_users }} </h3>
           <span class="stats__title">Happy Users</span>
         </div>
         <div class="stats__box">
           <i class='bx bxl-bitcoin stats__icon'></i>
-          <h3 class="stats__count">125455</h3>
+          <h3 class="stats__count"> {{ website_total_coins_claimed }} </h3>
           <span class="stats__title">Coins Earned</span>
         </div>
         <div class="stats__box">
           <i class='bx bx-download stats__icon'></i>
-          <h3 class="stats__count">215</h3>
+          <h3 class="stats__count"> {{ website_total_withdrawals }} </h3>
           <span class="stats__title">Withdrawals</span>
         </div>
       </div>
@@ -518,7 +518,7 @@
   <div class="footer__bg">
     <div class="footer__container container grid">
       <div>
-        <h1 class="footer__title">ClaimCrypto</h1>
+        <h1 class="footer__title">{{ website_name }}</h1>
         <span class="footer__subtitle">Earn free Crypto Currencies.</span>
       </div>
 
@@ -546,7 +546,7 @@
     <p class="footer__copyright">
 
       Code with <i class='bx bxs-heart footer__love'></i> <br/>
-      &#169; <span id="currentYear"></span> ClaimCrypto.<br>All rights reserved.
+      &#169; <span id="currentYear"></span> {{ website_name }}.<br>All rights reserved.
     
     </p>
   </div>
@@ -558,7 +558,7 @@
 
 
 <!-- ======= Scroll top ======= -->
-<a href="#" class="scrollup" id="scroll-up">
+<a href="#" class="scrollup" id="scroll-up" data-aos="fade-up">
   <i class='bx bx-up-arrow-alt scrollup__icon'></i>
 </a>
 

@@ -6,16 +6,14 @@ from django.dispatch import receiver
 from django.contrib.sites.models import Site
 import uuid
 from core.emails import send_account_activation_email
-from unixtimestampfield.fields import UnixTimeStampField
 
 # Create your models here.
 
 class Profile(core_model):
     user = models.OneToOneField(User, on_delete=models.CASCADE , related_name="profile")
-    balance = models.FloatField(max_length=20 , default=0, blank=True, null=True)
-    advertiser_balance = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
+    balance = models.FloatField(max_length=20 , default=0)
+    advertiser_balance = models.FloatField(max_length=20 , default=0)
     energy = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
-    total_referrals = models.IntegerField(default=0 , blank=True, null=True)
     level = models.IntegerField(default=0 , blank=True, null=True)
     exp = models.IntegerField(default=0 , blank=True, null=True)
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
@@ -26,14 +24,16 @@ class Profile(core_model):
     is_email_verified = models.BooleanField(default=False)
     is_account_banned = models.BooleanField(default=False)
     email_token = models.CharField(max_length=50 , null=True , blank=True)
-    created_at = UnixTimeStampField(auto_now_add=True, null=True, blank=True )
-    # updated_at = models.DateTimeField(auto_now=True, null=True, blank=True )
-    updated_at = UnixTimeStampField(auto_now=True, null=True, blank=True )
-    last_faucet_claim = UnixTimeStampField( default = 1683179400 )
-    last_autofaucet_claim = UnixTimeStampField( default = 1683179400 )
-    last_rps_played = UnixTimeStampField( default = 1683179400 )
-    faucet_wait = UnixTimeStampField( default = 1683179400 )
-    autofaucet_violation_checker = UnixTimeStampField( default = 1683179400 )
+    created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True )
+    updated_at = models.DateTimeField(auto_now=True, null=True, blank=True )
+    last_faucet_claim = models.IntegerField( default = 1683179400 )
+    last_autofaucet_claim = models.IntegerField( default = 1683179400 )
+    last_shortlink_claim = models.IntegerField( default = 1683179400 )
+    last_rps_played = models.IntegerField( default = 1683179400 )
+    faucet_wait = models.IntegerField( default = 1683179400 )
+    autofaucet_violation_checker = models.IntegerField( default = 1683179400 )
+    shortlink_timeout = models.IntegerField( default = 1683179400 )
+    currently_claiming_shortlink = models.CharField(max_length=50 , null=True , blank=True)
     
 
     def __str__(self):

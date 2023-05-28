@@ -4,27 +4,66 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
-<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/user/shortlinks.css">
 
 {% endblock stylesheets %}
-
-{% block dashboard_active %}{% endblock dashboard_active %}
-{% block withdraw_active %}{% endblock withdraw_active %}
-{% block faucet_active %}{% endblock faucet_active %}
-{% block autofaucet_active %}{% endblock autofaucet_active %}
 {% block shortlinks_active %}active{% endblock shortlinks_active %}
-{% block offerwall_active %}{% endblock offerwall_active %}
-{% block ptc_active %}{% endblock ptc_active %}
-{% block createads_active %}{% endblock createads_active %}
-{% block manageads_active %}{% endblock manageads_active %}
-
-{% block page_name %}{% endblock page_name %}
+{% block page_name %}Shortlinks{% endblock page_name %}
 
 {% block content %}
 
-{% include 'includes/beautyToast.html' %}
+{% include 'includes/sweetalert.html' %}
 
+<!-- Check the status of the page -->
+{% if shortlinks_status == "on" %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-help-circle'></i>
+        <span class="text">
+            <h3>{{ shortlinks_left }}</h3>
+            <p>Shortlinks left</p>
+        </span>
+    </li>
+
+    <li>
+
+    </li>
+</ul>
+
+
+<!-- shortlinks Claim Container -->
+
+
+<div class="shortlinks_container">
+    
+    <div class="shortlinks">
+        <span class="shortlinks_header">Claim shortlinks Rewards</span>
+        <div class="shortlinks__rewards">
+
+            <p class="coin_reward"> 201 </p>
+            <p class="energy_gain"> 15 </p>
+
+        </div>
+
+        <form method="post" class="claim__shortlinks">
+            {% csrf_token %}
+            <input type="text" class="hide__input-display current-time" name="current-time" id="current-time" value="">
+            <input type="text" class="hide__input-display" name="shortlink-uid" id="shortlink-uid" value="{{ shortlink_uid }}">
+            <div class="claim__div">
+                <button type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+
+</div>
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 
 {% endblock content %}
 
