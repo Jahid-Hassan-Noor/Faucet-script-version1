@@ -9,4 +9,4 @@ from user_app.views.views_common_functions import *
 @login_required(login_url='login')
 def offerwall(request):
 
-    return render(request , "user/faucet.html" )
+    return render(request , "user/offerwall.html" )

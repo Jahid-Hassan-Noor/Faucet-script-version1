@@ -58,7 +58,32 @@
             </a>
         </div>
     </div>
+</div>
 
+<div class="user_level-container">
+
+    <div class="user_level_left_ad"></div>
+
+    <div class="progressbar-container">
+        <div class="circular-progress">
+            <div class="value-container">0%</div>
+        </div>
+
+        {% if level_up_button == "show" %}
+        <form method="post" class="claim__user_level">
+            {% csrf_token %}
+            <div class="claim__div" id="claim-button-div">
+                <button type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-chevrons-up'></i> Upgrade Level</span>
+                </button>
+            </div>
+            {% endif %}
+        </form>
+        <p class="level_message"><i class='bx bx-send'></i> {{ level_message }} </p>
+        <p id="progress_percent">{{ progress_percent }} </p>
+    </div>
+
+    <div class="user_level_right_ad"></div>
 
 </div>
 
@@ -69,5 +94,5 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-
+<script src="/static/js/user/profile.js"></script>
 {% endblock javascripts %}

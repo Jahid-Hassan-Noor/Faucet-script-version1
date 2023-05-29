@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import *
+from user_app.models import *
 
 class FaucetAdmin(admin.ModelAdmin):
     readonly_fields = ('faucet_claim_time', )
@@ -26,3 +26,4 @@ admin.site.register(Shortlink_history, ShortlinkAdmin),
 admin.site.register(Rps_history, RpsAdmin),
 admin.site.register(Offerwall_history, OfferwallAdmin),
 admin.site.register(Ptc_history, PtcAdmin),
+admin.site.register(Ptcs_created),

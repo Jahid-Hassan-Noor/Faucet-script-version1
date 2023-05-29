@@ -38,6 +38,13 @@
         </span>
     </li>
     <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ level_bonus }}</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+    <li>
         <i class="bx bxs-bolt"></i>
         <span class="text">
             <h3>{{ autofaucet_energy_cost }}</h3>
@@ -79,7 +86,6 @@
     <div class="autofaucet_right_ad"></div>
 
 </div>
-
 {% else %}
 {% include 'includes/under_maintenance.html' %}
 {% endif %}

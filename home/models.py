@@ -44,6 +44,7 @@ class Profile(core_model):
         qs = Profile.objects.all()
 
         return [profile for profile in qs if profile.referred_by == self.user]
+    
 
     def save(self, *args, **kwargs):
         if self.email_token is None:

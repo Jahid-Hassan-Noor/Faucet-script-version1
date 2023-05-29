@@ -1,66 +1,9 @@
-@import url("https://fonts.googleapis.com/css?family=Abel|Aguafina+Script|Artifika|Athiti|Condiment|Dosis|Droid+Serif|Farsan|Gurajada|Josefin+Sans|Lato|Lora|Merriweather|Noto+Serif|Open+Sans+Condensed:300|Playfair+Display|Rasa|Sahitya|Share+Tech|Text+Me+One|Titillium+Web");
-
-#content main .box-info {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  grid-gap: 24px;
-  margin-top: 36px;
-}
-#content main .box-info li {
-  padding: 24px;
-  background: var(--light);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  grid-gap: 24px;
-}
-#content main .box-info li .bx {
-  width: 80px;
-  height: 80px;
-  border-radius: 10px;
-  font-size: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-#content main .box-info li:nth-child(1) .bx {
-  background: var(--light-yellow);
-  color: var(--yellow);
-}
-#content main .box-info li:nth-child(2) .bx {
-  background: var(--light-blue);
-  color: var(--blue);
-}
-#content main .box-info li:nth-child(3) .bx {
-  background: var(--light-orange);
-  color: var(--orange);
-}
-#content main .box-info li:nth-child(4) .bx {
-  background: var(--light-purple);
-  color: var(--purple);
-}
-#content main .box-info li:nth-child(5) .bx {
-  background: var(--light-green);
-  color: var(--green);
-}
-#content main .box-info li .text h3 {
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--dark);
-}
-#content main .box-info li .text p {
-  color: var(--dark);
-}
-
-
-
 
 /* Referral Rewards Container  */
 
-
 .referral_rewards_container {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: 1fr 1.5fr 1fr;
   grid-gap: 24px;
   margin-top: 36px;
 }
@@ -412,9 +355,6 @@ tbody tr.hide td p {
 }
 
 @media screen and (max-width: 576px) {
-  #content main .box-info {
-    grid-template-columns: 1fr;
-  }
   
   .referral_rewards_container {
     grid-template-columns: 1fr;

@@ -1,7 +1,9 @@
 from home.models import *
 
 # General functions which will be used in many views 
-def referral_commission_function(a,b):
+
+# Function to convert bonus amount 
+def bonus_percent_function(a,b):
     divided_amount = a/100
     return divided_amount * b
 
@@ -40,6 +42,16 @@ def getting_referrer_referral_rewards_function(a):
         referrer_profile = None
         referral_rewards = 0
     return referral_rewards
+
+def getting_referrer_exp_function(a):
+    referrer_check = Profile.objects.filter(user = a)
+    if referrer_check.exists():
+        referrer_profile = Profile.objects.get(user = a)
+        referrer_exp = referrer_profile.exp
+    else:
+        referrer_profile = None
+        referrer_exp = 0
+    return referrer_exp
 
 def getting_referrer_uid_function(a):
     referrer_check = Profile.objects.filter(user = a)

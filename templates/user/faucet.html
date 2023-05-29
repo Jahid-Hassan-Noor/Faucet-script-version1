@@ -26,6 +26,13 @@
         </span>
     </li>
     <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ level_bonus }}</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+    <li>
         <i class="bx bxs-bolt"></i>
         <span class="text">
             <h3>{{ faucet_energy }}</h3>
@@ -53,7 +60,7 @@
     <div class="faucet">
         <span class="faucet_header">Claim Faucet Rewards</span>
         <div class="faucet__reward">
-            <p> {{ faucet_coin }} </p>
+            <p> {{ faucet_coin_with_commission }} </p>
         </div>
 
         <form method="post" class="claim__faucet">

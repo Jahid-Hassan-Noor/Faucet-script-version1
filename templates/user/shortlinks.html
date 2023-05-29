@@ -8,7 +8,7 @@
 
 {% endblock stylesheets %}
 {% block shortlinks_active %}active{% endblock shortlinks_active %}
-{% block page_name %}Shortlinks{% endblock page_name %}
+{% block page_name %}PTC{% endblock page_name %}
 
 {% block content %}
 
@@ -25,9 +25,12 @@
             <p>Shortlinks left</p>
         </span>
     </li>
-
     <li>
-
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ request.user.profile.level }}%</h3>
+            <p>Level Bonus</p>
+        </span>
     </li>
 </ul>
 

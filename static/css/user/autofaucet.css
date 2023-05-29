@@ -1,58 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap");
-
-#content main .box-info {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  grid-gap: 24px;
-  margin-top: 36px;
-}
-#content main .box-info li {
-  padding: 24px;
-  background: var(--light);
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  grid-gap: 24px;
-}
-#content main .box-info li .bx {
-  width: 80px;
-  height: 80px;
-  border-radius: 10px;
-  font-size: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#content main .box-info li:nth-child(1) .bx {
-  background: var(--light-orange);
-  color: var(--orange);
-}
-#content main .box-info li:nth-child(2) .bx {
-  background: var(--light-blue);
-  color: var(--blue);
-}
-#content main .box-info li:nth-child(3) .bx {
-  background: var(--light-purple);
-  color: var(--purple);
-}
-#content main .box-info li .text h3 {
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--dark);
-}
-#content main .timer_from_model {
-  display: none;
-}
-#content main .box-info li .text p {
-  color: var(--dark);
-}
 
 /* Auto Faucet Container  */
 
 #content .autofaucet-container {
   display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: 1fr 1.5fr 1fr;
   grid-gap: 24px;
   margin-top: 36px;
 }

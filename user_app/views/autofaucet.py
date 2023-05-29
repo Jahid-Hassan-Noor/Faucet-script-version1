@@ -14,6 +14,8 @@ def autofaucet(request):
     profile = Profile.objects.get(user = request.user)
     user_balance = profile.balance
     user_energy = profile.energy
+    user_level = profile.level
+    user_exp = profile.exp
     autofaucet_violation_checker = int(profile.autofaucet_violation_checker)
     referred_by = profile.referred_by
 
@@ -43,6 +45,7 @@ def autofaucet(request):
     autofaucet_status = autofaucet_status_setting.setting_value
     autofaucet_wait = int(autofaucet_wait_setting.setting_value)
     autofaucet_coin = float(autofaucet_coin_setting.setting_value)
+    level_bonus = bonus_percent_function(autofaucet_coin, user_level)
     autofaucet_energy_cost = float(autofaucet_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
@@ -51,6 +54,7 @@ def autofaucet(request):
                 'autofaucet_status': autofaucet_status,
                 'autofaucet_wait': autofaucet_wait,
                 'autofaucet_coin' : autofaucet_coin,
+                'level_bonus' :level_bonus,
                 'autofaucet_energy_cost' : autofaucet_energy_cost,
                }
 
@@ -60,17 +64,16 @@ def autofaucet(request):
         user_uid = request.POST.get('user-uid')
 
         # Updating values to send to Database 
-        commission_amount = referral_commission_function(autofaucet_coin, referral_commission)
+        commission_amount = bonus_percent_function(autofaucet_coin, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_autofaucet_claim = int(current_time)
         update_autofaucet_violation_checker = int(current_time) + autofaucet_wait
         update_user_energy = user_energy - autofaucet_energy_cost
-        update_user_balance = user_balance + autofaucet_coin
+        update_user_balance = user_balance + autofaucet_coin + level_bonus
+        update_user_exp = user_exp + 1
         updated_website_total_coins_claimed = website_total_coins_claimed + autofaucet_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
 
-        print(updated_website_total_coins_claimed)
-        print(updated_total_coins)
 
         if autofaucet_violation_checker > update_last_autofaucet_claim:
             Profile.objects.filter( uid = user_uid ).update(
@@ -87,6 +90,7 @@ def autofaucet(request):
 
                 balance = update_user_balance,
                 energy = update_user_energy,
+                exp = update_user_exp,
                 last_autofaucet_claim = update_last_autofaucet_claim,
                 autofaucet_violation_checker = update_autofaucet_violation_checker,
             )
@@ -103,7 +107,7 @@ def autofaucet(request):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{autofaucet_coin} coins have been added to your balance.")
+            messages.success(request, f"{autofaucet_coin + level_bonus} coins have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/autofaucet.html" , context)

@@ -88,7 +88,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
         pass1 = request.POST.get('pass1')
         pass2 = request.POST.get('pass2')
     
-        username_check = User.objects.filter(username=username)
+        username_check = User.objects.filter(username = username)
         email_check = User.objects.filter(email=email)
 
 
@@ -200,8 +200,17 @@ def login(request):
 def activate_email(request , email_token):
     try:
         user = Profile.objects.get(email_token = email_token)
+        referred_by = user.referred_by
         user.is_email_verified = True
         user.save()
+        referrer_profile = getting_referrer_profile_function(referred_by)
+        referrer_uid = getting_referrer_uid_function(referred_by)
+        referrer_exp = getting_referrer_exp_function(referred_by)
+        updated_referrer_exp = referrer_exp + 10
+        if referrer_profile is not None:
+            Profile.objects.filter( uid = referrer_uid ).update(
+                exp = updated_referrer_exp
+            )
         return redirect('/')
     except Exception as e:
         return HttpResponse("Invalid token")

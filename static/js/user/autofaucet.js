@@ -10,7 +10,6 @@ const timerM = Math.floor((timerValue / 60) % 60);
 const timerS = Math.floor(timerValue % 60);
 autofaucetTimer.innerHTML = timerM + " : " + timerS;
 
-console.log(timerValue);
 
 let progressBar = document.querySelector(".circular-progress");
 let valueContainer = document.querySelector(".value-container");

@@ -14,8 +14,61 @@
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
-{% include 'includes/under_construction.html' %}
+{% include 'includes/sweetalert.html' %}
 
+<!-- Check the status of the page -->
+{% if ptc_status == "on" %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-help-circle'></i>
+        <span class="text">
+            <h3>{{ ptc_left }}</h3>
+            <p>ptc left</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ request.user.profile.level }}%</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+</ul>
+
+
+<!-- ptc Claim Container -->
+
+
+<div class="ptc_container">
+    
+    <div class="ptc">
+        <span class="ptc_header">Claim ptc Rewards</span>
+        <p class="ptc_description"><i class='bx bx-send'></i> Ptc rewards ptc_description kfjsfjof kfjosfj kjfksf jfofj osi fkosfi fjosf</p>
+        <div class="ptc__rewards">
+            <p class="coin_reward"> 201 </p>
+            <p class="seconds_wait"> 15 </p>
+
+        </div>
+
+        <form method="post" class="claim__ptc">
+            {% csrf_token %}
+            <input type="text" class="hide__input-display current-time" name="current-time" id="current-time" value="">
+            <input type="text" class="hide__input-display" name="ptc-uid" id="ptc-uid" value="{{ ptc_uid }}">
+            <div class="claim__div">
+                <button type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+
+</div>
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 
 {% endblock content %}
 

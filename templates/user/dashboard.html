@@ -16,41 +16,48 @@
 
 <!-- Box of showing setting Data -->
 <ul class="box-info">
-  <li>
-    <i class="bx bxs-dollar-circle"></i>
-    <span class="text">
-      <h3>{{ balance }}</h3>
-      <p>User Balance</p>
-    </span>
-  </li>
-  <li>
-    <i class="bx bxs-bolt"></i>
-    <span class="text">
-      <h3>{{ energy }}</h3>
-      <p>Energy</p>
-    </span>
-  </li>
-  <li>
-    <i class='bx bxs-megaphone'></i>
-    <span class="text">
-      <h3>{{ advertiser_balance }}</h3>
-      <p>Advertiser Balance</p>
-    </span>
-  </li>
-  <li>
-    <i class="bx bxs-group"></i>
-    <span class="text">
-      <h3>{{ total_referrals }}</h3>
-      <p>Total Referrals</p>
-    </span>
-  </li>
-  <li>
-    <i class="bx bxs-chevrons-up"></i>
-    <span class="text">
-      <h3>{{ request.user.profile.level }}</h3>
-      <p>Current Level</p>
-    </span>
-  </li>
+    <li>
+      <i class="bx bxs-dollar-circle"></i>
+      <span class="text">
+        <h3>{{ balance }}</h3>
+        <p>User Balance</p>
+      </span>
+    </li>
+    <li>
+      <i class="bx bxs-chevrons-up"></i>
+      <span class="text">
+        <h3>{{ request.user.profile.level }}</h3>
+        <p>Current Level</p>
+      </span>
+    </li>
+    <li>
+      <i class="bx bxs-bolt"></i>
+      <span class="text">
+        <h3>{{ energy }}</h3>
+        <p>Energy</p>
+      </span>
+    </li>
+    <li>
+      <i class='bx bxs-certification'></i>
+      <span class="text">
+        <h3>{{ request.user.profile.exp }}</h3>
+        <p>Exp Points</p>
+      </span>
+    </li>
+    <li>
+      <i class="bx bxs-group"></i>
+      <span class="text">
+        <h3>{{ total_referrals }}</h3>
+        <p>Total Referrals</p>
+      </span>
+    </li>
+    <li>
+      <i class='bx bxs-megaphone'></i>
+      <span class="text">
+        <h3>{{ advertiser_balance }}</h3>
+        <p>Advertiser Balance</p>
+      </span>
+    </li>
 </ul>
 
 

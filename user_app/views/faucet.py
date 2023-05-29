@@ -14,6 +14,8 @@ def faucet(request):
     profile = Profile.objects.get(user = request.user)
     user_balance = profile.balance
     user_energy = profile.energy
+    user_level = profile.level
+    user_exp = profile.exp
     referred_by = profile.referred_by
 
     # Getting Referrer account access
@@ -41,14 +43,18 @@ def faucet(request):
     faucet_status = faucet_status_setting.setting_value
     faucet_wait = int(faucet_wait_setting.setting_value)
     faucet_coin = float(faucet_coin_setting.setting_value)
+    level_bonus = bonus_percent_function(faucet_coin, user_level)
     faucet_energy = float(faucet_energy_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
+    faucet_coin_with_commission = faucet_coin + level_bonus
 
     context = { 
                 'faucet_status' : faucet_status,
                 'faucet_wait': faucet_wait,
                 'faucet_coin' : faucet_coin,
+                'faucet_coin_with_commission' : faucet_coin_with_commission,
+                'level_bonus' :level_bonus,
                 'faucet_energy' : faucet_energy,
                }
 
@@ -57,13 +63,14 @@ def faucet(request):
         current_time = request.POST.get('current-time')
         user_uid = request.POST.get('user-uid')
 
-        commission_amount = referral_commission_function(faucet_coin, referral_commission)
+        commission_amount = bonus_percent_function(faucet_coin, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_faucet_claim = int(current_time)
         faucet_wait_from_db = int(profile.faucet_wait)
         update_faucet_wait = int(current_time) + faucet_wait
-        update_user_balance = user_balance + faucet_coin
+        update_user_balance = user_balance + faucet_coin + level_bonus
         update_user_energy = user_energy + faucet_energy
+        update_user_exp = user_exp + 1
         updated_website_total_coins_claimed = website_total_coins_claimed + faucet_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
 
@@ -79,6 +86,7 @@ def faucet(request):
 
                 balance = update_user_balance,
                 energy = update_user_energy,
+                exp = update_user_exp,
                 last_faucet_claim = update_last_faucet_claim,
                 faucet_wait = update_faucet_wait,
 
@@ -96,7 +104,7 @@ def faucet(request):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{faucet_coin} coins have been added to your balance.")
+            messages.success(request, f"{faucet_coin + level_bonus} coins have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/faucet.html" , context)
