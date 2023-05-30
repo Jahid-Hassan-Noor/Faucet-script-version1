@@ -163,18 +163,18 @@
 
 <!-- ======= Features ======= -->
 
-<section class="features section" id="features">
+<section class="features section" id="features"> 
   <h2 class="section__title" data-aos="fade-up">Features</h2>
-  <div class="features__container container grid" data-aos="zoom-in">
+  <div class="features__container container grid" >
 
+    {% if features %}
+    {% for f in features %}
     {% comment %} feature 1 {% endcomment %}
-    <div class="features__content">
+    <div class="features__content" data-aos="zoom-in">
       <div>
-        <i class='bx bxs-gift features__icon'></i>
-        <h3 class="features__title">Faucet</h3>
+        <i class='{{ f.feature_icon }} features__icon'></i>
+        <h3 class="features__title"> {{ f.feature_title }} </h3>
       </div>
-    
-
       <span class="button button--flex button--small button--link features__button">
         view more
         <i class='bx bx-right-arrow-alt button__icon'></i>  
@@ -182,111 +182,13 @@
     </div>
     <div class="features__modal">
       <div class="features__modal-content">
-        <h4 class="features__modal-title">Faucet</h4>
+        <h4 class="features__modal-title">{{ f.feature_title }}</h4>
         <i class='bx bx-x-circle features__modal-close'></i>
-        <p>Earn litecoin in every 1 minutes</p>
+        <p>{{ f.feature_description }}</p>
       </div>
     </div>
-    {% comment %} feature 2 {% endcomment %}
-    <div class="features__content">
-      <div>
-        <i class='bx bxs-gift features__icon'></i>
-        <h3 class="features__title">Faucet</h3>
-      </div>
-    
-
-      <span class="button button--flex button--small button--link features__button">
-        view more
-        <i class='bx bx-right-arrow-alt button__icon'></i>  
-      </span>
-    </div>
-    <div class="features__modal">
-      <div class="features__modal-content">
-        <h4 class="features__modal-title">Faucet</h4>
-        <i class='bx bx-x-circle features__modal-close'></i>
-        <p>Earn litecoin in every 1 minutes</p>
-      </div>
-    </div>
-    {% comment %} feature 3 {% endcomment %}
-    <div class="features__content">
-      <div>
-        <i class='bx bxs-gift features__icon'></i>
-        <h3 class="features__title">Faucet</h3>
-      </div>
-    
-
-      <span class="button button--flex button--small button--link features__button">
-        view more
-        <i class='bx bx-right-arrow-alt button__icon'></i>  
-      </span>
-    </div>
-    <div class="features__modal">
-      <div class="features__modal-content">
-        <h4 class="features__modal-title">Faucet</h4>
-        <i class='bx bx-x-circle features__modal-close'></i>
-        <p>Earn litecoin in every 1 minutes</p>
-      </div>
-    </div>
-    {% comment %} feature 4 {% endcomment %}
-    <div class="features__content">
-      <div>
-        <i class='bx bxs-gift features__icon'></i>
-        <h3 class="features__title">Faucet</h3>
-      </div>
-    
-
-      <span class="button button--flex button--small button--link features__button">
-        view more
-        <i class='bx bx-right-arrow-alt button__icon'></i>  
-      </span>
-    </div>
-    <div class="features__modal">
-      <div class="features__modal-content">
-        <h4 class="features__modal-title">Faucet</h4>
-        <i class='bx bx-x-circle features__modal-close'></i>
-        <p>Earn litecoin in every 1 minutes</p>
-      </div>
-    </div>
-    {% comment %} feature 5 {% endcomment %}
-    <div class="features__content">
-      <div>
-        <i class='bx bxs-gift features__icon'></i>
-        <h3 class="features__title">Faucet</h3>
-      </div>
-    
-
-      <span class="button button--flex button--small button--link features__button">
-        view more
-        <i class='bx bx-right-arrow-alt button__icon'></i>  
-      </span>
-    </div>
-    <div class="features__modal">
-      <div class="features__modal-content">
-        <h4 class="features__modal-title">Faucet</h4>
-        <i class='bx bx-x-circle features__modal-close'></i>
-        <p>Earn litecoin in every 1 minutes</p>
-      </div>
-    </div>
-    {% comment %} feature 6 {% endcomment %}
-    <div class="features__content">
-      <div>
-        <i class='bx bxs-gift features__icon'></i>
-        <h3 class="features__title">Faucet</h3>
-      </div>
-    
-
-      <span class="button button--flex button--small button--link features__button">
-        view more
-        <i class='bx bx-right-arrow-alt button__icon'></i>  
-      </span>
-    </div>
-    <div class="features__modal">
-      <div class="features__modal-content">
-        <h4 class="features__modal-title">Faucet</h4>
-        <i class='bx bx-x-circle features__modal-close'></i>
-        <p>Earn litecoin in every 1 minutes</p>
-      </div>
-    </div>
+    {% endfor %} 
+    {% endif %}
   </div>
 </section>
 

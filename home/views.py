@@ -5,6 +5,7 @@ from django.contrib.auth import authenticate, login as auth_login, logout as aut
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse
 from home.models import *
+from manager_app.models import *
 from user_app.views.views_common_functions import *
 
 # Create your views here.
@@ -19,16 +20,11 @@ def home(request, *args, **kwargs):
         qs = Profile.objects.all()
         return len(list(qs))
 
-    # Name Settings 
-    website_name_get = "website_name"
-    website_total_coins_claimed_get = "website_total_coins_claimed"
-    website_total_withdrawals_get = "website_total_withdrawals"
-
 
     # Getting Settings 
-    website_name_setting = Setting.objects.get( setting_name = website_name_get )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = website_total_coins_claimed_get )
-    website_total_withdrawals_setting = Setting.objects.get( setting_name = website_total_withdrawals_get )
+    website_name_setting = Setting.objects.get( setting_name = "website_name" )
+    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+    website_total_withdrawals_setting = Setting.objects.get( setting_name = "website_total_withdrawals" )
 
 
     # Converting Settings Value 
@@ -38,11 +34,17 @@ def home(request, *args, **kwargs):
     website_total_withdrawals = convert_userdata_in_MK(int(website_total_withdrawals_setting.setting_value))
 
 
+    # Getting Features for Home Page
+    features = Feature.objects.all()
+
+
     context = { 
+                'features': features,
                 'website_name': website_name,
                 'website_total_users': website_total_users,
                 'website_total_coins_claimed': website_total_coins_claimed,
                 'website_total_withdrawals': website_total_withdrawals,
+
 
                }
     try:
@@ -73,7 +75,6 @@ def error403(request, exception):
 
 def register(request):    # sourcery skip: extract-method, low-code-quality
     profile_id = request.session.get('ref_profile')
-    print('profile_id', profile_id)
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('manager_dashboard')
@@ -196,7 +197,6 @@ def login(request):
             #   Activate Email View 
 
 
-    
 def activate_email(request , email_token):
     try:
         user = Profile.objects.get(email_token = email_token)

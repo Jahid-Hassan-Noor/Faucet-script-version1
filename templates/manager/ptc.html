@@ -1,20 +1,54 @@
-{% extends "user/base.html" %}
+{% extends "manager/base.html" %}
 
 {% block title %}{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/manager/ptc.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
-
-{% block page_name %}{% endblock page_name %}
+{% block ptc_active %}active{% endblock ptc_active %}
+{% block page_name %}PTC{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
+<form class="form">
+    
+    <div class="form_flex">
+        <label>
+            <input required="" placeholder="" type="text" class="input">
+            <span>first name</span>
+        </label>
 
+        <label>
+            <input required="" placeholder="" type="text" class="input">
+            <span>last name</span>
+        </label>
+    </div>  
+            
+    <label>
+        <input required="" placeholder="" type="email" class="input">
+        <span>email</span>
+    </label> 
+        
+    <label>
+        <input required="" type="tel" placeholder="" class="input">
+        <span>contact number</span>
+    </label>
+    <label>
+        <textarea required="" rows="3" placeholder="" class="input01"></textarea>
+        <span>message</span>
+    </label>
+    
+    <button class="fancy" href="#">
+      <span class="top-key"></span>
+      <span class="text">submit</span>
+      <span class="bottom-key-1"></span>
+      <span class="bottom-key-2"></span>
+    </button>
+</form>
 
 {% endblock content %}
 

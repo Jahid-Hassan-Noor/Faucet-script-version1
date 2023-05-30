@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
 from user_app.models import *
+from manager_app.models import *
 from user_app.views.views_common_functions import *
 
 
@@ -25,30 +26,23 @@ def autofaucet(request):
     referrer_uid = getting_referrer_uid_function(referred_by)
     
 
-    # Name Settings 
-    autofaucet_status_get = "autofaucet_status"
-    autofaucet_wait_get = "autofaucet_wait"
-    autofaucet_coin_reward_get = "autofaucet_coin_reward"
-    autofaucet_energy_cost_get = "autofaucet_energy_cost"
-    referral_commission_get = "referral_commission"
-    website_total_coins_claimed_get = "website_total_coins_claimed"
-
     # Getting Settings 
-    autofaucet_status_setting = Setting.objects.get( setting_name = autofaucet_status_get )
-    autofaucet_wait_setting = Setting.objects.get( setting_name = autofaucet_wait_get )
-    autofaucet_coin_setting = Setting.objects.get( setting_name = autofaucet_coin_reward_get )
-    autofaucet_energy_cost_setting = Setting.objects.get( setting_name = autofaucet_energy_cost_get )
-    referral_commission_setting = Setting.objects.get( setting_name = referral_commission_get )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = website_total_coins_claimed_get )
+    autofaucet_status_setting = Feature.objects.get( feature_name = "autofaucet" )
+    autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
+    autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
+    autofaucet_energy_cost_setting = Setting.objects.get( setting_name = "autofaucet_energy_cost" )
+    referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
+    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
     # Converting Settings Value 
-    autofaucet_status = autofaucet_status_setting.setting_value
+    autofaucet_status = str(autofaucet_status_setting.is_on)
     autofaucet_wait = int(autofaucet_wait_setting.setting_value)
     autofaucet_coin = float(autofaucet_coin_setting.setting_value)
     level_bonus = bonus_percent_function(autofaucet_coin, user_level)
     autofaucet_energy_cost = float(autofaucet_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
+    print(autofaucet_status)
 
     context = { 
                 'autofaucet_status': autofaucet_status,
@@ -95,7 +89,7 @@ def autofaucet(request):
                 autofaucet_violation_checker = update_autofaucet_violation_checker,
             )
 
-            Setting.objects.filter( setting_name = website_total_coins_claimed_get ).update(
+            Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
                 setting_value = updated_total_coins
             )
 

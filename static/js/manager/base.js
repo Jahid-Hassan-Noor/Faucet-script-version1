@@ -1,18 +1,3 @@
-const allSideMenu = document.querySelectorAll('#sidebar .side-menu.top li a');
-
-allSideMenu.forEach(item=> {
-	const li = item.parentElement;
-
-	item.addEventListener('click', function () {
-		allSideMenu.forEach(i=> {
-			i.parentElement.classList.remove('active');
-		})
-		li.classList.add('active');
-	})
-});
-
-
-
 
 // TOGGLE SIDEBAR
 const menuBar = document.querySelector('#content nav .bx.bx-menu');
@@ -52,12 +37,11 @@ window.addEventListener('click', function (e) {
  }
 })
 
-
 // Auto Toggle sidebar
 
 if(window.innerWidth < 768) {
 	sidebar.classList.add('hide');
-}
+} 
 
 
 /*==================== DARK LIGHT THEME ====================*/ 
@@ -90,3 +74,15 @@ themeButton.addEventListener('click', () => {
     localStorage.setItem('selected-theme', getCurrentTheme())
     localStorage.setItem('selected-icon', getCurrentIcon())
 })
+
+
+// Footer time 
+let today = new Date();
+let year = today.getFullYear();
+document.getElementById('currentYear').innerHTML = year;
+
+
+// OFF form close confirmation 
+if ( window.history.replaceState ) {
+    window.history.replaceState( null, null, window.location.href );
+}

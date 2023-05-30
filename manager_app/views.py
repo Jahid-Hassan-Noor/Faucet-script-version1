@@ -1,52 +1,15 @@
-from django.shortcuts import render
-from django.contrib.admin.views.decorators import staff_member_required
-from django.http import HttpResponse
-# Create your views here.
-
-@staff_member_required(login_url='error500')
-def manager_dashboard(request):
-    return render(request , "manager/dashboard.html")
-
-@staff_member_required(login_url='error500')
-def manager_withdrawals(request):
-    return render(request , "manager/withdrawals.html")
-
-@staff_member_required(login_url='error500')
-def manager_currencies(request):
-    return render(request , "manager/currencies.html")
-
-@staff_member_required(login_url='error500')
-def manager_faucet(request):
-    return render(request , "manager/faucet.html")
-
-@staff_member_required(login_url='error500')
-def manager_autofaucet(request):
-    return render(request , "manager/autofaucet.html")
-
-@staff_member_required(login_url='error500')
-def manager_shortlinks(request):
-    return render(request , "manager/shortlinks.html")
-
-@staff_member_required(login_url='error500')
-def manager_offerwall(request):
-    return render(request , "manager/offerwall.html")
-
-@staff_member_required(login_url='error500')
-def manager_ptc(request):
-    return render(request , "manager/ptc.html")
-
-@staff_member_required(login_url='error500')
-def manager_createads(request):
-    return render(request , "manager/createads.html")
-
-@staff_member_required(login_url='error500')
-def manager_manageads(request):
-    return render(request , "manager/manageads.html")
-
-@staff_member_required(login_url='error500')
-def manager_profile(request):
-    return render(request , "manager/profile.html")
-
-@staff_member_required(login_url='error500')
-def manager_settings(request):
-    return render(request , "manager/settings.html")
+from user_app.views.views_common_functions import *
+from manager_app.views.dashboard import manager_dashboard
+from manager_app.views.withdrawals import manager_withdrawals
+from manager_app.views.currencies import manager_currencies
+from manager_app.views.faucet import manager_faucet
+from manager_app.views.autofaucet import manager_autofaucet
+from manager_app.views.shortlinks import manager_shortlinks
+from manager_app.views.rps import manager_rps
+from manager_app.views.offerwall import manager_offerwall
+from manager_app.views.ptc import manager_ptc
+from manager_app.views.createads import manager_createads
+from manager_app.views.manageads import manager_manageads
+from manager_app.views.profile import manager_profile
+from manager_app.views.deposit import manager_deposit
+from manager_app.views.settings import manager_settings

@@ -9,6 +9,7 @@ urlpatterns = [
     path('manager_faucet', manager_faucet , name='manager_faucet'),
     path('manager_autofaucet', manager_autofaucet , name='manager_autofaucet'),
     path('manager_shortlinks', manager_shortlinks , name='manager_shortlinks'),
+    path('manager_rps', manager_rps , name='manager_rps'),
     path('manager_offerwall', manager_offerwall , name='manager_offerwall'),
     path('manager_ptc', manager_ptc , name='manager_ptc'),
     path('manager_createads', manager_createads , name='manager_createads'),

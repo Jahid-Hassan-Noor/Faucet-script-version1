@@ -5,6 +5,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
+from manager_app.models import *
+from user_app.models import *
 from user_app.views.views_common_functions import *
 
 
@@ -14,16 +16,12 @@ def shortlinks(request):
     profile = Profile.objects.get(user = request.user)
     user_uid = profile.uid
 
-    
-    # Name Settings 
-    shortlinks_status_get = "shortlinks_status"
-
     # Getting Settings 
-    shortlinks_status_setting = Setting.objects.get( setting_name = shortlinks_status_get )
+    shortlinks_status_setting = Feature.objects.get( feature_name = "shortlinks" )
 
 
     # Converting Settings Value 
-    shortlinks_status = shortlinks_status_setting.setting_value
+    shortlinks_status = str(shortlinks_status_setting.is_on)
 
 
     context = { 

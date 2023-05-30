@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
 from user_app.models import *
+from manager_app.models import *
 from user_app.views.views_common_functions import *
 
 
@@ -23,24 +24,17 @@ def faucet(request):
     referral_rewards = getting_referrer_referral_rewards_function(referred_by)
     referrer_uid = getting_referrer_uid_function(referred_by)
     
-    # Name Settings 
-    faucet_status_get = "faucet_status"
-    faucet_wait_get = "faucet_wait"
-    faucet_coin_reward_get = "faucet_coin_reward"
-    faucet_energy_reward_get = "faucet_energy_reward"
-    referral_commission_get = "referral_commission"
-    website_total_coins_claimed_get = "website_total_coins_claimed"
 
     # Getting Settings 
-    faucet_status_setting = Setting.objects.get( setting_name = faucet_status_get )
-    faucet_wait_setting = Setting.objects.get( setting_name = faucet_wait_get )
-    faucet_coin_setting = Setting.objects.get( setting_name = faucet_coin_reward_get )
-    faucet_energy_setting = Setting.objects.get( setting_name = faucet_energy_reward_get )
-    referral_commission_setting = Setting.objects.get( setting_name = referral_commission_get )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = website_total_coins_claimed_get )
+    faucet_status_setting = Feature.objects.get( feature_name = "faucet" )
+    faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
+    faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
+    faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
+    referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
+    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
     # Converting Settings Value 
-    faucet_status = faucet_status_setting.setting_value
+    faucet_status = str(faucet_status_setting.is_on)
     faucet_wait = int(faucet_wait_setting.setting_value)
     faucet_coin = float(faucet_coin_setting.setting_value)
     level_bonus = bonus_percent_function(faucet_coin, user_level)
@@ -92,7 +86,7 @@ def faucet(request):
 
             )
 
-            Setting.objects.filter( setting_name = website_total_coins_claimed_get ).update(
+            Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
                 setting_value = updated_total_coins
             )
 

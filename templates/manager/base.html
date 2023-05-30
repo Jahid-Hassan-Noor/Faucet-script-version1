@@ -25,47 +25,59 @@
 			<span class="text">AdminHub</span>
 		</a>
 		<ul class="side-menu top">
-			<li class="active">
+			<li class="{% block dashboard_active %}{% endblock dashboard_active %}">
 				<a href="{% url 'manager_dashboard' %}">
 					<i class='bx bxs-dashboard' ></i>
 					<span class="text">Dashboard</span>
 				</a>
 			</li>
-			<li>
-				<a href="#">
+			<li class="{% block withdrawals_active %}{% endblock withdrawals_active %}">
+				<a href="{% url 'manager_withdrawals' %}">
 					<i class='bx bxs-wallet-alt'></i>
-					<span class="text">Withdraw</span>
+					<span class="text">Withdrawals</span>
+				</a>
+			</li>
+			<li class="{% block currencies_active %}{% endblock currencies_active %}">
+				<a href="{% url 'manager_currencies' %}">
+					<i class='bx bxs-wallet-alt'></i>
+					<span class="text">Currencies</span>
 				</a>
 			</li>
 
-			<li class="sidebar__section-title" data-text="Earn Coins">Earn Coins</li> 
+			<li class="sidebar__section-title" data-text="Earn Coins">Earning Section</li> 
 
-			<li>
-				<a href="#">
+			<li class="{% block faucet_active %}{% endblock faucet_active %}">
+				<a href="{% url 'manager_faucet' %}">
 					<i class='bx bxs-gift'></i>
 					<span class="text">Faucet</span>
 				</a>
 			</li>
-			<li>
-				<a href="#">
+			<li class="{% block autofaucet_active %}{% endblock autofaucet_active %}">
+				<a href="{% url 'manager_autofaucet' %}">
 					<i class='bx bxs-timer'></i>
 					<span class="text">Auto Faucet</span>
 				</a>
 			</li>
-			<li>
-				<a href="#">
+			<li class="{% block shortlinks_active %}{% endblock shortlinks_active %}">
+				<a href="{% url 'manager_shortlinks' %}">
 					<i class='bx bx-link'></i>
 					<span class="text">Shortlinks</span>
 				</a>
 			</li>
-			<li>
-				<a href="#">
+			<li class="{% block rps_active %}{% endblock rps_active %}">
+				<a href="{% url 'manager_rps' %}">
+					<i class='bx bxs-joystick'></i>
+					<span class="text">RPS</span>
+				</a>
+			</li>
+			<li class="{% block offerwall_active %}{% endblock offerwall_active %}">
+				<a href="{% url 'manager_offerwall' %}">
 					<i class='bx bxl-slack'></i>
 					<span class="text">Offerwall</span>
 				</a>
 			</li>
-			<li>
-				<a href="#">
+			<li class="{% block ptc_active %}{% endblock ptc_active %}">
+				<a href="{% url 'manager_ptc' %}">
 					<i class='bx bx-show-alt'></i>
 					<span class="text">PTC</span>
 				</a>
@@ -73,14 +85,14 @@
 
 			<li class="sidebar__section-title" data-text="Advertise">Advertise</li> 
 
-			<li>
-				<a href="#">
+			<li class="{% block createads_active %}{% endblock createads_active %}">
+				<a href="{% url 'manager_createads' %}">
 					<i class='bx bxs-paper-plane'></i>
 					<span class="text">Create Ads</span>
 				</a>
 			</li>
-			<li>
-				<a href="#">
+			<li class="{% block manageads_active %}{% endblock manageads_active %}">
+				<a href="{% url 'manager_manageads' %}">
 					<i class='bx bx-edit'></i>
 					<span class="text">Manage Ads</span>
 				</a>

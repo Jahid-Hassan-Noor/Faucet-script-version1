@@ -3,6 +3,8 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
+from manager_app.models import *
+from user_app.models import *
 from user_app.views.views_common_functions import *
 
 
@@ -12,16 +14,12 @@ def ptc(request):
     user_uid = profile.uid
     user_exp = profile.exp
 
-    
-    # Name Settings 
-    ptc_status_get = "ptc_status"
-
     # Getting Settings 
-    ptc_status_setting = Setting.objects.get( setting_name = ptc_status_get )
+    ptc_status_setting = Feature.objects.get( feature_name = "ptc" )
 
 
     # Converting Settings Value 
-    ptc_status = ptc_status_setting.setting_value
+    ptc_status = str(ptc_status_setting.is_on)
 
 
     context = { 

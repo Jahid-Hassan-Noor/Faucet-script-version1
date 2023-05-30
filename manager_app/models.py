@@ -21,3 +21,17 @@ class Ptc_option(core_model):
 
     def __str__(self):
         return self.option_name
+    
+class Feature(models.Model):
+    feature_name = models.CharField(max_length=100, default="Name of feature. Must be in lowercase." )
+    feature_title = models.CharField(max_length=100, default="Title of feature. It will shown in Home features." )
+    feature_description = models.TextField(default="Write your Feature description here. It will be shown on the HomePage.")
+    feature_icon = models.CharField(max_length=100, default="Icon of the feature." )
+    is_on = models.BooleanField(default=True)
+    top_ads = models.TextField(default="Top ads")
+    bottom_ads = models.TextField(default="Top ads")
+    left_ads = models.TextField(default="Top ads")
+    right_ads = models.TextField(default="Top ads")
+
+    def __str__(self):
+        return self.feature_name

@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
 from user_app.models import *
+from manager_app.models import *
 from user_app.views.views_common_functions import *
 
 
@@ -26,22 +27,15 @@ def rps(request):
     referral_rewards = getting_referrer_referral_rewards_function(referred_by)
     referrer_uid = getting_referrer_uid_function(referred_by)
 
-    # Name Settings 
-    rps_status_get = "rps_status"
-    rps_coin_reward_get = "rps_coin_reward"
-    rps_energy_cost_get = "rps_energy_cost"
-    referral_commission_get = "referral_commission"
-    website_total_coins_claimed_get = "website_total_coins_claimed"
-
     # Getting Settings 
-    rps_status_setting = Setting.objects.get( setting_name = rps_status_get )
-    rps_coin_setting = Setting.objects.get( setting_name = rps_coin_reward_get )
-    rps_energy_cost_setting = Setting.objects.get( setting_name = rps_energy_cost_get )
-    referral_commission_setting = Setting.objects.get( setting_name = referral_commission_get )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = website_total_coins_claimed_get )
+    rps_status_setting = Feature.objects.get( feature_name = "rps" )
+    rps_coin_setting = Setting.objects.get( setting_name = "rps_coin_reward" )
+    rps_energy_cost_setting = Setting.objects.get( setting_name = "rps_energy_cost" )
+    referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
+    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
     # Converting Settings Value 
-    rps_status = rps_status_setting.setting_value
+    rps_status = str(rps_status_setting.is_on)
     rps_coin = float(rps_coin_setting.setting_value)
     level_bonus = bonus_percent_function(rps_coin, user_level)
     rps_energy_cost = float(rps_energy_cost_setting.setting_value)
@@ -140,7 +134,7 @@ def rps(request):
 
                 )
                 
-                Setting.objects.filter( setting_name = website_total_coins_claimed_get ).update(
+                Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
                 setting_value = updated_total_coins
                 )
 
