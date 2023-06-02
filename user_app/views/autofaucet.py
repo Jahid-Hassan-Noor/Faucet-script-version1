@@ -13,6 +13,7 @@ def autofaucet(request):
     
     # Getting user account access and user data
     profile = Profile.objects.get(user = request.user)
+    user_uid = profile.uid
     user_balance = profile.balance
     user_energy = profile.energy
     user_level = profile.level
@@ -55,7 +56,6 @@ def autofaucet(request):
 
     if request.method == 'POST':
         current_time = request.POST.get('current-time')
-        user_uid = request.POST.get('user-uid')
 
         # Updating values to send to Database 
         commission_amount = bonus_percent_function(autofaucet_coin, referral_commission)

@@ -7,7 +7,7 @@ from manager_app.views.autofaucet import manager_autofaucet
 from manager_app.views.shortlinks import manager_shortlinks
 from manager_app.views.rps import manager_rps
 from manager_app.views.offerwall import manager_offerwall
-from manager_app.views.ptc import manager_ptc
+from manager_app.views.ptc import *
 from manager_app.views.createads import manager_createads
 from manager_app.views.manageads import manager_manageads
 from manager_app.views.profile import manager_profile

@@ -13,6 +13,7 @@ def faucet(request):
 
     # Getting user account access
     profile = Profile.objects.get(user = request.user)
+    user_uid = profile.uid
     user_balance = profile.balance
     user_energy = profile.energy
     user_level = profile.level

@@ -19,11 +19,12 @@
 	
 </head>
 <body>
+	
 	<!-- SIDEBAR -->
 	<section class="sidebar" id="sidebar">
 		<a href="{% url 'home' %}" class="brand">
 			<i class='bx bxs-smile'></i>
-			<span class="text">AdminHub</span>
+			<span class="text">{{ website_name }}</span>
 		</a>
 		<ul class="side-menu top">
 			<li class="{% block dashboard_active %}{% endblock dashboard_active %}">
@@ -52,7 +53,7 @@
 			<li class="{% block autofaucet_active %}{% endblock autofaucet_active %}">
 				<a href="{% url 'autofaucet' %}">
 					<i class='bx bxs-timer'></i>
-					<span class="text">Auto Faucet</span>
+					<span class="text">Auto-faucet</span>
 				</a>
 			</li>
 
@@ -174,8 +175,8 @@
 				<div class="footer__bg">
 					<div class="footer__container container grid">
 						<div>
-							<h1 class="footer__title">ClaimCrypto</h1>
-							<span class="footer__subtitle">Earn free Crypto Currencies.</span>
+							<h1 class="footer__title"> {{ website_name }} </h1>
+							<span class="footer__subtitle"> {{ website_description }} </span>
 						</div>
 				
 						<div class="footer__socials">
@@ -188,7 +189,7 @@
 					<p class="footer__copyright">
 				
 						Code with <i class='bx bxs-heart footer__love'></i> 
-						&#169; <span id="currentYear"></span> ClaimCrypto. All rights reserved.
+						&#169; <span id="currentYear"></span> {{ website_name }}. All rights reserved.
 					
 					</p>
 					</div>

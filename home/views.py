@@ -16,36 +16,11 @@ from user_app.views.views_common_functions import *
 def home(request, *args, **kwargs):
     referral_code = str(kwargs.get('referral_code'))
 
-    def get_total_users():
-        qs = Profile.objects.all()
-        return len(list(qs))
-
-
-    # Getting Settings 
-    website_name_setting = Setting.objects.get( setting_name = "website_name" )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
-    website_total_withdrawals_setting = Setting.objects.get( setting_name = "website_total_withdrawals" )
-
-
-    # Converting Settings Value 
-    website_name = website_name_setting.setting_value
-    website_total_users = convert_userdata_in_MK(get_total_users())
-    website_total_coins_claimed = convert_userdata_in_MK(float(website_total_coins_claimed_setting.setting_value))
-    website_total_withdrawals = convert_userdata_in_MK(int(website_total_withdrawals_setting.setting_value))
-
-
     # Getting Features for Home Page
     features = Feature.objects.all()
 
-
     context = { 
                 'features': features,
-                'website_name': website_name,
-                'website_total_users': website_total_users,
-                'website_total_coins_claimed': website_total_coins_claimed,
-                'website_total_withdrawals': website_total_withdrawals,
-
-
                }
     try:
         profile = Profile.objects.get(referral_code = referral_code)
@@ -145,7 +120,6 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                 # Login View 
 
 
-   
 def login(request):
     # sourcery skip: assign-if-exp, extract-duplicate-method, extract-method, hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, remove-unnecessary-else, swap-if-else-branches, use-named-expression
     if request.user.is_authenticated:

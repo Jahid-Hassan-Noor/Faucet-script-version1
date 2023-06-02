@@ -12,6 +12,7 @@ urlpatterns = [
     path('manager_rps', manager_rps , name='manager_rps'),
     path('manager_offerwall', manager_offerwall , name='manager_offerwall'),
     path('manager_ptc', manager_ptc , name='manager_ptc'),
+    path('manager_ptc_options', manager_ptc_options , name='manager_ptc_options'),
     path('manager_createads', manager_createads , name='manager_createads'),
     path('manager_manageads', manager_manageads , name='manager_manageads'),
     path('manager_profile', manager_profile , name='manager_profile'),

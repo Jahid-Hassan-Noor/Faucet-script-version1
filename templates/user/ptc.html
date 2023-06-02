@@ -1,11 +1,10 @@
 {% extends "user/base.html" %}
 
-{% block title %}{% endblock title %}
+{% block title %}PTC{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/user/ptc.css">
-<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
 {% block ptc_active %}active{% endblock ptc_active %}
@@ -13,7 +12,6 @@
 
 {% block content %}
 
-{% include 'includes/beautyToast.html' %}
 {% include 'includes/sweetalert.html' %}
 
 <!-- Check the status of the page -->

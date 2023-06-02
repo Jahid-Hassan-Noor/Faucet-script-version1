@@ -1,60 +1,129 @@
-{% extends "manager/base.html" %}
-
-{% block title %}{% endblock title %}
+{% extends "manager/base.html" %} 
+{% block title %}PTC{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/manager/ptc.css">
-<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link rel="stylesheet" href="/static/css/manager/ptc.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
-{% endblock stylesheets %}
+{% endblock stylesheets %} 
 {% block ptc_active %}active{% endblock ptc_active %}
-{% block page_name %}PTC{% endblock page_name %}
-
-{% block content %}
-
+{% block page_name %}PTC{% endblock page_name %} 
+{% block content %} 
 {% include 'includes/beautyToast.html' %}
-<form class="form">
-    
-    <div class="form_flex">
-        <label>
-            <input required="" placeholder="" type="text" class="input">
-            <span>first name</span>
-        </label>
 
-        <label>
-            <input required="" placeholder="" type="text" class="input">
-            <span>last name</span>
-        </label>
-    </div>  
-            
-    <label>
-        <input required="" placeholder="" type="email" class="input">
-        <span>email</span>
-    </label> 
-        
-    <label>
-        <input required="" type="tel" placeholder="" class="input">
-        <span>contact number</span>
-    </label>
-    <label>
-        <textarea required="" rows="3" placeholder="" class="input01"></textarea>
-        <span>message</span>
-    </label>
+
+
+
+
+<!-- PTC Option Container -->
+<div class="ptc_options_body">
+{% if ptc_options %}
+{% for p in ptc_options %}
+<div class="ptc_option_container">
     
-    <button class="fancy" href="#">
-      <span class="top-key"></span>
-      <span class="text">submit</span>
-      <span class="bottom-key-1"></span>
-      <span class="bottom-key-2"></span>
-    </button>
+  <div class="ptc_option">
+      <span class="ptc_option_header"> {{ p.option_name }} </span>
+      <div class="ptc_option_data">
+
+          <p class="your_commission"> {{ p.your_commission }} </p>
+          <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
+          <p class="coin_cost"> {{ p.coin_cost }} </p>
+          <p class="minimum_views"> {{ p.minimum_views }} </p>
+
+      </div>
+
+      <form method="post" class="ptc_option_button">
+          {% csrf_token %}
+          <button type="submit">Delete</button>
+      </form>
+  </div>
+  
+</div>
+{% endfor %}
+{% endif %}
+</div>
+
+
+
+
+<!-- Form of Creating PTC optios -->
+<form method="post" class="feature_form" action="{% url 'manager_ptc_options' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Create New PTC Option</span>
+  </div>
+
+  <label>
+    <input required type="text" class="input" name="option_name"/>
+    <span>Option Name</span>
+  </label>
+
+  <div class="input_fields">
+
+    <label>
+      <input required type="number" value="1" class="input" name="your_commission"/>
+      <span>Your commission</span>
+    </label>
+
+    <label>
+      <input required type="number" value="1" class="input" name="minimum_views"/>
+      <span>Minimum views</span>
+    </label>
+
+    <label>
+      <input required type="number" value="1" class="input" name="seconds_to_watch"/>
+      <span>Seconds to watch</span>
+    </label>
+
+    <label>
+      <input required type="text" class="input" name="coin_cost"/>
+      <span>Coin cost per view</span>
+    </label>
+
+  </div>
+    <button type="submit">Update</button>
 </form>
 
+
+<!-- Form of Status and Ads codes -->
+<form method="post" class="feature_form" action="{% url 'manager_ptc' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">PTC Status</span>
+    <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
+    <label for="okayToEmail" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
+    <span>Title</span>
+  </label>
+  <div class="input_fields">
+    <label>
+      <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
+    </label>
+  </div>
+    <button type="submit">Update</button>
+</form>
 {% endblock content %}
 
-
-
-<!-- Specific JS goes HERE --> 
-{% block javascripts %}
-
-{% endblock javascripts %}
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

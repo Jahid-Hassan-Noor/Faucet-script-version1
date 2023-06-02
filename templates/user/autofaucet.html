@@ -1,6 +1,6 @@
 {% extends "user/base.html" %}
 
-{% block title %}{% endblock title %}
+{% block title %}Auto-faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
@@ -9,17 +9,8 @@
 
 {% endblock stylesheets %}
 
-{% block dashboard_active %}{% endblock dashboard_active %}
-{% block withdraw_active %}{% endblock withdraw_active %}
-{% block faucet_active %}{% endblock faucet_active %}
 {% block autofaucet_active %}active{% endblock autofaucet_active %}
-{% block shortlinks_active %}{% endblock shortlinks_active %}
-{% block offerwall_active %}{% endblock offerwall_active %}
-{% block ptc_active %}{% endblock ptc_active %}
-{% block createads_active %}{% endblock createads_active %}
-{% block manageads_active %}{% endblock manageads_active %}
-
-{% block page_name %}Auto Faucet{% endblock page_name %}
+{% block page_name %}Auto-faucet{% endblock page_name %}
 
 {% block content %}
 
@@ -74,7 +65,6 @@
         <form method="post" class="claim__autofaucet">
             {% csrf_token %}
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
-            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
             <div class="claim__div" id="claim-button-div">
                 <button disabled type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>

@@ -1,26 +1,52 @@
-{% extends "user/base.html" %}
-
-{% block title %}{% endblock title %}
+{% extends "manager/base.html" %} 
+{% block title %}Auto-faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
-<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
-{% endblock stylesheets %}
-
-{% block page_name %}{% endblock page_name %}
-
-{% block content %}
-
+{% endblock stylesheets %} 
+{% block autofaucet_active %}active{% endblock autofaucet_active %}
+{% block page_name %}Auto-faucet{% endblock page_name %} 
+{% block content %} 
 {% include 'includes/beautyToast.html' %}
 
+<form method="post" class="feature_form">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Auto-faucet Status</span>
+    <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
+    <label for="okayToEmail" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
+    <span>Title</span>
+  </label>
+  <div class="input_fields">
+    <label>
+      <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
+    </label>
 
+    <label>
+      <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
+    </label>
+
+    <label>
+      <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
+    </label>
+  </div>
+    <button type="submit">Update</button>
+</form>
 {% endblock content %}
 
-
-
-<!-- Specific JS goes HERE --> 
-{% block javascripts %}
-
-{% endblock javascripts %}
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

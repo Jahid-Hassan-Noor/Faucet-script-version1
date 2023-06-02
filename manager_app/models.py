@@ -15,8 +15,9 @@ class Shortlink(core_model):
 
 class Ptc_option(core_model):
     option_name = models.CharField(max_length=100)
-    seconds_to_view = models.IntegerField(default=0)
-    coin_cost = models.IntegerField(default=0)
+    your_commission = models.IntegerField(default=10)
+    seconds_to_watch = models.IntegerField(default=0)
+    coin_cost = models.FloatField(default=0)
     minimum_views = models.IntegerField(default=0)
 
     def __str__(self):
@@ -28,10 +29,10 @@ class Feature(models.Model):
     feature_description = models.TextField(default="Write your Feature description here. It will be shown on the HomePage.")
     feature_icon = models.CharField(max_length=100, default="Icon of the feature." )
     is_on = models.BooleanField(default=True)
-    top_ads = models.TextField(default="Top ads")
-    bottom_ads = models.TextField(default="Top ads")
-    left_ads = models.TextField(default="Top ads")
-    right_ads = models.TextField(default="Top ads")
+    top_ads = models.TextField(blank=True, null=True)
+    bottom_ads = models.TextField(blank=True, null=True)
+    left_ads = models.TextField(blank=True, null=True)
+    right_ads = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return self.feature_name

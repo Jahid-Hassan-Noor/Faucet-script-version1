@@ -96,7 +96,7 @@
       <div class="home__data" data-aos="fade-up" data-aos-delay="400">
         <h2 class="home__title">Welcome to<br>{{ website_name }}</h2>
         {% include 'includes/sweetalert.html' %}
-        <p class="home__description">Earn free crypto currencies by doing simple tasks</p>
+        <p class="home__description"> {{ website_description }} </p>
 
         {% if user.is_authenticated %}
 
@@ -411,7 +411,6 @@
 </section>
 
 
-
 <!-- ======= Contact Us ======= -->
 
 
@@ -421,7 +420,7 @@
     <div class="footer__container container grid">
       <div>
         <h1 class="footer__title">{{ website_name }}</h1>
-        <span class="footer__subtitle">Earn free Crypto Currencies.</span>
+        <span class="footer__subtitle"> {{ website_description }} </span>
       </div>
 
       <ul class="footer__links">

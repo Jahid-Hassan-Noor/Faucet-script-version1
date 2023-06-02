@@ -1,6 +1,6 @@
 {% extends "user/base.html" %}
 
-{% block title %}{% endblock title %}
+{% block title %}Faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
@@ -67,8 +67,6 @@
             {% csrf_token %}
             <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait }}</span>
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
-            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
-            {% comment %} <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait|date:"U" }}</span> {% endcomment %}
             <div class="claim__div">
                 <button disabled type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>

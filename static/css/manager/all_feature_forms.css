@@ -1,0 +1,181 @@
+.feature_form {
+  margin: 2rem 0;
+  flex-direction: column;
+  background-color: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+}
+.feature_form .form__status-check {
+  display: flex;
+  margin-top: 1rem;
+  margin-bottom: 1.25em;
+  font-size: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature_form .form__status-check > span {
+  color: var(--dark);
+  margin-right: 1.5rem;
+}
+
+.feature_form .form__status-check > input {
+  margin-right: 0.5em;
+}
+
+.feature_form .form__status-check > label {
+  color: var(--dark);
+}
+
+.feature_form .checkbox,
+input[type="checkbox"] {
+  height: 20px;
+  width: 20px;
+  accent-color: var(--green);
+}
+
+.feature_form .input_fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 24px;
+  margin-top: 36px;
+}
+
+.feature_form label {
+  display: flex;
+  position: relative;
+}
+
+.feature_form label .input {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.feature_form label .input + span {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.feature_form label .input:placeholder-shown + span {
+  top: 15px;
+  font-size: 0.9em;
+}
+
+.feature_form label .input:focus + span,
+.feature_form label .input:valid + span {
+  top: 30px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.feature_form label .input:valid + span {
+  color: green;
+}
+
+.feature_form .input01 {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.feature_form label .input01 + span {
+  position: absolute;
+  left: 10px;
+  top: 50px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.feature_form label .input01:placeholder-shown + span {
+  top: 40px;
+  font-size: 0.9em;
+}
+
+.feature_form label .input01:focus + span,
+.feature_form label .input01:valid + span {
+  top: 50px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+
+.feature_form button {
+	margin: 1.5rem auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 17px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.feature_form button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--green);
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.feature_form button:hover {
+  color: #fff;
+}
+
+.feature_form button:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.feature_form button:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.feature_form button:active:before {
+  background: var(--green);
+  transition: background 0s;
+}
+
+@media screen and (max-width: 576px) {
+  .feature_form .input_fields {
+    grid-template-columns: 1fr;
+  }
+  .feature_form .form__status-check {
+	font-size: 18px;
+  }
+  .feature_form .form__status-check > span {
+	color: var(--dark);
+	margin-right: 1rem;
+  }
+
+  .feature_form .checkbox,
+  input[type="checkbox"] {
+	height: 18px;
+	width: 18px;
+  }
+}

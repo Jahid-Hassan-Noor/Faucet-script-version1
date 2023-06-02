@@ -1,6 +1,6 @@
 {% extends "user/base.html" %}
 
-{% block title %}{% endblock title %}
+{% block title %}Rock Paper Scissors{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
@@ -78,7 +78,6 @@
     {% csrf_token %}
     <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
     <input type="text" class="hide__input-display" name="rps-result" id="rps-result" value="">
-    <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
     <div class="claim__div">
         <button type="submit" class="claim__button" id="claim-button">
             <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>

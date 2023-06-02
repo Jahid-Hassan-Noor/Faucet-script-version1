@@ -10,10 +10,11 @@ from user_app.views.views_common_functions import *
 
 @login_required(login_url='login')
 def rps(request):
-    # sourcery skip: hoist-statement-from-if, merge-else-if-into-elif, remove-redundant-fstring
+   # sourcery skip: hoist-statement-from-if, merge-else-if-into-elif, remove-redundant-fstring
 
     # Getting user account access and user data
     profile = Profile.objects.get(user = request.user)
+    user_uid = profile.uid
     user_balance = profile.balance
     user_energy = profile.energy
     user_level = profile.level
@@ -53,7 +54,6 @@ def rps(request):
     if request.method == 'POST':
         current_time = request.POST.get('current_time')
         rps_result = request.POST.get('rps_result')
-        user_uid = request.POST.get('user_uid')
 
         # Updating values to send to Database 
         commission_amount = bonus_percent_function(rps_coin, referral_commission)
