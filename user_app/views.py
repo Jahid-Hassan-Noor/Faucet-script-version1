@@ -6,7 +6,7 @@ from user_app.views.autofaucet import autofaucet
 from user_app.views.shortlinks import shortlinks
 from user_app.views.rps import rps
 from user_app.views.offerwall import offerwall
-from user_app.views.ptc import ptc
+from user_app.views.ptc import *
 from user_app.views.createads import createads
 from user_app.views.manageads import manageads
 from user_app.views.profile import profile

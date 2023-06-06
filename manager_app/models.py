@@ -14,7 +14,7 @@ class Shortlink(core_model):
         return self.shortlink_name
 
 class Ptc_option(core_model):
-    option_name = models.CharField(max_length=100)
+    option_name = models.CharField(max_length=100, unique=True,)
     your_commission = models.IntegerField(default=10)
     seconds_to_watch = models.IntegerField(default=0)
     coin_cost = models.FloatField(default=0)

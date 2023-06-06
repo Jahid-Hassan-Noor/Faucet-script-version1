@@ -31,12 +31,11 @@ setInterval(() => {
     // claimButton.disabled = false ;
     buttonText.innerHTML = m + " : " + s;
   } else if (diff == 0) {
-    window.location.reload();
+    claimButton.innerHTML = "Collect";
   } else {
     claimButton.disabled = false;
     claimButtonStyleChange.style.cursor = "pointer";
   }
-  console.log(diff);
 }, 1000);
 
 if (window.history.replaceState) {

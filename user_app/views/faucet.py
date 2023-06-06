@@ -56,8 +56,8 @@ def faucet(request):
 
     if request.method == 'POST':
         current_time = request.POST.get('current-time')
-        user_uid = request.POST.get('user-uid')
 
+        # Updating values for sending to Database
         commission_amount = bonus_percent_function(faucet_coin, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_faucet_claim = int(current_time)
@@ -99,7 +99,7 @@ def faucet(request):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{faucet_coin + level_bonus} coins have been added to your balance.")
+            messages.success(request, f"{faucet_coin_with_commission} coins have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/faucet.html" , context)

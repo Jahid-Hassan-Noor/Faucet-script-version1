@@ -40,6 +40,10 @@
   margin: 0.5rem;
 }
 
+.ptc .ptc_description i {
+  margin-right: 5px;
+}
+
 .ptc__rewards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

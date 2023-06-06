@@ -19,6 +19,7 @@ def manager_ptc(request):
         "feature_settings": feature_settings,
         "ptc_options": ptc_options,
     }
+
     if request.method == 'POST':
         feature_checkbox = request.POST.get('feature_checkbox')
         feature_title = request.POST.get('feature_title')
@@ -58,6 +59,11 @@ def manager_ptc_options(request):
         seconds_to_watch = request.POST.get('seconds_to_watch')
         coin_cost = request.POST.get('coin_cost')
 
+        option_name_check = Ptc_option.objects.filter(option_name = option_name)
+
+        if option_name_check.exists():
+            messages.error(request, "This option name is already taken.")
+            return redirect("manager_ptc")
         #Create the log
         create_ptc_option = Ptc_option( 
             option_name = option_name,
@@ -71,3 +77,13 @@ def manager_ptc_options(request):
         messages.success(request, "Created Successfully.")
         return redirect("manager_ptc")
     return redirect("manager_ptc")
+
+
+@staff_member_required(login_url='error500')
+def manager_ptc_option_delete(request, uid):
+    if request.method == 'POST':
+        pi = Ptc_option.objects.get(pk = uid)
+        pi.delete()
+        messages.success(request, "Deleted Successfully.")
+        return redirect("manager_ptc")
+    return redirect("error500")

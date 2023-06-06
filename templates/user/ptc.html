@@ -21,7 +21,7 @@
     <li>
         <i class='bx bxs-help-circle'></i>
         <span class="text">
-            <h3>{{ ptc_left }}</h3>
+            <h3>{{ ptcs_left }}</h3>
             <p>ptc left</p>
         </span>
     </li>
@@ -37,22 +37,22 @@
 
 <!-- ptc Claim Container -->
 
-
 <div class="ptc_container">
     
+    {% if available_ptcs %}
+    {% for p in available_ptcs %}
     <div class="ptc">
-        <span class="ptc_header">Claim ptc Rewards</span>
-        <p class="ptc_description"><i class='bx bx-send'></i> Ptc rewards ptc_description kfjsfjof kfjosfj kjfksf jfofj osi fkosfi fjosf</p>
+        <span class="ptc_header"> {{ p.ptc_title }} </span>
+        <p class="ptc_description"><i class='bx bx-send'></i>{{ p.ptc_description }}</p>
         <div class="ptc__rewards">
-            <p class="coin_reward"> 201 </p>
-            <p class="seconds_wait"> 15 </p>
-
+            <p class="coin_reward"> {{ p.coin_reward }} </p>
+            <p class="seconds_wait"> {{ p.seconds_to_watch }} </p>
         </div>
 
-        <form method="post" class="claim__ptc">
+        <form action="{% url 'ptc_ads_page' p.uid %}" method="post" class="claim__ptc">
             {% csrf_token %}
             <input type="text" class="hide__input-display current-time" name="current-time" id="current-time" value="">
-            <input type="text" class="hide__input-display" name="ptc-uid" id="ptc-uid" value="{{ ptc_uid }}">
+            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
             <div class="claim__div">
                 <button type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
@@ -60,7 +60,8 @@
             </div>
         </form>
     </div>
-    
+    {% endfor %}
+    {% endif %}
 
 </div>
 
@@ -74,5 +75,5 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-
+<script src="/static/js/user/ptc.js"></script>
 {% endblock javascripts %}

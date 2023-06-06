@@ -1,0 +1,335 @@
+/* createads_option Container  */
+#content .createads_header {
+  margin-top: 36px;
+  color: var(--dark);
+  background-color: var(--light);
+  border-radius: 20px;
+  text-align: center;
+  padding: 5px;
+}
+#content .createads_options_body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 24px;
+  margin-top: 16px;
+}
+
+.createads_option_container {
+  padding: 10px;
+  background: var(--light);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.createads_option {
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  background: var(--light);
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border-bottom: 4px solid var(--light-inverse);
+  font-family: "Poppins", sans-serif;
+}
+
+.createads_option .createads_option_header {
+  display: block;
+  position: relative;
+  color: var(--dark);
+  margin: auto;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.createads_option_data {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+}
+
+.createads_option_data p {
+  margin: 5px 0;
+  color: #000;
+  background: #fdbd4a;
+  padding: 0.4rem 5px;
+  display: flex;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: 5px;
+}
+
+.createads_option_data .your_commission:after {
+  content: " commissions(%)";
+  margin-left: 5px;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.createads_option_data .seconds_to_watch:after {
+  content: " seconds";
+  margin-left: 5px;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.createads_option_data .coin_cost:after {
+  content: " coins";
+  margin-left: 5px;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.createads_option_data .minimum_views:after {
+  content: "minimum views";
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 300;
+}
+
+/* Create Ads form starts from here  */
+
+.createads_form {
+  margin: 2rem 0;
+  flex-direction: column;
+  background-color: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+}
+.createads_form .form__status-check {
+  display: flex;
+  margin-top: 1rem;
+  margin-bottom: 1.25em;
+  font-size: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+.createads_form .form__status-check > span {
+  color: var(--dark);
+  margin-right: 1.5rem;
+}
+
+.createads_form .input_fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 24px;
+  margin-top: 36px;
+}
+
+.createads_form label {
+  display: flex;
+  position: relative;
+}
+
+.createads_form label .ptc_title {
+  margin-bottom: 20px;
+}
+
+.createads_form label .input {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.createads_form label .input + span {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.createads_form label .input:placeholder-shown + span {
+  top: 15px;
+  font-size: 0.9em;
+}
+
+.createads_form label .input:focus + span,
+.createads_form label .input:valid + span {
+  top: 30px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.createads_form label .input:valid + span {
+  color: var(--green);
+}
+
+.createads_form .input01 {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  margin: 5px 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.createads_form label .input01 + span {
+  position: absolute;
+  left: 10px;
+  top: 50px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.createads_form label .input01:placeholder-shown + span {
+  top: 40px;
+  font-size: 0.9em;
+}
+
+.createads_form label .input01:focus + span,
+.createads_form label .input01:valid + span {
+  top: 50px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+select {
+  appearance: none;
+  outline: 0;
+  border: 0;
+  box-shadow: none;
+  font-size: 20px;
+  flex: 1;
+  padding: 0 1em;
+  color: #fff;
+  background-color: #2c3e50;
+  cursor: pointer;
+}
+
+/* Remove IE arrow */
+select::-ms-expand {
+  display: none;
+}
+/* Custom Select wrapper */
+.select_createads_option {
+  /* margin: 10px auto; */
+  background-color: #2c3e50;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  border-radius: 0.25em;
+  overflow: hidden;
+}
+/* Arrow */
+.select_createads_option::after {
+  content: "\25BC";
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1rem;
+  background-color: #34495e;
+  transition: 0.25s all ease;
+  pointer-events: none;
+}
+/* Transition */
+.select_createads_option:hover::after {
+  color: #f39c12;
+}
+
+.createads_form button {
+  margin: 1.5rem auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 17px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.createads_form button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--green);
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.createads_form button:hover {
+  color: #fff;
+}
+
+.createads_form button:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.createads_form button:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.createads_form button:active:before {
+  background: var(--green);
+  transition: background 0s;
+}
+
+/* Media Queries */
+
+@media screen and (max-width: 1080px) {
+  .createads_option_data {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  #content .createads_options_body {
+    grid-template-columns: 1fr;
+  }
+  .createads_form .input_fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .createads_form .form__status-check {
+    font-size: 18px;
+  }
+  .createads_form .form__status-check > span {
+    color: var(--dark);
+    margin-right: 1rem;
+  }
+  .select_createads_option {
+    width: 100%;
+    height: 2rem;
+  }
+
+  .select_createads_option::after {
+    padding: 0.5rem;
+  }
+
+  select {
+    font-size: 15px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .createads_option_container {
+    padding: 15px;
+  }
+}

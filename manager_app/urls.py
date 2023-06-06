@@ -13,8 +13,7 @@ urlpatterns = [
     path('manager_offerwall', manager_offerwall , name='manager_offerwall'),
     path('manager_ptc', manager_ptc , name='manager_ptc'),
     path('manager_ptc_options', manager_ptc_options , name='manager_ptc_options'),
-    path('manager_createads', manager_createads , name='manager_createads'),
-    path('manager_manageads', manager_manageads , name='manager_manageads'),
+    path('manager_ptc_option_delete/<uid>/', manager_ptc_option_delete , name='manager_ptc_option_delete'),
     path('manager_profile', manager_profile , name='manager_profile'),
     path('manager_settings', manager_settings , name='manager_settings'),
 ]

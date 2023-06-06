@@ -29,12 +29,12 @@
 
           <p class="your_commission"> {{ p.your_commission }} </p>
           <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
-          <p class="coin_cost"> {{ p.coin_cost }} </p>
           <p class="minimum_views"> {{ p.minimum_views }} </p>
+          <p class="coin_cost"> {{ p.coin_cost }} </p>
 
       </div>
 
-      <form method="post" class="ptc_option_button">
+      <form action="{% url 'manager_ptc_option_delete' p.uid %}" method="post" class="ptc_option_button_delete">
           {% csrf_token %}
           <button type="submit">Delete</button>
       </form>
@@ -44,7 +44,6 @@
 {% endfor %}
 {% endif %}
 </div>
-
 
 
 

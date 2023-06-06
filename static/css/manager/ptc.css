@@ -1,3 +1,4 @@
+/* ptc_option Container  */
 #content .ptc_options_body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -5,16 +6,12 @@
   margin-top: 36px;
 }
 
-
-/* ptc_option Container  */
-
 .ptc_option_container {
-  padding: 24px;
+  padding: 10px;
   background: var(--light);
   border-radius: 20px;
   display: flex;
   align-items: center;
-  grid-gap: 24px;
 }
 
 .ptc_option {
@@ -43,14 +40,14 @@
 .ptc_option_data {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-gap: 24px;
+  grid-gap: 10px;
 }
 
 .ptc_option_data p {
-  margin: 0 10px;
+  margin: 5px 0;
   color: #000;
   background: #fdbd4a;
-  padding: 0.4rem 0.5rem;
+  padding: 0.4rem 5px;
   display: flex;
   justify-content: center;
   font-size: 20px;
@@ -59,34 +56,34 @@
 }
 
 .ptc_option_data .your_commission:after {
-  content: " commission(%)";
+  content: " commissions(%)";
   margin-left: 5px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 300;
 }
 
 .ptc_option_data .seconds_to_watch:after {
   content: " seconds";
   margin-left: 5px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 300;
 }
 
 .ptc_option_data .coin_cost:after {
   content: " coins";
   margin-left: 5px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 300;
 }
 
 .ptc_option_data .minimum_views:after {
-  content: " views";
-  margin-left: 5px;
-  font-size: 15px;
+  content: "minimum views";
+  margin-left: 2px;
+  font-size: 12px;
   font-weight: 300;
 }
 
-.ptc_option_button button {
+.ptc_option_button_delete button {
 	margin: 1.5rem auto;
   font-family: inherit;
   display: flex;
@@ -97,42 +94,42 @@
   line-height: 2.5em;
   position: relative;
   overflow: hidden;
-  border: 2px solid var(--green);
+  border: 2px solid #FD3434;
   transition: color 0.5s;
   z-index: 1;
   font-size: 17px;
   border-radius: 6px;
   font-weight: 500;
-  color: var(--green);
+  color: #FD3434;
 }
 
-.ptc_option_button button:before {
+.ptc_option_button_delete button:before {
   content: "";
   position: absolute;
   z-index: -1;
-  background: var(--green);
+  background: #FD3434;
   height: 150px;
   width: 200px;
   border-radius: 50%;
 }
 
-.ptc_option_button button:hover {
+.ptc_option_button_delete button:hover {
   color: #fff;
 }
 
-.ptc_option_button button:before {
+.ptc_option_button_delete button:before {
   top: 100%;
   left: 100%;
   transition: all 0.7s;
 }
 
-.ptc_option_button button:hover:before {
+.ptc_option_button_delete button:hover:before {
   top: -30px;
   left: -30px;
 }
 
-.ptc_option_button button:active:before {
-  background: var(--green);
+.ptc_option_button_delete button:active:before {
+  background: #FD3434;
   transition: background 0s;
 }
 
