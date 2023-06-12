@@ -19,116 +19,31 @@
     <li>
         <i class='bx bxs-calendar-check' ></i>
         <span class="text">
-            <h3>1020</h3>
-            <p>New Order</p>
+            <h3>{{ website_total_users }}</h3>
+            <p>Total Users</p>
         </span>
     </li>
     <li>
         <i class='bx bxs-group' ></i>
         <span class="text">
-            <h3>2834</h3>
-            <p>Visitors</p>
+            <h3>{{ website_total_coins_claimed }}</h3>
+            <p>Total Coins Earned</p>
         </span>
     </li>
     <li>
         <i class='bx bxs-dollar-circle' ></i>
         <span class="text">
-            <h3>$2543</h3>
-            <p>Total Sales</p>
+            <h3>{{ website_total_withdrawals }}</h3>
+            <p>Total Withdrawals</p>
         </span>
     </li>
 </ul>
 
-
-<div class="table-data">
-    <div class="order">
-        <div class="head">
-            <h3>Recent Orders</h3>
-            <i class='bx bx-search' ></i>
-            <i class='bx bx-filter' ></i>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>User</th>
-                    <th>Date Order</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status process">Process</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <div class="todo">
-        <div class="head">
-            <h3>Todos</h3>
-            <i class='bx bx-plus' ></i>
-            <i class='bx bx-filter' ></i>
-        </div>
-        <ul class="todo-list">
-            <li class="completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="not-completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-            <li class="not-completed">
-                <p>Todo List</p>
-                <i class='bx bx-dots-vertical-rounded' ></i>
-            </li>
-        </ul>
-    </div>
+<div class='chart_container'>
+    <!-- single canvas node to render the chart -->
+    <canvas id="myChart"></canvas>
 </div>
+
 
 {% endblock content %}
 
@@ -136,5 +51,67 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-
+<script src="/static/vendor/chart/chart.js"></script>
+<script>
+    const ctx = document.getElementById('myChart');
+    let delayed;
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Faucet', 'Auto-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        datasets: [{
+          label: 'Total claims',
+          data: [{{ faucet_claims }}, {{ autofaucet_claims }}, {{ shortlinks_claims }}, {{ ptc_claims }}, {{ rps_claims }}, {{ offerwall_claims }}],
+          borderWidth: 1,
+          backgroundColor: ['#6A6AF9', '#67FF00', '#FD3434', '#9B59B6', '#18E5F1', '#1165E2'],
+          borderRadius: 10,
+        }],
+      },
+      options: {
+        animation: {
+            onComplete: () => {
+              delayed = true;
+            },
+            delay: (context) => {
+              let delay = 0;
+              if (context.type === 'data' && context.mode === 'default' && !delayed) {
+                delay = context.dataIndex * 300 + context.datasetIndex * 100;
+              }
+              return delay;
+            },
+          },
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          },
+          x: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          }
+        },
+        plugins: {
+            legend: {
+                display: false,
+            },
+            title: {
+                display: true,
+                text: 'Todays Statistics',
+                font: {
+                    size: 25
+                },
+                padding: {
+                    top: 10,
+                    bottom: 20,
+                }
+            }
+        }
+      }
+    });
+  </script>
 {% endblock javascripts %}

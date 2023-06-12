@@ -16,4 +16,5 @@ urlpatterns = [
     path('manager_ptc_option_delete/<uid>/', manager_ptc_option_delete , name='manager_ptc_option_delete'),
     path('manager_profile', manager_profile , name='manager_profile'),
     path('manager_settings', manager_settings , name='manager_settings'),
+    path('manager_statistics', manager_statistics , name='manager_statistics'),
 ]

@@ -5,7 +5,7 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.contrib.sites.models import Site
 import uuid
-from core.emails import send_account_activation_email
+from core.emails import *
 
 # Create your models here.
 
@@ -18,12 +18,12 @@ class Profile(core_model):
     exp = models.IntegerField(default=0 , blank=True, null=True)
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
     referral_rewards = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
-    referral_link = models.CharField( max_length=100 , null=True , blank=True )
     referral_code = models.CharField( max_length=100 , null=True , blank=True )
     referred_by = models.ForeignKey(User, on_delete= models.CASCADE, blank=True, null=True, related_name='ref_by')
     is_email_verified = models.BooleanField(default=False)
     is_account_banned = models.BooleanField(default=False)
     email_token = models.CharField(max_length=100 , null=True , blank=True)
+    password_reset_token = models.CharField(max_length=100 , null=True , blank=True)
     created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True )
     updated_at = models.DateTimeField(auto_now=True, null=True, blank=True )
     last_faucet_claim = models.IntegerField( default = 1683179400 )

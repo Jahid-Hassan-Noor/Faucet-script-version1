@@ -9,5 +9,7 @@ class FeatureAdmin(admin.ModelAdmin):
 # Register your models here.
 admin.site.register(Shortlink),
 admin.site.register(Ptc_option),
+# admin.site.register(History_for_graph),
+admin.site.register(History_of_graph),
 admin.site.register(Feature, FeatureAdmin),
 

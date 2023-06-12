@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib import messages
-from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout
+from django.contrib.auth.forms import SetPasswordForm
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse
 from home.models import *
@@ -200,3 +201,46 @@ def logout(request):
     return redirect('home')
 
 
+# Password Reset View
+def password_reset(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+
+        email_check = User.objects.filter(email=email)
+        if not email_check.exists():
+            messages.error(request, "Account not Found.")
+            return HttpResponseRedirect(request.path_info)
+
+        user = User.objects.get( email = email)
+        user_id = user.pk
+        profile = Profile.objects.get( user = user_id )
+        user_uid = profile.uid
+        current_site = Site.objects.get_current()
+        try:
+            password_reset_token = str(uuid.uuid4())[:20]
+            Profile.objects.filter( uid = user_uid ).update( 
+
+                password_reset_token = password_reset_token,
+
+            )
+            send_password_reset_email(email, password_reset_token, current_site)
+            messages.success(request, "Email sent successfully.")
+            return HttpResponseRedirect(request.path_info)
+        except Exception as e:
+            print(e)
+            return HttpResponse("Email address not found.")
+
+    return render(request , "home/password_reset.html")
+
+def reset_your_password(request, password_reset_token):
+    userprofile = Profile.objects.get(password_reset_token = password_reset_token)
+    user = User.objects.get(username = userprofile)
+    fm = SetPasswordForm( user = user)
+    if request.method == 'POST':
+        fm = SetPasswordForm(user = user , data = request.POST)
+        if fm.is_valid():
+            fm.save()
+            update_session_auth_hash(request, fm.user)
+            messages.success(request, "Your Password was reset successfully.")
+            return redirect('/')
+    return render(request , "home/change_password.html", {"form" : fm})

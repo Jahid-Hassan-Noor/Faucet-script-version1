@@ -10,5 +10,7 @@ urlpatterns = [
     path('register', register , name='register'),
     path('login', login , name='login'),
     path('logout', logout , name='logout'),
+    path('password_reset', password_reset , name='password_reset'),
+    path('password_reset/<password_reset_token>', reset_your_password , name='reset_your_password'),
     path('activate_email/<email_token>', activate_email , name='activate_email'),
 ]

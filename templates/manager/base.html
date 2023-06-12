@@ -37,6 +37,12 @@
 					<span class="text">Settings</span>
 				</a>
 			</li>
+			<li class="{% block statistics_active %}{% endblock statistics_active %}">
+				<a href="{% url 'manager_statistics' %}">
+					<i class='bx bx-bar-chart-square'></i>
+					<span class="text">Statistics</span>
+				</a>
+			</li>
 			<li class="{% block withdrawals_active %}{% endblock withdrawals_active %}">
 				<a href="{% url 'manager_withdrawals' %}">
 					<i class='bx bxs-wallet-alt'></i>

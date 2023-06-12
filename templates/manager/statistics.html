@@ -1,0 +1,317 @@
+{% extends "manager/base.html" %}
+
+{% block title %}Statistics{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+{% comment %} <link rel="stylesheet" href="/static/css/manager/dashboard.css"> {% endcomment %}
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+<style>
+.graph_chart{
+    width: 100%;
+    height: 350px;
+    margin-bottom: 40px;
+    }
+
+
+</style>
+
+{% endblock stylesheets %}
+{% block statistics_active %}active{% endblock statistics_active %}
+{% block page_name %}Statistics{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<div class='graph_chart'>
+    <!-- single canvas node to render the chart -->
+    <canvas id="myChart1"></canvas>
+</div>
+<div class='graph_chart'>
+    <!-- single canvas node to render the chart -->
+    <canvas id="myChart2"></canvas>
+</div>
+<div class='graph_chart'>
+    <!-- single canvas node to render the chart -->
+    <canvas id="myChart3"></canvas>
+</div>
+
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/vendor/chart/chart.js"></script>
+<script>
+    let delayed;
+
+    const ctx = document.getElementById('myChart1');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: [{% for items in this_week_days %}
+        '{{items}}',
+        {% endfor %}],
+        datasets: [
+        {
+          label: 'Faucet Claims',
+          data: [{{ yesterday_faucet_data }}, {{ day2_ago_faucet_data }}, {{ day3_ago_faucet_data }}, {{ day4_ago_faucet_data }}, {{ day5_ago_faucet_data }}, {{ day6_ago_faucet_data }}],
+          borderColor: 'rgb(240, 21, 21)',
+          backgroundColor: 'rgb(240, 21, 21, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        {
+          label: 'Auto-Faucet Claims',
+          data: [{{ yesterday_autofaucet_data }}, {{ day2_ago_autofaucet_data }}, {{ day3_ago_autofaucet_data }}, {{ day4_ago_autofaucet_data }}, {{ day5_ago_autofaucet_data }}, {{ day6_ago_autofaucet_data }}],
+          borderColor: 'rgb(50, 54, 255)',
+          backgroundColor: 'rgb(50, 54, 255, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        {
+          label: 'Shortlink Claims',
+          data: [{{ yesterday_shortlink_data }}, {{ day2_ago_shortlink_data }}, {{ day3_ago_shortlink_data }}, {{ day4_ago_shortlink_data }}, {{ day5_ago_shortlink_data }}, {{ day6_ago_shortlink_data }}],
+          borderColor: 'rgb(127, 17, 224)',
+          backgroundColor: 'rgb(127, 17, 224, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        {
+          label: 'PTC Claims',
+          data: [{{ yesterday_ptc_data }}, {{ day2_ago_ptc_data }}, {{ day3_ago_ptc_data }}, {{ day4_ago_ptc_data }}, {{ day5_ago_ptc_data }}, {{ day6_ago_ptc_data }}],
+          borderColor: 'rgb(215, 124, 16)',
+          backgroundColor: 'rgb(215, 124, 16, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        {
+          label: 'Offerwall Claims',
+          data: [{{ yesterday_offerwall_data }}, {{ day2_ago_offerwall_data }}, {{ day3_ago_offerwall_data }}, {{ day4_ago_offerwall_data }}, {{ day5_ago_offerwall_data }}, {{ day6_ago_offerwall_data }}],
+          borderColor: 'rgb(79, 208, 15)',
+          backgroundColor: 'rgb(79, 208, 15, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        {
+          label: 'RPS Played',
+          data: [{{ yesterday_rps_data }}, {{ day2_ago_rps_data }}, {{ day3_ago_rps_data }}, {{ day4_ago_rps_data }}, {{ day5_ago_rps_data }}, {{ day6_ago_rps_data }}],
+          borderColor: 'rgb(255, 50, 169)',
+          backgroundColor: 'rgb(255, 50, 169, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        ],
+      },
+      options: {
+        animation: {
+            onComplete: () => {
+              delayed = true;
+            },
+            delay: (context) => {
+              let delay = 0;
+              if (context.type === 'data' && context.mode === 'default' && !delayed) {
+                delay = context.dataIndex * 300 + context.datasetIndex * 100;
+              }
+              return delay;
+            },
+          },
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          },
+          x: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          }
+        },
+        plugins: {
+            legend: {
+                display: true,
+            },
+            title: {
+                display: true,
+                text: 'This Week Statistics',
+                font: {
+                    size: 25
+                },
+                padding: {
+                    top: 10,
+                    bottom: 10,
+                }
+            }
+        }
+      }
+    });
+
+    // Data chart by week
+    const ctw = document.getElementById('myChart2');
+    new Chart(ctw, {
+      type: 'bar',
+      data: {
+        labels: ['Faucet', 'Auto-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        datasets: [
+        {
+          label: 'Last Week',
+          data: [{{ last_week_faucet_data }}, {{ last_week_autofaucet_data }}, {{ last_week_shortlink_data }}, {{ last_week_ptc_data }}, {{ last_week_rps_data }}, {{ last_week_offerwall_data }}, ],
+          borderColor: 'rgb(240, 21, 21)',
+          backgroundColor: 'rgb(240, 21, 21, 0.5)',
+          borderWidth: 2,
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+        {
+          label: 'This Week',
+          data: [{{ this_week_faucet_data }}, {{ this_week_autofaucet_data }}, {{ this_week_shortlink_data }}, {{ this_week_ptc_data }}, {{ this_week_rps_data }}, {{ this_week_offerwall_data }}, ],
+          borderColor: 'rgb(21, 221, 240)',
+          backgroundColor: 'rgb(21, 221, 240, 0.5)',
+          borderWidth: 2,
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+        ],
+      },
+      options: {
+        animation: {
+            onComplete: () => {
+              delayed = true;
+            },
+            delay: (context) => {
+              let delay = 0;
+              if (context.type === 'data' && context.mode === 'default' && !delayed) {
+                delay = context.dataIndex * 300 + context.datasetIndex * 100;
+              }
+              return delay;
+            },
+          },
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          },
+          x: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          }
+        },
+        plugins: {
+            legend: {
+                display: true,
+            },
+            title: {
+                display: true,
+                text: 'Current and Previous Week',
+                font: {
+                    size: 22
+                },
+                padding: {
+                    top: 10,
+                    bottom: 10,
+                }
+            }
+        }
+      }
+    });
+
+    // Data chart by Month
+    const ctm = document.getElementById('myChart3');
+    new Chart(ctm, {
+      type: 'bar',
+      data: {
+        labels: ['Faucet', 'Auto-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        datasets: [
+        {
+          label: 'Last Month',
+          data: [{{ last_month_faucet_data }}, {{ last_month_autofaucet_data }}, {{ last_month_shortlink_data }}, {{ last_month_ptc_data }}, {{ last_month_rps_data }}, {{ last_month_offerwall_data }}, ],
+          borderColor: 'rgb(255, 50, 169)',
+          backgroundColor: 'rgb(255, 50, 169, 0.5)',
+          borderWidth: 2,
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+        {
+          label: 'This Month',
+          data: [{{ this_month_faucet_data }}, {{ this_month_autofaucet_data }}, {{ this_month_shortlink_data }}, {{ this_month_ptc_data }}, {{ this_month_rps_data }}, {{ this_month_offerwall_data }}, ],
+          borderColor: 'rgb(17, 101, 226)',
+          backgroundColor: 'rgb(17, 101, 226, 0.5)',
+          borderWidth: 2,
+          borderRadius: 10,
+          borderSkipped: false,
+        },
+        ],
+      },
+      options: {
+        animation: {
+            onComplete: () => {
+              delayed = true;
+            },
+            delay: (context) => {
+              let delay = 0;
+              if (context.type === 'data' && context.mode === 'default' && !delayed) {
+                delay = context.dataIndex * 300 + context.datasetIndex * 100;
+              }
+              return delay;
+            },
+          },
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          },
+          x: {
+            beginAtZero: true,
+            grid: {
+                 color: 'rgba(255, 10, 213, 0.2)'
+                }
+          }
+        },
+        plugins: {
+            legend: {
+                display: true,
+            },
+            title: {
+                display: true,
+                text: 'Current and Previous Month',
+                font: {
+                    size: 22
+                },
+                padding: {
+                    top: 10,
+                    bottom: 10,
+                }
+            }
+        }
+      }
+    });
+  </script>
+{% endblock javascripts %}

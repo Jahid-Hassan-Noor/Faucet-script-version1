@@ -12,4 +12,4 @@ from user_app.views.manageads import manageads
 from user_app.views.profile import profile
 from user_app.views.deposit import deposit
 from user_app.views.history import history
-from user_app.views.settings import settings
+from user_app.views.settings import *
