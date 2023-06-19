@@ -50,6 +50,7 @@ def error403(request, exception):
                         #    Register View 
 
 def register(request):    # sourcery skip: extract-method, low-code-quality
+
     profile_id = request.session.get('ref_profile')
     if request.user.is_authenticated:
         if request.user.is_staff:
@@ -64,10 +65,10 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
         email = request.POST.get('email')
         pass1 = request.POST.get('pass1')
         pass2 = request.POST.get('pass2')
-    
+
+        # Filternig username and email 
         username_check = User.objects.filter(username = username)
         email_check = User.objects.filter(email=email)
-
 
         #Check for errorneous inputs
         if pass1 != pass2 :
@@ -97,7 +98,14 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                 return HttpResponseRedirect(request.path_info)
 
                 #Create the User
-            newuser = User.objects.create_user(first_name = first_name, last_name = last_name, username = username, email = email )
+            newuser = User.objects.create_user(
+
+                first_name = first_name,
+                last_name = last_name,
+                username = username,
+                email = email,
+
+                )
             newuser.set_password(pass1)
             newuser.save()
 
@@ -174,9 +182,13 @@ def login(request):
 
 def activate_email(request , email_token):
     try:
+        # Getting User Ip Address 
+        ip_address = get_ip_address(request)
+
         user = Profile.objects.get(email_token = email_token)
         referred_by = user.referred_by
         user.is_email_verified = True
+        user.ip_address = ip_address
         user.save()
         referrer_profile = getting_referrer_profile_function(referred_by)
         referrer_uid = getting_referrer_uid_function(referred_by)

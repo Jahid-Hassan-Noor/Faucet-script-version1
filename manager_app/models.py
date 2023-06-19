@@ -37,15 +37,3 @@ class Feature(models.Model):
     def __str__(self):
         return self.feature_name
     
-class History_of_graph(core_model):
-    date = models.DateField(default= 2023-6-10)
-    faucet_claims = models.IntegerField(default=0)
-    autofaucet_claims = models.IntegerField(default=0)
-    ptc_claims = models.IntegerField(default=0)
-    shortlink_claims = models.IntegerField(default=0)
-    rps_claims = models.IntegerField(default=0)
-    offerwall_claims = models.IntegerField(default=0)
-
-
-    def __str__(self):
-        return f"{self.date}"

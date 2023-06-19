@@ -43,6 +43,18 @@
 					<span class="text">Statistics</span>
 				</a>
 			</li>
+			<li class="{% block all_users_active %}{% endblock all_users_active %}">
+				<a href="{% url 'manager_all_users' %}">
+					<i class='bx bxs-group'></i>
+					<span class="text">All Users</span>
+				</a>
+			</li>
+			<li class="{% block banned_users_active %}{% endblock banned_users_active %}">
+				<a href="{% url 'manager_banned_users' %}">
+					<i class='bx bxs-user-x'></i>
+					<span class="text">Banned Users</span>
+				</a>
+			</li>
 			<li class="{% block withdrawals_active %}{% endblock withdrawals_active %}">
 				<a href="{% url 'manager_withdrawals' %}">
 					<i class='bx bxs-wallet-alt'></i>

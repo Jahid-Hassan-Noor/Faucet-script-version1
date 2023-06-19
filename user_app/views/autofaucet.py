@@ -43,8 +43,6 @@ def autofaucet(request):
     autofaucet_energy_cost = float(autofaucet_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
-    print(autofaucet_status)
-
     context = { 
                 'autofaucet_status': autofaucet_status,
                 'autofaucet_wait': autofaucet_wait,

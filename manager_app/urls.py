@@ -17,4 +17,6 @@ urlpatterns = [
     path('manager_profile', manager_profile , name='manager_profile'),
     path('manager_settings', manager_settings , name='manager_settings'),
     path('manager_statistics', manager_statistics , name='manager_statistics'),
+    path('manager_all_users', manager_all_users , name='manager_all_users'),
+    path('manager_banned_users', manager_banned_users , name='manager_banned_users'),
 ]

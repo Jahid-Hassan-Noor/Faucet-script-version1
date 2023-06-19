@@ -63,6 +63,11 @@ def getting_referrer_uid_function(a):
         referrer_uid = None
     return referrer_uid
 
-def website_name():
-    website_name_setting = Setting.objects.get( setting_name = "website_name" )
-    return website_name_setting.setting_value
+
+def get_ip_address(request):
+    user_ip_address = request.META.get('HTTP_X_FORWARDED_FOR')
+    return (
+        user_ip_address.split(',')[0]
+        if user_ip_address
+        else request.META.get('REMOTE_ADDR')
+    )

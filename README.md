@@ -1,1 +1,1 @@
-# Faucet-sccript-version1
+# Faucet-script-version1

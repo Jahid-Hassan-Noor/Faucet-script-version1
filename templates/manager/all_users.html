@@ -1,0 +1,72 @@
+{% extends "manager/base.html" %}
+
+{% block title %} All Users {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_users.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block all_users_active %}active{% endblock all_users_active %}
+{% block page_name %}All Users{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<div class="table-data">
+    <div class="users">
+        <div class="head">
+            <h3>All Users</h3>
+            <i class='bx bx-search' ></i>
+            <i class='bx bx-filter' ></i>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th> Sr. No. </th>
+                    <th>User</th>
+                    <th>Balance</th>
+                    <th>Level</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            {% if users %}
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td> {{forloop.counter}} </td>
+                    <td>
+                        <img src="/static/img/robogirl.jpg" alt="Profile">
+                        <p> {{ u.user }} </p>
+                    </td>
+                    <td> {{ u.balance }} </td>
+                    <td> {{ u.level }} </td>
+                    {% if u.is_account_banned %}
+
+                    <td><span class="status banned">Banned</span></td>
+
+                    {% else %}
+                    
+                    <td><span class="status not_banned">Okay</span></td>
+
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            
+            </tbody>
+            {% endif %}
+        </table>
+    </div>
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

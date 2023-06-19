@@ -116,12 +116,12 @@ def manager_statistics(request):
 
 
 
-    print(last_month_faucet_data)
-    print(last_month_ptc_data)
-    print(last_month_rps_data)
-    print(last_month_shortlink_data)
-    print(last_month_offerwall_data)
-    print(last_month_autofaucet_data)
+#     print(last_month_faucet_data)
+#     print(last_month_ptc_data)
+#     print(last_month_rps_data)
+#     print(last_month_shortlink_data)
+#     print(last_month_offerwall_data)
+#     print(last_month_autofaucet_data)
 
 
     context = { 
