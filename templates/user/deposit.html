@@ -50,7 +50,7 @@
                 {% csrf_token %}
                 <div class="input-field">
                     <input type="text" id="transfer-coin-amount" name="transfer-coin-amount" placeholder="Enter coin amount" required>
-                    <i class='bx bxs-user-circle'></i>
+                    <i class='bx bxs-dollar-circle' ></i>
                 </div>
                 <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
                 <div class="actions">

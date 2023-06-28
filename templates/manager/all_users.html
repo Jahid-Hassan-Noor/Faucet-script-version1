@@ -4,8 +4,9 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/manager/all_users.css">
+<link rel="stylesheet" href="/static/css/manager/users.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
 
 {% endblock stylesheets %}
 {% block all_users_active %}active{% endblock all_users_active %}
@@ -16,50 +17,142 @@
 {% include 'includes/beautyToast.html' %}
 
 
-<div class="table-data">
-    <div class="users">
-        <div class="head">
-            <h3>All Users</h3>
-            <i class='bx bx-search' ></i>
-            <i class='bx bx-filter' ></i>
-        </div>
-        <table>
-            <thead>
-                <tr>
-                    <th> Sr. No. </th>
-                    <th>User</th>
-                    <th>Balance</th>
-                    <th>Level</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            {% if users %}
-            <tbody>
-                {% for u in users %}
-                <tr>
-                    <td> {{forloop.counter}} </td>
-                    <td>
-                        <img src="/static/img/robogirl.jpg" alt="Profile">
-                        <p> {{ u.user }} </p>
-                    </td>
-                    <td> {{ u.balance }} </td>
-                    <td> {{ u.level }} </td>
-                    {% if u.is_account_banned %}
-
-                    <td><span class="status banned">Banned</span></td>
-
-                    {% else %}
-                    
-                    <td><span class="status not_banned">Okay</span></td>
-
-                    {% endif %}
-                </tr>
-                {% endfor %}
-            
-            </tbody>
-            {% endif %}
-        </table>
+<!-- Search Card --> 
+<div class="search_card">
+  <div class="icon"><i class='bx bx-search-alt-2'></i></div>
+    <div class="content">
+      <span class="title">Search User</span>
+      <p class="message">You can search any user by their username.</p>
     </div>
+
+    <form method="post" class="claim__faucet" action="{% url 'manager_search_users' %}">
+        {% csrf_token %}
+        <div class="input-field">
+            <input type="text" id="search" name="search" placeholder="Enter Username" required>
+            <i class='bx bxs-user-circle'></i>
+        </div>
+        <div class="actions">
+            <button type="submit" class="search">Search</button>
+          </div>
+    </form>
+  </div>
+</div>
+      
+    
+    <!-- All Users Table --> 
+<div class="table-data">
+  <div class="users">
+    <div class="head">
+        <h3>All Users</h3>
+    </div>
+    <table>
+      <thead>
+          <tr>
+              <th> Sr. No. </th>
+              <th>User</th>
+              <th>Balance</th>
+              <th>Level</th>
+              <th>Status</th>
+          </tr>
+      </thead>
+      {% if users %}
+      <tbody>
+          {% for u in users %}
+          <tr>
+              <td> {{forloop.counter}} </td>
+              <td>
+                  <a href="manager_user_details/{{u.profile.uid}}" class="user_link"> <p> {{ u.username }} </p> </a>
+              </td>
+              <td> {{ u.profile.balance }} </td>
+              <td> {{ u.profile.level }} </td>
+              {% if u.profile.is_account_banned %}
+
+              <td><span class="status banned">Banned</span></td>
+
+              {% else %}
+              
+              <td><span class="status not_banned">Okay</span></td>
+
+              {% endif %}
+          </tr>
+          {% endfor %}
+      
+      </tbody>
+      {% endif %}
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <div class="pagination_label">Page: {{ users.number }}/{{ users.paginator.num_pages }} </div>
+      <div class="pagination_container">
+      {% if users.has_previous %}
+        <a href="?page=1">
+          <button class="button">
+            <i class='bx bx-chevrons-left'></i>
+          </button>
+        </a>
+        <a href="?page={{ users.previous_page_number }}">
+          <button class="button">
+            <i class='bx bx-chevron-left'></i>
+          </button>
+        </a>
+        {% else %}
+        
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevrons-left'></i>
+          </button>
+        </a>
+
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevron-left'></i>
+          </button>
+        </a>
+        
+        {% endif %}
+
+        {% for num_page in users.paginator.page_range %}
+        {% if users.number == num_page %}
+        <div class="links">
+          <a href="#" class="link active"> {{ num_page }} </a>
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        {% if users.has_next %}
+        <a href="?page={{ users.next_page_number }}">
+          <button class="button">
+            <i class='bx bx-chevron-right'></i>
+          </button>
+        </a>
+        
+        <a href="?page={{ users.paginator.num_pages }}">
+          <button class="button">
+            <i class='bx bx-chevrons-right'></i>
+          </button>
+        </a>
+
+        {% else %}
+        
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevron-right'></i>
+          </button>
+        </a>
+
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevrons-right'></i>
+          </button>
+        </a>
+
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
 
 
 {% endblock content %}

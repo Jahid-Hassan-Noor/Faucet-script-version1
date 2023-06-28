@@ -1,0 +1,289 @@
+/* Search Card  */
+.search_card {
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--light);  
+  padding: 1.25rem 1rem 1rem 1rem;
+  text-align: left;
+  border-radius: 0.5rem;
+  max-width: 500px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+}
+
+.search_card .icon {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: var(--light-blue);
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.search_card .icon i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+  font-size: 3rem;
+}
+
+.search_card .content {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.search_card .title {
+  color: var(--dark);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.search_card .message {
+  margin-top: 0.5rem;
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Post form starts from here  */
+form .input-field {
+  position: relative;
+  height: 50px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+form .input-field input {
+  /* position: absolute; */
+  height: 100%;
+  width: 100%;
+  padding: 0 35px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  border-radius: 10px;
+  border-bottom: 3px solid #757575;
+  border-top: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.input-field input:is(:focus, :valid) {
+  border-bottom-color: #4070f4;
+}
+
+.input-field i {
+  padding-left: 5px;
+  padding-bottom: 50px;
+  transform: translateY(-50%);
+  color: #757575;
+  font-size: 23px;
+  transition: all 0.2s ease;
+}
+
+.input-field input:is(:focus, :valid) ~ i {
+  color: #4070f4;
+}
+
+.input-field i.icon {
+  left: 0;
+}
+
+.hide__input-display {
+  display: none;
+}
+
+.search_card .actions {
+  margin: 0.75rem 1rem;
+  background-color: var(--light);
+}
+
+.search_card .search {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  background-color: var(--green);
+  color: var(--light);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  border-width: 1px;
+  border-color: transparent;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+
+
+
+
+/* Users Table  */
+
+#content main .table-data {
+  display: flex;
+  flex-wrap: wrap;
+  grid-gap: 24px;
+  margin-top: 24px;
+  width: 100%;
+  color: var(--dark);
+}
+#content main .table-data > div {
+  border-radius: 20px;
+  background: var(--light);
+  padding: 24px;
+  overflow-x: auto;
+}
+#content main .table-data .head {
+  display: flex;
+  align-items: center;
+  grid-gap: 16px;
+  margin-bottom: 24px;
+}
+#content main .table-data .head h3 {
+  margin-right: auto;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+#content main .table-data .users {
+  flex-grow: 1;
+  flex-basis: 500px;
+}
+#content main .table-data .users table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#content main .table-data .users table th {
+  padding-bottom: 12px;
+  padding: 0 16px;
+  font-size: 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--grey);
+}
+#content main .table-data .users table td {
+  padding: 16px;
+}
+#content main .table-data .users table .user_link {
+  text-decoration: none;
+  color: var(--dark);
+}
+#content main .table-data .users table tr td:first-child {
+  display: flex;
+  align-items: center;
+  grid-gap: 12px;
+}
+
+#content main .table-data .users table tbody tr:hover {
+  background: var(--grey);
+}
+#content main .table-data .users table tr td .status {
+  font-size: 10px;
+  padding: 6px 16px;
+  color: var(--light);
+  border-radius: 20px;
+  font-weight: 700;
+}
+#content main .table-data .users table tr td .status.completed {
+  background: var(--blue);
+}
+#content main .table-data .users table tr td .status.process {
+  background: var(--yellow);
+}
+#content main .table-data .users table tr td .status.pending {
+  background: var(--orange);
+}
+#content main .table-data .users table tr td .status.banned {
+  background: var(--red);
+}
+#content main .table-data .users table tr td .status.not_banned {
+  background: var(--green);
+}
+
+/* Pagination  */
+.pagination,
+.pagination_container,
+.button,
+.links,
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.pagination {
+  margin: 10px;
+  flex-direction: column;
+}
+.pagination_container {
+  padding: 20px;
+  border-radius: 8px;
+  -moz-column-gap: 12px;
+       column-gap: 12px;
+}
+.pagination_container .button {
+  border: none;
+}
+.pagination_container .button i {
+  pointer-events: none;
+  font-size: 25px;
+}
+.pagination_container .button:disabled {
+  color: #b3b3b3;
+  pointer-events: none;
+  background-color: var(--light);
+}
+
+.pagination_container .button,
+.pagination_container .link {
+  height: 45px;
+  width: 45px;
+  font-size: 20px;
+  color: #666666;
+  background-color: #f2f2f2;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.pagination_container .links {
+  -moz-column-gap: 12px;
+       column-gap: 12px;
+}
+.pagination_container .link {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pagination_container .button:hover,
+.pagination_container .link:hover {
+  color: #fff;
+  background: #4070f4;
+}
+.pagination_container .link.active {
+  color: #fff;
+  background: #4070f4;
+}
+
+@media screen and (max-width: 576px) {
+  #content main .table-data .head {
+    min-width: 420px;
+  }
+  #content main .table-data .order table {
+    min-width: 420px;
+  }
+.pagination_container .button,
+.pagination_container .link {
+  height: 25px;
+  width: 25px;
+  font-size: 13px;
+}
+}

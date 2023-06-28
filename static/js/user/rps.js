@@ -77,7 +77,7 @@ optionImages.forEach((image, index) => {
       rpsResult.value = outComeValue;
       claimButton.click()
 
-    }, 3000);
+    }, 2000);
   });
 });
 

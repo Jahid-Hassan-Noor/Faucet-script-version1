@@ -58,7 +58,7 @@ def rps(request):
         # Updating values to send to Database 
         commission_amount = bonus_percent_function(rps_coin, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
-        rps_violation_checker = last_rps_played + 3
+        rps_violation_checker = last_rps_played + 2
         update_last_rps_played = int(current_time)
         update_user_energy = user_energy - rps_energy_cost
         update_user_exp = user_exp + 1

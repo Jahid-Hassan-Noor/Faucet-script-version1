@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/manager/dashboard.css">
+<link rel="stylesheet" href="/static/css/manager/users.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -18,65 +18,119 @@
 <div class="table-data">
     <div class="users">
         <div class="head">
-            <h3>Recent Orders</h3>
-            <i class='bx bx-search' ></i>
-            <i class='bx bx-filter' ></i>
+            <h3>All Users</h3>
+            <div class="search_container">
+                <div class="search_box-outer">
+                    <input type="checkbox" id="check">
+                    <div class="search-box">
+                        <input type="text" placeholder="Type here...">
+                        <label for="check" class="icon">
+                            <i class='bx bx-search' ></i>
+                        </label>
+                    </div>
+                </div>
+            </div>
         </div>
         <table>
             <thead>
                 <tr>
+                    <th> Sr. No. </th>
                     <th>User</th>
-                    <th>Date Order</th>
+                    <th>Balance</th>
+                    <th>Level</th>
                     <th>Status</th>
                 </tr>
             </thead>
+            {% if users %}
             <tbody>
+                {% for u in users %}
                 <tr>
+                    <td> {{forloop.counter}} </td>
                     <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
+                       <a href="manager_user_details/{{u.uid}}" class="user_link"> <p> {{ u.user }} </p> </a>
                     </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status completed">Completed</span></td>
+                    <td> {{ u.balance }} </td>
+                    <td> {{ u.level }} </td>
+                    <td><span class="status banned">Banned</span></td>
                 </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status process">Process</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status pending">Pending</span></td>
-                </tr>
-                <tr>
-                    <td>
-                        <img src="img/people.png">
-                        <p>John Doe</p>
-                    </td>
-                    <td>01-10-2021</td>
-                    <td><span class="status completed">Completed</span></td>
-                </tr>
+                {% endfor %}
+            
             </tbody>
+            {% endif %}
         </table>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pagination_label">Page: {{ users.number }}/{{ users.paginator.num_pages }} </div>
+          <div class="pagination_container">
+          {% if users.has_previous %}
+            <a href="?page=1">
+              <button class="button">
+                <i class='bx bx-chevrons-left'></i>
+              </button>
+            </a>
+            <a href="?page={{ users.previous_page_number }}">
+              <button class="button">
+                <i class='bx bx-chevron-left'></i>
+              </button>
+            </a>
+            {% else %}
+            
+            <a href="#">
+              <button class="button" disabled>
+                <i class='bx bx-chevrons-left'></i>
+              </button>
+            </a>
+
+            <a href="#">
+              <button class="button" disabled>
+                <i class='bx bx-chevron-left'></i>
+              </button>
+            </a>
+            
+            {% endif %}
+
+            {% for num_page in users.paginator.page_range %}
+            {% if users.number == num_page %}
+            <div class="links">
+              <a href="#" class="link active"> {{ num_page }} </a>
+            </div>
+            {% endif %}
+            {% endfor %}
+
+            {% if users.has_next %}
+            <a href="?page={{ users.next_page_number }}">
+              <button class="button">
+                <i class='bx bx-chevron-right'></i>
+              </button>
+            </a>
+            
+            <a href="?page={{ users.paginator.num_pages }}">
+              <button class="button">
+                <i class='bx bx-chevrons-right'></i>
+              </button>
+            </a>
+
+            {% else %}
+            
+            <a href="#">
+              <button class="button" disabled>
+                <i class='bx bx-chevron-right'></i>
+              </button>
+            </a>
+
+            <a href="#">
+              <button class="button" disabled>
+                <i class='bx bx-chevrons-right'></i>
+              </button>
+            </a>
+
+            {% endif %}
+
+          </div>
+        </div>
     </div>
-
-
-
+</div>
 {% endblock content %}
 
 

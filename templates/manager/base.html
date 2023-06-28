@@ -128,20 +128,16 @@
 			<i class='bx bx-menu' ></i>
 			<a href="#" class="nav-welcome">Welcome, {{ request.user.first_name }}</a>
 			
-			{% if user.is_staff %}
 			
 			<div class="switch__buttons">
 				<a href="{% url 'dashboard' %}" class="button button--dashboard button--flex">
 					<i class='bx bxs-user-rectangle button__logged-icon'></i>
 					User Dashboard
-					
 				</a>
 			</div>
-			
-			{% endif %}
 
 			<div class="nav__btns">
-				{% comment %} Change theme button {% endcomment %}
+				<!-- CONTENT  Change theme button -->
 				<i class='bx bxs-moon change-theme theme__change-button' id="theme-button"></i>
 			</div>
 			

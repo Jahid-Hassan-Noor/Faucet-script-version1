@@ -1,0 +1,99 @@
+{% extends "manager/base.html" %}
+
+{% block title %}Profile{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/search_users.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+
+{% block page_name %}Search Users{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Search Card --> 
+<div class="search_card">
+    <div class="icon"><i class='bx bx-search-alt-2'></i></div>
+      <div class="content">
+        <span class="title">Search User</span>
+        <p class="message">You can search any user by their username.</p>
+      </div>
+  
+      <form method="post" class="claim__faucet" action="{% url 'manager_search_users' %}">
+          {% csrf_token %}
+          <div class="input-field">
+              <input type="text" id="search" name="search" placeholder="Enter Username" required>
+              <i class='bx bxs-user-circle'></i>
+          </div>
+          <div class="actions">
+              <button type="submit" class="search">Search</button>
+            </div>
+      </form>
+    </div>
+  </div>
+       
+
+{% for r in payload %}
+
+<div class="user__profile-details">
+
+    <div class="user__profile-img">
+        <img src="/static/img/robogirl.jpg" alt="Profile Image">
+    </div>
+    <div class="user__profile-text">
+        <span class="user__username">{{ r.username }} </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+                <i class='bx bxs-user' ></i>
+                <span> {{ r.first_name }} {{ r.last_name }} </span>
+            </div>
+            <!-- Box 2 -->
+            <div class="info-box">
+                <i class='bx bxs-envelope' ></i>
+                <span class="user__email" title=" {{ request.user.email }} "> {{ r.email }} </span>
+            </div>
+            <!-- Box 3 -->
+            <div class="info-box">
+                <i class='bx bxs-user-voice'></i>
+                <span>Referred by: {{ r.profile.referred_by }}</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-check-shield'></i>
+                {% if r.profile.is_account_banned %}
+                <span>Account status: Banned <i class='bx bx-x-circle user__banned'></i></span>
+
+                {% else %}
+                <span>Account status: All OK <i class='bx bx-check-circle user__all-ok'></i></span>
+
+                {% endif %}
+                
+            </div>
+        </div>
+        <div class="update__button">
+            <a href="{% url 'manager_user_details' r.profile.uid %}" class="button button__settings button--flex">
+              <i class='bx bxs-cog button__settings-icon'></i>
+              User Details
+              
+            </a>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/profile.js"></script>
+{% endblock javascripts %}

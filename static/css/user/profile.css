@@ -163,6 +163,7 @@
   padding: 3px;
   border-radius: 8px;
   text-decoration: none;
+  cursor: pointer;
   font-size: 20px;
   letter-spacing: 0.05rem;
   font-weight: 500;

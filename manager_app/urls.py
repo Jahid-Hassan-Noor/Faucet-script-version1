@@ -18,5 +18,10 @@ urlpatterns = [
     path('manager_settings', manager_settings , name='manager_settings'),
     path('manager_statistics', manager_statistics , name='manager_statistics'),
     path('manager_all_users', manager_all_users , name='manager_all_users'),
+    path('manager_search_users', manager_search_users , name='manager_search_users'),
     path('manager_banned_users', manager_banned_users , name='manager_banned_users'),
+    path('manager_user_details/<uid>/', manager_user_details , name='manager_user_details'),
+    path('manager_delete_user/<id>/', manager_delete_user , name='manager_delete_user'),
+    path('manager_ban_user/<uid>/', manager_ban_user , name='manager_ban_user'),
+    path('manager_unban_user/<uid>/', manager_unban_user , name='manager_unban_user'),
 ]

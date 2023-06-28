@@ -108,7 +108,6 @@ $(document).on('submit','#rps-form',function(e){
         {
             current_time:$("#current-time").val(),
             rps_result:$("#rps-result").val(),
-            user_uid:$("#user-uid").val(),
             csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
         },
             success: function(message){
