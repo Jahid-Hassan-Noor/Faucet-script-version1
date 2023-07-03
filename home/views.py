@@ -18,7 +18,7 @@ def home(request, *args, **kwargs):
     referral_code = str(kwargs.get('referral_code'))
 
     # Getting Features for Home Page
-    features = Feature.objects.all()
+    features = Feature.objects.filter( is_on = True )
 
     context = { 
                 'features': features,

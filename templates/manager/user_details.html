@@ -14,9 +14,90 @@
 
 {% include 'includes/beautyToast.html' %}
 
+
+<!-- Profile Details Card -->
+<div class="user__profile-details">
+
+    <div class="user__profile-img">
+        <img src="/static/img/robogirl.jpg" alt="Profile Image">
+    </div>
+    <div class="user__profile-text">
+        <span class="user__username">{{ user.user.username }} </span>
+        <div class="information">
+            <div class="info-box">
+                <i class='bx bxs-user' ></i>
+                <span> {{ user.user.first_name }} {{ user.user.last_name }} </span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-envelope' ></i>
+                <span class="user__email" title=" {{ request.user.email }} "> {{ user.user.email }} </span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-user-voice'></i>
+                <span>Referred by: {{ user.referred_by }}</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-check-shield'></i>
+                {% if user.is_account_banned %}
+                <span>Account status: Banned <i class='bx bx-x-circle user__banned'></i></span>
+                
+                {% else %}
+                <span>Account status: All OK <i class='bx bx-check-circle user__all-ok'></i></span>
+                
+                {% endif %}
+                
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-user-check'></i>
+                {% if user.is_email_verified %}
+                <span>Email status: Verified <i class='bx bx-check-circle user__all-ok'></i></span>
+                
+                {% else %}
+                <span>Email status: Not Verified <i class='bx bx-x-circle user__banned'></i></span>
+                
+                {% endif %}
+                
+            </div>
+            <div class="info-box">
+                <i class='bx bx-current-location'></i>
+                <span>IP Address: {{ user.ip_address }}</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-flag-alt'></i>
+                <span>Country: {{ user.country }}</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-calendar-plus'></i>
+                <span>Joined at: {{ user.created_at }}</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bxs-time-five'></i>
+                <span>Last active: {{ user.updated_at }}</span>
+            </div>
+        </div>
+        <div class="user_card__wrapper">
+            <form method="post" action="{% url 'manager_delete_user' user.user.id %}">
+                {% csrf_token %}
+            <button type="submit" class="user_card__btn">Delete</button>
+            </form>
+            {% if user.is_account_banned %}
+            <form method="post" id="unban-form">
+                {% csrf_token %}
+            <button type="submit" class="user_card__btn user_card__btn-solid">Unban</button>
+            </form>
+            {% else %}
+            <form method="post" id="ban-form">
+                {% csrf_token %}
+            <button type="submit" class="user_card__btn user_card__btn-solid">Ban</button>
+            </form>
+            {% endif %}
+        </div>   
+    </div>
+</div>
+
 <!-- Box of showing setting Data -->
 <ul class="box-info">
-    <li>
+    <li class="user__balance-box">
       <i class="bx bxs-dollar-circle"></i>
       <span class="text">
         <h3>{{ balance }}</h3>
@@ -60,43 +141,30 @@
     </li>
 </ul>
 
-<div class="user_card">
-    <div class="user_card__img"><svg xmlns='http://www.w3.org/2000/svg' width='100%'><rect fill='#ffffff' width='540' height='450'/><defs><linearGradient id='a' gradientUnits='userSpaceOnUse' x1='0' x2='0' y1='0' y2='100%' gradientTransform='rotate(142,569,268)'><stop offset='0'  stop-color='#ffffff'/><stop offset='1'  stop-color='#4FE'/></linearGradient><pattern patternUnits='userSpaceOnUse' id='b'  width='325' height='270.8' x='0' y='0' viewBox='0 0 1080 900'><g fill-opacity='0.21'><polygon fill='#444' points='90 150 0 300 180 300'/><polygon points='90 150 180 0 0 0'/><polygon fill='#AAA' points='270 150 360 0 180 0'/><polygon fill='#DDD' points='450 150 360 300 540 300'/><polygon fill='#999' points='450 150 540 0 360 0'/><polygon points='630 150 540 300 720 300'/><polygon fill='#DDD' points='630 150 720 0 540 0'/><polygon fill='#444' points='810 150 720 300 900 300'/><polygon fill='#FFF' points='810 150 900 0 720 0'/><polygon fill='#DDD' points='990 150 900 300 1080 300'/><polygon fill='#444' points='990 150 1080 0 900 0'/><polygon fill='#DDD' points='90 450 0 600 180 600'/><polygon points='90 450 180 300 0 300'/><polygon fill='#666' points='270 450 180 600 360 600'/><polygon fill='#AAA' points='270 450 360 300 180 300'/><polygon fill='#DDD' points='450 450 360 600 540 600'/><polygon fill='#999' points='450 450 540 300 360 300'/><polygon fill='#999' points='630 450 540 600 720 600'/><polygon fill='#FFF' points='630 450 720 300 540 300'/><polygon points='810 450 720 600 900 600'/><polygon fill='#DDD' points='810 450 900 300 720 300'/><polygon fill='#AAA' points='990 450 900 600 1080 600'/><polygon fill='#444' points='990 450 1080 300 900 300'/><polygon fill='#222' points='90 750 0 900 180 900'/><polygon points='270 750 180 900 360 900'/><polygon fill='#DDD' points='270 750 360 600 180 600'/><polygon points='450 750 540 600 360 600'/><polygon points='630 750 540 900 720 900'/><polygon fill='#444' points='630 750 720 600 540 600'/><polygon fill='#AAA' points='810 750 720 900 900 900'/><polygon fill='#666' points='810 750 900 600 720 600'/><polygon fill='#999' points='990 750 900 900 1080 900'/><polygon fill='#999' points='180 0 90 150 270 150'/><polygon fill='#444' points='360 0 270 150 450 150'/><polygon fill='#FFF' points='540 0 450 150 630 150'/><polygon points='900 0 810 150 990 150'/><polygon fill='#222' points='0 300 -90 450 90 450'/><polygon fill='#FFF' points='0 300 90 150 -90 150'/><polygon fill='#FFF' points='180 300 90 450 270 450'/><polygon fill='#666' points='180 300 270 150 90 150'/><polygon fill='#222' points='360 300 270 450 450 450'/><polygon fill='#FFF' points='360 300 450 150 270 150'/><polygon fill='#444' points='540 300 450 450 630 450'/><polygon fill='#222' points='540 300 630 150 450 150'/><polygon fill='#AAA' points='720 300 630 450 810 450'/><polygon fill='#666' points='720 300 810 150 630 150'/><polygon fill='#FFF' points='900 300 810 450 990 450'/><polygon fill='#999' points='900 300 990 150 810 150'/><polygon points='0 600 -90 750 90 750'/><polygon fill='#666' points='0 600 90 450 -90 450'/><polygon fill='#AAA' points='180 600 90 750 270 750'/><polygon fill='#444' points='180 600 270 450 90 450'/><polygon fill='#444' points='360 600 270 750 450 750'/><polygon fill='#999' points='360 600 450 450 270 450'/><polygon fill='#666' points='540 600 630 450 450 450'/><polygon fill='#222' points='720 600 630 750 810 750'/><polygon fill='#FFF' points='900 600 810 750 990 750'/><polygon fill='#222' points='900 600 990 450 810 450'/><polygon fill='#DDD' points='0 900 90 750 -90 750'/><polygon fill='#444' points='180 900 270 750 90 750'/><polygon fill='#FFF' points='360 900 450 750 270 750'/><polygon fill='#AAA' points='540 900 630 750 450 750'/><polygon fill='#FFF' points='720 900 810 750 630 750'/><polygon fill='#222' points='900 900 990 750 810 750'/><polygon fill='#222' points='1080 300 990 450 1170 450'/><polygon fill='#FFF' points='1080 300 1170 150 990 150'/><polygon points='1080 600 990 750 1170 750'/><polygon fill='#666' points='1080 600 1170 450 990 450'/><polygon fill='#DDD' points='1080 900 1170 750 990 750'/></g></pattern></defs><rect x='0' y='0' fill='url(#a)' width='100%' height='100%'/><rect x='0' y='0' fill='url(#b)' width='100%' height='100%'/></svg></div>
-    {% comment %} <div class="user_card__img"><svg xmlns="http://www.w3.org/2000/svg" width="100%"><rect fill="#ffffff" width="540" height="450"></rect><defs><linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100%" gradientTransform="rotate(222,648,379)"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#FC726E"></stop></linearGradient><pattern patternUnits="userSpaceOnUse" id="b" width="300" height="250" x="0" y="0" viewBox="0 0 1080 900"><g fill-opacity="0.5"><polygon fill="#444" points="90 150 0 300 180 300"></polygon><polygon points="90 150 180 0 0 0"></polygon><polygon fill="#AAA" points="270 150 360 0 180 0"></polygon><polygon fill="#DDD" points="450 150 360 300 540 300"></polygon><polygon fill="#999" points="450 150 540 0 360 0"></polygon><polygon points="630 150 540 300 720 300"></polygon><polygon fill="#DDD" points="630 150 720 0 540 0"></polygon><polygon fill="#444" points="810 150 720 300 900 300"></polygon><polygon fill="#FFF" points="810 150 900 0 720 0"></polygon><polygon fill="#DDD" points="990 150 900 300 1080 300"></polygon><polygon fill="#444" points="990 150 1080 0 900 0"></polygon><polygon fill="#DDD" points="90 450 0 600 180 600"></polygon><polygon points="90 450 180 300 0 300"></polygon><polygon fill="#666" points="270 450 180 600 360 600"></polygon><polygon fill="#AAA" points="270 450 360 300 180 300"></polygon><polygon fill="#DDD" points="450 450 360 600 540 600"></polygon><polygon fill="#999" points="450 450 540 300 360 300"></polygon><polygon fill="#999" points="630 450 540 600 720 600"></polygon><polygon fill="#FFF" points="630 450 720 300 540 300"></polygon><polygon points="810 450 720 600 900 600"></polygon><polygon fill="#DDD" points="810 450 900 300 720 300"></polygon><polygon fill="#AAA" points="990 450 900 600 1080 600"></polygon><polygon fill="#444" points="990 450 1080 300 900 300"></polygon><polygon fill="#222" points="90 750 0 900 180 900"></polygon><polygon points="270 750 180 900 360 900"></polygon><polygon fill="#DDD" points="270 750 360 600 180 600"></polygon><polygon points="450 750 540 600 360 600"></polygon><polygon points="630 750 540 900 720 900"></polygon><polygon fill="#444" points="630 750 720 600 540 600"></polygon><polygon fill="#AAA" points="810 750 720 900 900 900"></polygon><polygon fill="#666" points="810 750 900 600 720 600"></polygon><polygon fill="#999" points="990 750 900 900 1080 900"></polygon><polygon fill="#999" points="180 0 90 150 270 150"></polygon><polygon fill="#444" points="360 0 270 150 450 150"></polygon><polygon fill="#FFF" points="540 0 450 150 630 150"></polygon><polygon points="900 0 810 150 990 150"></polygon><polygon fill="#222" points="0 300 -90 450 90 450"></polygon><polygon fill="#FFF" points="0 300 90 150 -90 150"></polygon><polygon fill="#FFF" points="180 300 90 450 270 450"></polygon><polygon fill="#666" points="180 300 270 150 90 150"></polygon><polygon fill="#222" points="360 300 270 450 450 450"></polygon><polygon fill="#FFF" points="360 300 450 150 270 150"></polygon><polygon fill="#444" points="540 300 450 450 630 450"></polygon><polygon fill="#222" points="540 300 630 150 450 150"></polygon><polygon fill="#AAA" points="720 300 630 450 810 450"></polygon><polygon fill="#666" points="720 300 810 150 630 150"></polygon><polygon fill="#FFF" points="900 300 810 450 990 450"></polygon><polygon fill="#999" points="900 300 990 150 810 150"></polygon><polygon points="0 600 -90 750 90 750"></polygon><polygon fill="#666" points="0 600 90 450 -90 450"></polygon><polygon fill="#AAA" points="180 600 90 750 270 750"></polygon><polygon fill="#444" points="180 600 270 450 90 450"></polygon><polygon fill="#444" points="360 600 270 750 450 750"></polygon><polygon fill="#999" points="360 600 450 450 270 450"></polygon><polygon fill="#666" points="540 600 630 450 450 450"></polygon><polygon fill="#222" points="720 600 630 750 810 750"></polygon><polygon fill="#FFF" points="900 600 810 750 990 750"></polygon><polygon fill="#222" points="900 600 990 450 810 450"></polygon><polygon fill="#DDD" points="0 900 90 750 -90 750"></polygon><polygon fill="#444" points="180 900 270 750 90 750"></polygon><polygon fill="#FFF" points="360 900 450 750 270 750"></polygon><polygon fill="#AAA" points="540 900 630 750 450 750"></polygon><polygon fill="#FFF" points="720 900 810 750 630 750"></polygon><polygon fill="#222" points="900 900 990 750 810 750"></polygon><polygon fill="#222" points="1080 300 990 450 1170 450"></polygon><polygon fill="#FFF" points="1080 300 1170 150 990 150"></polygon><polygon points="1080 600 990 750 1170 750"></polygon><polygon fill="#666" points="1080 600 1170 450 990 450"></polygon><polygon fill="#DDD" points="1080 900 1170 750 990 750"></polygon></g></pattern></defs><rect x="0" y="0" fill="url(#a)" width="100%" height="100%"></rect><rect x="0" y="0" fill="url(#b)" width="100%" height="100%"></rect></svg></div> {% endcomment %}
-    <div class="user_card__avatar"><img src="/static/img/robogirl.jpg" alt="Profile Image"></div>
-    <div class="user_card__title"> {{ user.user }} </div>
-    <div class="user_card__subtitle"> {{ user.user.first_name }}  {{ user.user.last_name }}  </div>
-    {% if request.user.profile.is_account_banned %}
+<!-- Deposit Balance Card --> 
 
-    <div class="user_card__subtitle">  Account status: Banned  </div>
-
-    {% else %}
-
-    <div class="user_card__subtitle">  Account status: Okay  </div>
-
-    {% endif %}
-    <div class="user_card__wrapper">
-        <form method="post" action="{% url 'manager_delete_user' user.user.id %}">
-            {% csrf_token %}
-        <button type="submit" class="user_card__btn">Delete</button>
-        </form>
-        {% if user.is_account_banned %}
-        <form method="post" action="{% url 'manager_unban_user' user.uid %}" id="unban-form">
-            {% csrf_token %}
-        <button type="submit" class="user_card__btn user_card__btn-solid">Unban</button>
-        </form>
-        {% else %}
-        <form method="post" action="{% url 'manager_ban_user' user.uid %}" id="ban-form">
-            {% csrf_token %}
-        <button type="submit" class="user_card__btn user_card__btn-solid">Ban</button>
-        </form>
-        {% endif %}
-        
+<div class="deposit_card">
+    <div class="icon"><i class='bx bxs-dollar-circle'></i></div>
+    <div class="content">
+        <span class="title">Deposit Balance</span>
+        <p class="message">Once you deposit balance to any user, you won't be able to retrieve it. The process is irreversible.</p>
     </div>
-</div>
 
+    <form method="post" class="claim__faucet" id="deposit-balance">
+        {% csrf_token %}
+        <div class="input-field">
+            <input type="text" id="deposit-coin-amount" name="deposit-coin-amount" placeholder="Enter coin amount" required>
+            <i class='bx bxs-dollar-circle'></i>
+        </div>
+        <div class="actions">
+            <button type="submit" class="transfer">Deposit</button>
+        </div>
+    </form>
+</div>
+    
+
+<!-- single canvas node to render the chart -->
 <div class='chart_container'>
-    <!-- single canvas node to render the chart -->
     <canvas id="myChart"></canvas>
 </div>
 
@@ -163,7 +231,7 @@ $(document).on('submit','#unban-form',function(e){
                 title: message.message_type,
                 text: message.return_message,
             });
-            $('.user_card').load(location.href + " .user_card");
+            $('.user__profile-text').load(location.href + " .user__profile-text");
         }
     })
 });
@@ -186,7 +254,32 @@ $(document).on('submit','#ban-form',function(e){
                 title: message.message_type,
                 text: message.return_message,
             });
-            $('.user_card').load(location.href + " .user_card");
+            $('.user__profile-text').load(location.href + " .user__profile-text");
+        }
+        })
+    });
+
+
+// Deposit Balance Form
+$(document).on('submit','#deposit-balance',function(e){
+    e.preventDefault();
+    $.ajax({
+        type:'POST',
+        url:'{% url "manager_deposit_user_balance" user.uid %}',
+        data:
+        {
+            amount:$("#deposit-coin-amount").val(),
+            csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
+        },
+        success: function(message){
+            Swal.fire({
+                
+                icon: message.icon_type,
+                title: message.message_type,
+                text: message.return_message,
+            });
+            $('.user__balance-box').load(location.href + " .user__balance-box");
+            $('.deposit_card').load(location.href + " .deposit_card");
         }
         })
     });
@@ -242,7 +335,7 @@ $(document).on('submit','#ban-form',function(e){
             },
             title: {
                 display: true,
-                text: 'Todays Statistics',
+                text: "User's Statistics",
                 font: {
                     size: 25
                 },

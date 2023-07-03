@@ -96,10 +96,6 @@ form .input-field input {
   left: 0;
 }
 
-.hide__input-display {
-  display: none;
-}
-
 .search_card .actions {
   margin: 0.75rem 1rem;
   background-color: var(--light);
@@ -224,6 +220,9 @@ form .input-field input {
 .pagination {
   margin: 10px;
   flex-direction: column;
+}
+.pagination .pagination_label{
+  color: var(--dark);
 }
 .pagination_container {
   padding: 20px;

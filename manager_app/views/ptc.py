@@ -1,11 +1,8 @@
 from django.shortcuts import render , redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-from home.models import *
+from django.http import HttpResponseRedirect
 from user_app.models import *
-from manager_app.models import *
-from user_app.views.views_common_functions import *
 
 
 @staff_member_required(login_url='error500')
@@ -64,7 +61,8 @@ def manager_ptc_options(request):
         if option_name_check.exists():
             messages.error(request, "This option name is already taken.")
             return redirect("manager_ptc")
-        #Create the log
+            
+        #Create the option
         create_ptc_option = Ptc_option( 
             option_name = option_name,
             your_commission = int(your_commission),

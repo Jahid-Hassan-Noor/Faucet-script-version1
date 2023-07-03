@@ -1,0 +1,137 @@
+{% extends "manager/base.html" %}
+
+{% block title %}Security{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/security.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block security_active %}active{% endblock security_active %}
+{% block page_name %}Security{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+<div class="search_card">
+    <div class="icon"><i class='bx bx-search-alt-2'></i></div>
+      <div class="content">
+        <span class="title">Search Blocked IPs</span>
+        <p class="message">You can search any Blocked IP if you need to unblock any.</p>
+      </div>
+  
+      <form method="post" class="claim__faucet" action="{% url 'manager_search_ip' %}">
+          {% csrf_token %}
+          <div class="input-field">
+              <input type="text" id="search" name="search" placeholder="Enter IP" required>
+              <i class='bx bx-current-location'></i>
+          </div>
+          <div class="actions">
+              <button type="submit" class="search">Search</button>
+            </div>
+      </form>
+    </div>
+</div>
+
+
+
+<div class="ip_address_list">
+    <div class="ip_address_list_head">
+        <h3>Searched IP Addresses</h3>
+    </div>
+    {% if ips %}
+    {% for ip in ips %}
+    
+    <div class="list_element">
+        <span> {{forloop.counter}}. {{ip.ip_address}} </span>
+        <span class="block_reason"> {{ip.block_reason}} </span>
+        <form method="post" action="{% url 'manager_unblock_ip' ip.id %}">
+            {% csrf_token %}
+            <button type="submit" class="ip_list_element__btn">Unblock</button>
+        </form>
+    </div>
+    {% endfor %}
+    {% endif %}
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination_label">Page: {{ ips.number }}/{{ ips.paginator.num_pages }} </div>
+        <div class="pagination_container">
+            {% if users.has_previous %}
+                <a href="?page=1">
+                    <button class="button">
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+                <a href="?page={{ users.previous_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                {% else %}
+                
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+        
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                
+                {% endif %}
+        
+                {% for num_page in ips.paginator.page_range %}
+                    {% if ips.number == num_page %}
+                        <div class="links">
+                            <a href="#" class="link active"> {{ num_page }} </a>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+        
+                {% if ips.has_next %}
+                <a href="?page={{ users.next_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-right'></i>
+                    </button>
+                </a>
+                
+                <a href="?page={{ users.paginator.num_pages }}">
+                    <button class="button">
+                        <i class='bx bx-chevrons-right'></i>
+                    </button>
+                </a>
+        
+                {% else %}
+                
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevron-right'></i>
+                </button>
+                </a>
+        
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevrons-right'></i>
+                </button>
+                </a>
+    
+            {% endif %}
+    
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

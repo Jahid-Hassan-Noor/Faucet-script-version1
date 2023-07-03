@@ -11,11 +11,8 @@
 {% block ptc_active %}active{% endblock ptc_active %}
 {% block page_name %}PTC{% endblock page_name %} 
 {% block content %} 
+
 {% include 'includes/beautyToast.html' %}
-
-
-
-
 
 <!-- PTC Option Container -->
 <div class="ptc_options_body">
@@ -78,12 +75,12 @@
     </label>
 
     <label>
-      <input required type="text" class="input" name="coin_cost"/>
+      <input required type="number" value="1" class="input" name="coin_cost"/>
       <span>Coin cost per view</span>
     </label>
 
   </div>
-    <button type="submit">Update</button>
+    <button type="submit">Add</button>
 </form>
 
 

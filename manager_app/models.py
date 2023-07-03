@@ -1,8 +1,8 @@
 from django.db import models
-from django.contrib.auth.models import User
+# from django.contrib.auth.models import User
 from core.models import core_model
-from django.contrib.sites.models import Site
-import uuid
+# from django.contrib.sites.models import Site
+# import uuid
 
 # Create your models here.
 
@@ -37,3 +37,9 @@ class Feature(models.Model):
     def __str__(self):
         return self.feature_name
     
+class Blocked_ip(models.Model):
+    ip_address = models.CharField(max_length=100, blank=True, null=True)
+    block_reason = models.CharField(max_length=100, default="Blocked by Admin." )
+
+    def __str__(self):
+        return self.ip_address

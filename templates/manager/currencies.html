@@ -4,7 +4,8 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css">
+<link rel="stylesheet" href="/static/css/manager/currencies.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -15,6 +16,63 @@
 
 {% include 'includes/beautyToast.html' %}
 
+
+<!-- Currencies Option Container -->
+<div class="currencies_body">
+    {% if currencies %}
+    {% for p in currencies %}
+    <div class="currencies_container">
+        
+      <div class="currencies">
+          <span class="currencies_header"> {{ p.title }} </span>
+          <div class="currencies_data">
+    
+              <p> {{ p.shortform }} </p>
+              <p> {{ p.currency_code }} </p>
+
+          </div>
+    
+          <form action="{% url 'delete_currency' p.uid %}" method="post" class="currencies_button_delete">
+              {% csrf_token %}
+              <button type="submit">Delete</button>
+          </form>
+      </div>
+      
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+    
+    
+    
+<!-- Form of Creating Currencies optios -->
+<form method="post" class="feature_form" action="{% url 'add_currencies' %}">
+    {% csrf_token %}
+
+    <div class="form__status-check">
+        <span class="checkbox_text">Add new Currency Option</span>
+    </div>
+
+    <label>
+        <input required type="text" class="input" name="title"/>
+        <span>Coin name (bitcoin)</span>
+      </label>
+
+    <div class="input_fields">
+
+        <label>
+            <input required type="text" class="input" name="shortform"/>
+            <span>Short-form (btc)</span>
+        </label>
+
+        <label>
+            <input required type="text" class="input" name="crypto_code"/>
+            <span>Crypto Code (BTC)</span>
+        </label>
+
+    </div>
+    <button type="submit">Add</button>
+</form>
 
 {% endblock content %}
 

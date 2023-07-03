@@ -37,6 +37,18 @@
 					<span class="text">Settings</span>
 				</a>
 			</li>
+			<li class="{% block security_active %}{% endblock security_active %}">
+				<a href="{% url 'manager_security' %}">
+					<i class='bx bx-shield-quarter'></i>
+					<span class="text">Security</span>
+				</a>
+			</li>
+			<li class="{% block currencies_active %}{% endblock currencies_active %}">
+				<a href="{% url 'manager_currencies' %}">
+					<i class='bx bx-money'></i>
+					<span class="text">Currencies</span>
+				</a>
+			</li>
 			<li class="{% block statistics_active %}{% endblock statistics_active %}">
 				<a href="{% url 'manager_statistics' %}">
 					<i class='bx bx-bar-chart-square'></i>
@@ -59,12 +71,6 @@
 				<a href="{% url 'manager_withdrawals' %}">
 					<i class='bx bxs-wallet-alt'></i>
 					<span class="text">Withdrawals</span>
-				</a>
-			</li>
-			<li class="{% block currencies_active %}{% endblock currencies_active %}">
-				<a href="{% url 'manager_currencies' %}">
-					<i class='bx bx-money'></i>
-					<span class="text">Currencies</span>
 				</a>
 			</li>
 
@@ -151,9 +157,8 @@
 				<img src="/static/img/robogirl.jpg" alt="Profile">
 				<ul class="profile-link">
 					<li><a href="{% url 'manager_profile' %}"><i class='bx bxs-user-circle icon'></i>Profile</a></li>
-					<li><a href="#"><i class='bx bxs-credit-card'></i>Deposit</a></li>
-					<li><a href="#"><i class='bx bxs-cog'></i>Settings</a></li>
-					<li><a href="#"><i class='bx bx-history'></i>History</a></li>
+					<li><a href="{% url 'manager_settings' %}"><i class='bx bxs-cog'></i>Settings</a></li>
+					<li><a href="{% url 'manager_statistics' %}"><i class='bx bx-history'></i>History</a></li>
 					<li><a href="{% url 'logout' %}"><i class='bx bx-log-out'></i>Log out</a></li>
 				</ul>
 			</div>

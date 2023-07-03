@@ -1,7 +1,8 @@
 from django.shortcuts import render , redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
+from django.http import JsonResponse
+# from django.http import HttpResponseRedirect, HttpResponse 
 from home.models import *
 from user_app.models import *
 from user_app.views.views_common_functions import *
@@ -124,6 +125,19 @@ def manager_unban_user(request, uid):
         user.is_account_banned = False
         user.save()
         return_message = "User Unbanned Successfully."
+        icon_type = "success"
+        message_type = "Successful"
+        return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})
+    return redirect("error500")
+
+@staff_member_required(login_url='error500')
+def manager_deposit_user_balance(request, uid):
+    if request.method == 'POST':
+        user = Profile.objects.get(pk = uid)
+        amount = request.POST.get('amount')
+        user.balance = user.balance + int(amount)
+        user.save()
+        return_message = f"{amount} coins deposited Successfully."
         icon_type = "success"
         message_type = "Successful"
         return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})

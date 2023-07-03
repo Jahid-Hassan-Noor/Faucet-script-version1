@@ -16,6 +16,10 @@ urlpatterns = [
     path('manager_ptc_option_delete/<uid>/', manager_ptc_option_delete , name='manager_ptc_option_delete'),
     path('manager_profile', manager_profile , name='manager_profile'),
     path('manager_settings', manager_settings , name='manager_settings'),
+    path('manager_security', manager_security , name='manager_security'),
+    path('manager_unblock_ip/<id>/', manager_unblock_ip , name='manager_unblock_ip'),
+    path('manager_search_ip', manager_search_ip , name='manager_search_ip'),
+    path('manager_block_ip', manager_block_ip , name='manager_block_ip'),
     path('manager_statistics', manager_statistics , name='manager_statistics'),
     path('manager_all_users', manager_all_users , name='manager_all_users'),
     path('manager_search_users', manager_search_users , name='manager_search_users'),
@@ -24,4 +28,5 @@ urlpatterns = [
     path('manager_delete_user/<id>/', manager_delete_user , name='manager_delete_user'),
     path('manager_ban_user/<uid>/', manager_ban_user , name='manager_ban_user'),
     path('manager_unban_user/<uid>/', manager_unban_user , name='manager_unban_user'),
+    path('manager_deposit_user_balance/<uid>/', manager_deposit_user_balance , name='manager_deposit_user_balance'),
 ]

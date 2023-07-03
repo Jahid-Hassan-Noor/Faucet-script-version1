@@ -49,6 +49,17 @@
                 {% endif %}
                 
             </div>
+            <div class="info-box">
+                <i class='bx bxs-user-check'></i>
+                {% if request.user.profile.is_email_verified %}
+                <span>Email status: Verified <i class='bx bx-check-circle user__all-ok'></i></span>
+                
+                {% else %}
+                <span>Email status: Not Verified <i class='bx bx-x-circle user__banned'></i></span>
+                
+                {% endif %}
+                
+            </div>
         </div>
         <div class="update__button">
             <a href="{% url 'settings' %}" class="button button__settings button--flex">

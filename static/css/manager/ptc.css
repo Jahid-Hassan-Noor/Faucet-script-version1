@@ -70,9 +70,9 @@
 }
 
 .ptc_option_data .coin_cost:after {
-  content: " coins";
-  margin-left: 5px;
-  font-size: 16px;
+  content: "coins per view";
+  margin-left: 3px;
+  font-size: 12px;
   font-weight: 300;
 }
 

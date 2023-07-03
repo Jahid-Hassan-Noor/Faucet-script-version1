@@ -17,6 +17,7 @@ class Profile(core_model):
     level = models.IntegerField(default=0 , blank=True, null=True)
     exp = models.IntegerField(default=0 , blank=True, null=True)
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
+    country = models.CharField( max_length=100 , null=True , blank=True )
     referral_rewards = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     referral_code = models.CharField( max_length=100 , null=True , blank=True )
     referred_by = models.ForeignKey(User, on_delete= models.CASCADE, blank=True, null=True, related_name='ref_by')
@@ -86,3 +87,15 @@ class Setting(models.Model):
 
     def __str__(self):
         return self.setting_name
+
+
+class Withdrawal(core_model):
+    user_username = models.CharField(max_length=100 , null=True , blank=True)
+    currency_code = models.CharField(max_length=100 , null=True , blank=True)
+    currency = models.CharField(max_length=100 , null=True , blank=True)
+    amount = models.IntegerField(default=0)
+    withdraw_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
+
+
+    def __str__(self):
+        return f"{self.uid}"

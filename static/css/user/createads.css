@@ -78,9 +78,9 @@
 }
 
 .createads_option_data .coin_cost:after {
-  content: " coins";
+  content: "coins per view";
   margin-left: 5px;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 300;
 }
 

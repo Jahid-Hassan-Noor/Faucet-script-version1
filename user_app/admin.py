@@ -19,6 +19,9 @@ class PtcAdmin(admin.ModelAdmin):
 class OfferwallAdmin(admin.ModelAdmin):
     readonly_fields = ('offerwall_claim_time', )
 
+class Withdraw_requestAdmin(admin.ModelAdmin):
+    readonly_fields = ('request_time', )
+
 # Register your models here.
 admin.site.register(Faucet_history, FaucetAdmin),
 admin.site.register(Autofaucet_history, AutofaucetAdmin),
@@ -27,3 +30,4 @@ admin.site.register(Rps_history, RpsAdmin),
 admin.site.register(Offerwall_history, OfferwallAdmin),
 admin.site.register(Ptc_history, PtcAdmin),
 admin.site.register(Ptc_ad),
+admin.site.register(Withdraw_request, Withdraw_requestAdmin),
