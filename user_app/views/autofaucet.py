@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
+from django.http import HttpResponseRedirect
 from home.models import *
 from user_app.models import *
 from manager_app.models import *
@@ -31,6 +31,7 @@ def autofaucet(request):
     autofaucet_status_setting = Feature.objects.get( feature_name = "autofaucet" )
     autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
     autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
+    autofaucet_exp_setting = Setting.objects.get( setting_name = "autofaucet_exp_reward" )
     autofaucet_energy_cost_setting = Setting.objects.get( setting_name = "autofaucet_energy_cost" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
@@ -39,6 +40,7 @@ def autofaucet(request):
     autofaucet_status = str(autofaucet_status_setting.is_on)
     autofaucet_wait = int(autofaucet_wait_setting.setting_value)
     autofaucet_coin = float(autofaucet_coin_setting.setting_value)
+    autofaucet_exp = int(autofaucet_exp_setting.setting_value)
     level_bonus = bonus_percent_function(autofaucet_coin, user_level)
     autofaucet_energy_cost = float(autofaucet_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
@@ -62,7 +64,7 @@ def autofaucet(request):
         update_autofaucet_violation_checker = int(current_time) + autofaucet_wait
         update_user_energy = user_energy - autofaucet_energy_cost
         update_user_balance = user_balance + autofaucet_coin + level_bonus
-        update_user_exp = user_exp + 1
+        update_user_exp = user_exp + autofaucet_exp
         updated_website_total_coins_claimed = website_total_coins_claimed + autofaucet_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
 

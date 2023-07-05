@@ -5,7 +5,6 @@ urlpatterns = [
     path('', include('home.urls')),
     path('user/', include('user_app.urls')),
     path('manager/', include('manager_app.urls')),
-    path('faucetpay/', include('faucetpay.urls')),
     path('super_admin/', admin.site.urls),
 ]
 

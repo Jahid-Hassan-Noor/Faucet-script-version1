@@ -35,7 +35,7 @@ EXTERNAL_APPS = [
     'home',
     'user_app',
     'manager_app',
-    'faucetpay',
+    # 'faucetpay',
 
 ]
 

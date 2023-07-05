@@ -43,6 +43,7 @@ input[type="checkbox"] {
 
 .feature_form label {
   display: flex;
+  margin-bottom: 10px;
   position: relative;
 }
 

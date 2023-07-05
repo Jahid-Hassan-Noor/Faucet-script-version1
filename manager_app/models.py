@@ -1,8 +1,9 @@
 from django.db import models
-# from django.contrib.auth.models import User
 from core.models import core_model
-# from django.contrib.sites.models import Site
-# import uuid
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from manager_app.faucetpay import faucetpay_payment
+# from faucetpay.views import faucetpay_payment
 
 # Create your models here.
 
@@ -43,3 +44,46 @@ class Blocked_ip(models.Model):
 
     def __str__(self):
         return self.ip_address
+    
+
+class Payment_request(core_model):
+    user_username = models.CharField(max_length=100 , null=True , blank=True)
+    address = models.CharField(max_length=150 , null=True , blank=True)
+    currency_code = models.CharField(max_length=100 , null=True , blank=True)
+    currency = models.CharField(max_length=100 , null=True , blank=True)
+    amount = models.IntegerField(default=0)
+    request_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
+
+    def __str__(self):
+        return f"{self.uid}"
+
+
+
+class Available_currency(core_model):
+    title = models.CharField(max_length=100, default="bitcoin")
+    currency_code = models.CharField(max_length=100, default="btc" )
+    currency = models.CharField(max_length=100, default="BTC" )
+    satoshi_to_coin = models.IntegerField(default=0)
+
+    def __str__(self):
+        return self.title
+
+    
+@receiver( post_save, sender = Payment_request)
+def send_payment( sender, instance , created , **kwargs):
+    try:
+        if created:
+            instant_withdraw_status_setting = Feature.objects.get( feature_name = "instant withdraw" )
+            instant_withdraw_status = instant_withdraw_status_setting.is_on
+            if instant_withdraw_status:
+                request_id = instance.uid
+                withdraw_request = Payment_request.objects.get( uid = request_id )
+                address = withdraw_request.address
+                currency = withdraw_request.currency
+                selected_currency = Available_currency.objects.get(currency = currency)
+                satoshi_to_coin = selected_currency.satoshi_to_coin
+                amount = float(withdraw_request.amount) / satoshi_to_coin
+                # print(request_id)
+                faucetpay_payment(address, amount, currency)
+    except Exception as e:
+        print(e)

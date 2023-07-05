@@ -65,13 +65,3 @@ class Ptc_ad(core_model):
     def __str__(self):
         return f"{self.uid}"
     
-
-class Withdraw_request(core_model):
-    user_username = models.CharField(max_length=100 , null=True , blank=True)
-    currency_code = models.CharField(max_length=100 , null=True , blank=True)
-    currency = models.CharField(max_length=100 , null=True , blank=True)
-    amount = models.IntegerField(default=0)
-    request_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
-
-    def __str__(self):
-        return f"{self.uid}"

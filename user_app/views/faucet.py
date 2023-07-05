@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
 from user_app.models import *
+from manager_app.models import *
 from user_app.views.views_common_functions import *
 
 
@@ -28,6 +29,7 @@ def faucet(request):
     faucet_status_setting = Feature.objects.get( feature_name = "faucet" )
     faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
     faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
+    faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
     faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
@@ -36,6 +38,7 @@ def faucet(request):
     faucet_status = str(faucet_status_setting.is_on)
     faucet_wait = int(faucet_wait_setting.setting_value)
     faucet_coin = float(faucet_coin_setting.setting_value)
+    faucet_exp = int(faucet_exp_setting.setting_value)
     level_bonus = bonus_percent_function(faucet_coin, user_level)
     faucet_energy = float(faucet_energy_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
@@ -63,7 +66,7 @@ def faucet(request):
         update_faucet_wait = int(current_time) + faucet_wait
         update_user_balance = user_balance + faucet_coin + level_bonus
         update_user_energy = user_energy + faucet_energy
-        update_user_exp = user_exp + 1
+        update_user_exp = user_exp + faucet_exp
         updated_website_total_coins_claimed = website_total_coins_claimed + faucet_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
 

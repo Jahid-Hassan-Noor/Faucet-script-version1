@@ -31,6 +31,7 @@ def rps(request):
     # Getting Settings 
     rps_status_setting = Feature.objects.get( feature_name = "rps" )
     rps_coin_setting = Setting.objects.get( setting_name = "rps_coin_reward" )
+    rps_exp_setting = Setting.objects.get( setting_name = "rps_exp_reward" )
     rps_energy_cost_setting = Setting.objects.get( setting_name = "rps_energy_cost" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
@@ -38,6 +39,7 @@ def rps(request):
     # Converting Settings Value 
     rps_status = str(rps_status_setting.is_on)
     rps_coin = float(rps_coin_setting.setting_value)
+    rps_exp = float(rps_exp_setting.setting_value)
     level_bonus = bonus_percent_function(rps_coin, user_level)
     rps_energy_cost = float(rps_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
@@ -61,7 +63,7 @@ def rps(request):
         rps_violation_checker = last_rps_played + 2
         update_last_rps_played = int(current_time)
         update_user_energy = user_energy - rps_energy_cost
-        update_user_exp = user_exp + 1
+        update_user_exp = user_exp + rps_exp
         update_user_balance = user_balance + rps_coin + level_bonus
         updated_website_total_coins_claimed = website_total_coins_claimed + rps_coin
         updated_total_coins = str(updated_website_total_coins_claimed)

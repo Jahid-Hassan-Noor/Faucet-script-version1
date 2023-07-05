@@ -2,7 +2,7 @@ from django.shortcuts import render , redirect
 from django.contrib import messages
 from django.db.models import Q
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
+from django.http import JsonResponse
 from home.models import *
 from manager_app.models import *
 from user_app.models import *
@@ -109,11 +109,13 @@ def ptc_claim_page(request):
         ptc_uid = Ptc_ad.objects.get(uid = ptc_uid_from_post)
         ptc_watch_time = ptc_uid.seconds_to_watch
         ptc_coin = ptc_uid.coin_reward
+        ptc_exp_setting = Setting.objects.get( setting_name = "ptc_exp_reward" )
         referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
         website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
         # Converting Settings Value 
         level_bonus = bonus_percent_function(ptc_coin, user_level)
+        ptc_exp = int(ptc_exp_setting.setting_value)
         referral_commission = float(referral_commission_setting.setting_value)
         website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
         ptc_coin_with_commission = ptc_coin + level_bonus
@@ -123,7 +125,7 @@ def ptc_claim_page(request):
         update_referral_rewards = referral_rewards + commission_amount
         update_last_ptc_claim = int(current_time)
         update_user_balance = user_balance + ptc_coin + level_bonus
-        update_user_exp = user_exp + 2
+        update_user_exp = user_exp + ptc_exp
         updated_website_total_coins_claimed = website_total_coins_claimed + ptc_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
         updated_ptc_wait = int(current_time) + ptc_watch_time

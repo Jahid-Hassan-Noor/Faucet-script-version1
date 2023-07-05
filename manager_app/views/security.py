@@ -1,9 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-# from home.models import *
-from user_app.models import *
+from manager_app.models import *
 from user_app.views.views_common_functions import *
 from django.core.paginator import Paginator
 

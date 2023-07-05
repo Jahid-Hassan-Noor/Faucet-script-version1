@@ -184,6 +184,8 @@ def activate_email(request , email_token):
     try:
         # Getting User Ip Address 
         ip_address = get_ip_address(request)
+        referral_exp_setting = Setting.objects.get( setting_name = "referral_exp_reward" )
+        referral_exp = int(referral_exp_setting.setting_value)
 
         user = Profile.objects.get(email_token = email_token)
         referred_by = user.referred_by
@@ -193,7 +195,7 @@ def activate_email(request , email_token):
         referrer_profile = getting_referrer_profile_function(referred_by)
         referrer_uid = getting_referrer_uid_function(referred_by)
         referrer_exp = getting_referrer_exp_function(referred_by)
-        updated_referrer_exp = referrer_exp + 10
+        updated_referrer_exp = referrer_exp + referral_exp
         if referrer_profile is not None:
             Profile.objects.filter( uid = referrer_uid ).update(
                 exp = updated_referrer_exp

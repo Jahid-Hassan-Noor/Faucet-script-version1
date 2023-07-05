@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/dashboard.css">
+<link rel="stylesheet" href="/static/css/user/withdraw.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -14,34 +14,25 @@
 
 {% include 'includes/beautyToast.html' %}
 <!-- Form of Withdraw -->
-<form method="post" class="createads_form" action="{% url 'createads' %}">
+<form method="post" class="withdraw_form" action="{% url 'withdraw' %}">
     {% csrf_token %}
 
   <div class="form__status-check">
-    <span class="checkbox_text">Create New PTC Option</span>
+    <span class="checkbox_text">Withdraw</span>
   </div>
 
   <label>
-    <input required type="text" class="input ptc_title" name="ptc_title"/>
-    <span>PTC Title</span>
-  </label>
-
-  <label>
-    <textarea required rows="3"  type="text"  placeholder="Write your PTC ads's Description here."  class="input01" name="ptc_description"></textarea>
-  </label>
-
-  <label>
-    <textarea required rows="2"  type="text"  placeholder="Paste here the url. For example https://claimcrypto.cc"  class="input01" name="ptc_link"></textarea>
+    <textarea required rows="3"  type="text"  placeholder="Paste your payment address here."  class="input01" name="address"></textarea>
   </label>
 
   <div class="input_fields">
-  <div class="select_createads_option">
-    <select name="ptc_option_name">
-    <option value="" hidden>Select Ads Option</option>
+  <div class="select_withdraw_option">
+    <select name="currency_code">
+    <option value="" hidden>Select Currency</option>
 
-      {% if createads_options %}
-      {% for p in createads_options %}
-      <option value="{{ p.option_name }}">{{ p.option_name }}</option>
+      {% if available_currencies %}
+      {% for p in available_currencies %}
+      <option value="{{ p.currency_code }}">{{ p.currency_code }}</option>
       {% endfor %}
       {% endif %}
 
@@ -50,12 +41,12 @@
 
 
     <label>
-      <input required type="number" value="1" class="input" name="total_views"/>
-      <span>Total views</span>
+      <input required type="number" value="1" class="input" name="amount"/>
+      <span>Amount</span>
     </label>
 
   </div>
-    <button type="submit">Create</button>
+    <button type="submit">Withdraw</button>
 </form>
 
 {% endblock content %}
