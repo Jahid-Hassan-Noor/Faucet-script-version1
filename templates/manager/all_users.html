@@ -57,25 +57,25 @@
       </thead>
       {% if users %}
       <tbody>
-          {% for u in users %}
-          <tr>
-              <td> {{forloop.counter}} </td>
-              <td>
-                  <a href="manager_user_details/{{u.profile.uid}}" class="user_link"> <p> {{ u.username }} </p> </a>
-              </td>
-              <td> {{ u.profile.balance }} </td>
-              <td> {{ u.profile.level }} </td>
-              {% if u.profile.is_account_banned %}
+        {% for u in users %}
+        <tr>
+          <td> {{forloop.counter}} </td>
+          <td>
+            <a href="{% url 'manager_user_details' u.profile.uid %}" class="user_link"> <p> {{ u.username }} </p> </a>
+          </td>
+          <td> {{ u.profile.balance }} </td>
+          <td> {{ u.profile.level }} </td>
+          {% if u.profile.is_account_banned %}
 
-              <td><span class="status banned">Banned</span></td>
+          <td><span class="status banned">Banned</span></td>
 
-              {% else %}
-              
-              <td><span class="status not_banned">Okay</span></td>
+          {% else %}
+          
+          <td><span class="status not_banned">Okay</span></td>
 
-              {% endif %}
-          </tr>
-          {% endfor %}
+          {% endif %}
+        </tr>
+        {% endfor %}
       
       </tbody>
       {% endif %}

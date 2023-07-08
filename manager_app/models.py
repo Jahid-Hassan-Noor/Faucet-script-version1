@@ -3,7 +3,6 @@ from core.models import core_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from manager_app.faucetpay import faucetpay_payment
-# from faucetpay.views import faucetpay_payment
 
 # Create your models here.
 
@@ -47,7 +46,8 @@ class Blocked_ip(models.Model):
     
 
 class Payment_request(core_model):
-    user_username = models.CharField(max_length=100 , null=True , blank=True)
+    username = models.CharField(max_length=100 , null=True , blank=True)
+    user_uid = models.CharField(max_length=100 , null=True , blank=True)
     address = models.CharField(max_length=150 , null=True , blank=True)
     currency_code = models.CharField(max_length=100 , null=True , blank=True)
     currency = models.CharField(max_length=100 , null=True , blank=True)
@@ -78,12 +78,16 @@ def send_payment( sender, instance , created , **kwargs):
             if instant_withdraw_status:
                 request_id = instance.uid
                 withdraw_request = Payment_request.objects.get( uid = request_id )
+                username = withdraw_request.username
+                user_uid = withdraw_request.user_uid
                 address = withdraw_request.address
                 currency = withdraw_request.currency
+                currency_code = withdraw_request.currency_code
+                transiction_id = withdraw_request.uid
                 selected_currency = Available_currency.objects.get(currency = currency)
                 satoshi_to_coin = selected_currency.satoshi_to_coin
                 amount = float(withdraw_request.amount) / satoshi_to_coin
-                # print(request_id)
-                faucetpay_payment(address, amount, currency)
+                faucetpay_payment(address, amount, currency, currency_code, username, satoshi_to_coin, transiction_id, user_uid)
+                withdraw_request.delete()
     except Exception as e:
         print(e)

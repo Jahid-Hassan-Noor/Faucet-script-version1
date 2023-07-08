@@ -1,6 +1,7 @@
 from user_app.views.views_common_functions import *
 from user_app.views.dashboard import dashboard
 from user_app.views.withdraw import withdraw
+from user_app.views.notifications import *
 from user_app.views.faucet import faucet
 from user_app.views.autofaucet import autofaucet
 from user_app.views.shortlinks import shortlinks

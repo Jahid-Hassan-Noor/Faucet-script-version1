@@ -145,6 +145,7 @@ form .input-field input {
 
 .list_element span {
   font-size: 18px;
+  margin: auto 0;
 }
 
 .list_element .block_reason {

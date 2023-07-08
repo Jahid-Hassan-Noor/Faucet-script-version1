@@ -200,94 +200,30 @@
     <div class="table__header">
       <h1>Last 15 Withdrawals</h1>
     </div>
+    {% if withdrawals %}
     <div class="table__body">
       <table>
-          <thead>
-              <tr>
-                  <th> Sr. No. </th>
-                  <th> UserID </th>
-                  <th> Amount </th>
-              </tr>
-          </thead>
-          <tbody>
-              <tr>
-                  <td> 1 </td>
-                  <td> ZinzuChanLee585@gmail.com </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 2 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 3 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 4 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 5 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 6 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 7 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 8 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 9 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 10 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 11 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 12 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 13 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 14 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-              <tr>
-                  <td> 15 </td>
-                  <td> Zinzu Chan Lee </td>
-                  <td> <strong> $128.90 </strong></td>                        
-              </tr>
-          </tbody>
+        <thead>
+          <tr>
+            <th> Sr. No. </th>
+            <th> UserID </th>
+            <th> Amount </th>
+            <th> Currency </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for w in withdrawals %}
+            <tr>
+              <td> {{ forloop.counter }} </td>
+              <td> {{ w.username }} </td>
+              <td> <strong> {{ w.amount }} coins </strong></td>                    
+              <td> <strong> {{ w.currency }} </strong></td>                    
+            </tr>
+            {% endfor %}
+        </tbody>
       </table>
     </div>
+    {% endif %}
   </div> 
 </section>
 
@@ -297,92 +233,24 @@
   <div class="wo__container container grid swiper" data-aos="fade-up">
     <div class="slide-content">
       <div class="card-wrapper swiper-wrapper">
+        {% if available_currencies %}
+          {% for c in available_currencies %}
+            {% comment %} options swiper {% endcomment %}
+            <div class="wo__card swiper-slide">
+              <div class="wo__img-content">
+                <span class="wo__overlay">
 
-      
-        {% comment %} options swiper {% endcomment %}
-        <div class="wo__card swiper-slide">
-          <div class="wo__img-content">
-            <span class="wo__overlay">
-
-            </span>
-            <div class="wo__card-img">
-              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
+                </span>
+                <div class="wo__card-img">
+                  <img src="/static/img/currencies/{{ c.currency_code }}.png" alt="" class="currencies">
+                </div>
+              </div>
+              <div class="wo__card-title">
+                <h2 class="wo__currency-name">{{ c.title }}</h2>
+              </div>
             </div>
-          </div>
-          <div class="wo__card-title">
-            <h2 class="wo__currency-name">Litecoin</h2>
-          </div>
-        </div>
-        {% comment %} options swiper {% endcomment %}
-        <div class="wo__card swiper-slide">
-          <div class="wo__img-content">
-            <span class="wo__overlay">
-
-            </span>
-            <div class="wo__card-img">
-              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
-            </div>
-          </div>
-          <div class="wo__card-title">
-            <h2 class="wo__currency-name">Litecoin</h2>
-          </div>
-        </div>
-        {% comment %} options swiper {% endcomment %}
-        <div class="wo__card swiper-slide">
-          <div class="wo__img-content">
-            <span class="wo__overlay">
-
-            </span>
-            <div class="wo__card-img">
-              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
-            </div>
-          </div>
-          <div class="wo__card-title">
-            <h2 class="wo__currency-name">Litecoin</h2>
-          </div>
-        </div>
-        {% comment %} options swiper {% endcomment %}
-        <div class="wo__card swiper-slide">
-          <div class="wo__img-content">
-            <span class="wo__overlay">
-
-            </span>
-            <div class="wo__card-img">
-              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
-            </div>
-          </div>
-          <div class="wo__card-title">
-            <h2 class="wo__currency-name">Litecoin</h2>
-          </div>
-        </div>
-        {% comment %} options swiper {% endcomment %}
-        <div class="wo__card swiper-slide">
-          <div class="wo__img-content">
-            <span class="wo__overlay">
-
-            </span>
-            <div class="wo__card-img">
-              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
-            </div>
-          </div>
-          <div class="wo__card-title">
-            <h2 class="wo__currency-name">Litecoin</h2>
-          </div>
-        </div>
-        {% comment %} options swiper {% endcomment %}
-        <div class="wo__card swiper-slide">
-          <div class="wo__img-content">
-            <span class="wo__overlay">
-
-            </span>
-            <div class="wo__card-img">
-              <img src="/static/img/currencies/btc.png" alt="" class="currencies">
-            </div>
-          </div>
-          <div class="wo__card-title">
-            <h2 class="wo__currency-name">Litecoin</h2>
-          </div>
-        </div>
+          {% endfor %}
+        {% endif %}
       </div>
     </div>
     <div class="swiper-button-next swiper__nav-btn"></div>

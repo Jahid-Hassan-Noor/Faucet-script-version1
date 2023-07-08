@@ -23,7 +23,8 @@ def withdraw(request):
 
             # Getting user account access
         profile = Profile.objects.get(user = request.user)
-        user_username = profile.user
+        username = profile.user
+        user_uid = profile.uid
         user_balance = profile.balance
         minimum_withdraw_setting = Setting.objects.get( setting_name = "minimum_withdraw" )
         minimum_withdraw = float(minimum_withdraw_setting.setting_value)
@@ -38,13 +39,14 @@ def withdraw(request):
         
         selected_currency = Available_currency.objects.get(currency_code = currency_code)
         currency = selected_currency.currency
-        update_balance = user_balance - int(amount)
+        updated_balance = user_balance - int(amount)
         
         # Updating User Account
-        Profile.objects.filter( user = user_username ).update( balance = update_balance )
+        Profile.objects.filter( user = username ).update( balance = updated_balance )
         #Create new withdraw request
         create_new_request = Payment_request( 
-            user_username = user_username,
+            username = username,
+            user_uid = user_uid,
             address = address,
             currency_code = currency_code,
             currency = currency,

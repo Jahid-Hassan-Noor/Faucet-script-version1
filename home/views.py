@@ -19,9 +19,13 @@ def home(request, *args, **kwargs):
 
     # Getting Features for Home Page
     features = Feature.objects.filter( is_on = True )
+    withdrawals = Withdrawal.objects.all().order_by('withdraw_time')[:15:-1]
+    available_currencies = Available_currency.objects.all()
 
     context = { 
                 'features': features,
+                'withdrawals': withdrawals,
+                'available_currencies': available_currencies,
                }
     try:
         profile = Profile.objects.get(referral_code = referral_code)

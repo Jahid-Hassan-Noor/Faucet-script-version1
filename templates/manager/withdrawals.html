@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/manager/dashboard.css">
+<link rel="stylesheet" href="/static/css/manager/withdrawals.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -16,6 +16,102 @@
 {% include 'includes/beautyToast.html' %}
 
 
+<!-- Withdrawals -->
+<div class="withdrawals">
+    <!-- Buttons -->
+    <div class="section_headers">
+        <a href="{% url 'manager_withdrawals' %}" class="section_buttons active">
+            <div class="withdrawals_head">
+                Withdrawals
+            </div>
+        </a>
+        <a href="{% url 'manager_withdraw_requests' %}" class="section_buttons">
+            <div class="withdrawals_head">
+                Requests
+            </div>
+        </a>
+    </div>
+    {% if withdrawals %}
+    {% for i in withdrawals %}
+    
+    <div class="list_element">
+        <span> {{forloop.counter}}. {{i.username}} </span>
+        <span class="block_reason"> {{i.amount}} coins </span>
+        <span> {{i.currency}} </span>
+    </div>
+    {% endfor %}
+    {% endif %}
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination_label">Page: {{ withdrawals.number }}/{{ withdrawals.paginator.num_pages }} </div>
+        <div class="pagination_container">
+            {% if users.has_previous %}
+                <a href="?page=1">
+                    <button class="button">
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+                <a href="?page={{ users.previous_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                {% else %}
+                
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+        
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                
+                {% endif %}
+        
+                {% for num_page in withdrawals.paginator.page_range %}
+                    {% if withdrawals.number == num_page %}
+                        <div class="links">
+                            <a href="#" class="link active"> {{ num_page }} </a>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+        
+                {% if withdrawals.has_next %}
+                <a href="?page={{ users.next_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-right'></i>
+                    </button>
+                </a>
+                
+                <a href="?page={{ users.paginator.num_pages }}">
+                    <button class="button">
+                        <i class='bx bx-chevrons-right'></i>
+                    </button>
+                </a>
+        
+                {% else %}
+                
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevron-right'></i>
+                </button>
+                </a>
+        
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevrons-right'></i>
+                </button>
+                </a>
+    
+            {% endif %}
+    
+        </div>
+    </div>
+</div>
 
 {% endblock content %}
 

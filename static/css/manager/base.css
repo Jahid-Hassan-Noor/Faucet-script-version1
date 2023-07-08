@@ -414,7 +414,7 @@ nav .profile .profile-link a:hover {
   grid-gap: 16px;
   flex-wrap: wrap;
 }
-#content main .head-title .left h1 {
+#content main .head-title .left span {
   font-size: 36px;
   font-weight: 600;
   margin-bottom: 10px;
@@ -596,6 +596,10 @@ nav .profile .profile-link a:hover {
 
   #content .switch__buttons {
     font-size: 0.75rem;
+  }
+
+  #content main .head-title .left span {
+    font-size: 22px;
   }
 
   #content main .box-info {

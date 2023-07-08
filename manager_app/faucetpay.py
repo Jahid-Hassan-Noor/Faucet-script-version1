@@ -1,14 +1,10 @@
 import requests
-from django.shortcuts import render , redirect
-from django.contrib.admin.views.decorators import staff_member_required
-from django.contrib import messages
-from django.http import HttpResponseRedirect
 from home.models import *
-# from user_app.models import *
+from notifications.models import *
 
 
 
-def faucetpay_payment( address, amount, currency):
+def faucetpay_payment(address, amount, currency, currency_code, username, satoshi_to_coin, transiction_id, user_uid):
 
     # api_key = 'YOUR_FAUCETPAY_API_KEY'
     api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
@@ -20,24 +16,67 @@ def faucetpay_payment( address, amount, currency):
         'to': address,
         'currency': currency
     }
-    print("HI")
-    print(payload)
     url = 'https://faucetpay.io/api/v1/send'
 
     response = requests.post(url, data=payload)
     result = response.json()
+    result_status = result['status']
+    result_message = result['message']
+    unconverted_amount = amount * satoshi_to_coin
+    profile = Profile.objects.get(uid = user_uid)
+    user_balance = profile.balance
+    restored_balance = user_balance + unconverted_amount
+    sender_setting = Setting.objects.get( setting_name = "website_name" )
+    sender = sender_setting.setting_value
 
-    if response.status_code == 200 and result['success']:
-        # Payment successful, process accordingly
-        # messages.success(request, "Payment Successful.")
-        return redirect("dashboard")
-    
-    # Payment failed, handle error
-    error_message = result.get('error_message', 'Payment failed')
-    # return render(request, 'user/withdraw.html', {'error_message': error_message})
-    return redirect("profile")
+    if result_status == 200:
+        #Create new withdrawal history
+        create_new_withdrawal = Withdrawal( 
+            username = username,
+            currency = currency,
+            currency_code = currency_code,
+            amount = unconverted_amount,
+            transiction_id = transiction_id,
+        )
+        create_new_withdrawal.save()
 
-    # Render the payment form
-    # return render(request, 'user/withdraw.html')
+        #Create new Withdraw log
+        create_new_notification = Notification( 
+            sender = sender,
+            username = username,
+            title = "Payment Successful.",
+            message = f"Your payment has been successful. Transiction ID - {transiction_id}, Amount - {unconverted_amount} coins.",
+            )
+        create_new_notification.save()
+        print(f"{result_status} -- {result_message}")
+
+
+    elif result_status in [456, 301]:
+        # Updating User Account
+        Profile.objects.filter( uid = user_uid ).update( balance = restored_balance )
+
+        #Create new notification
+        create_new_notification = Notification( 
+            sender = sender,
+            username = username,
+            title = "Payment Failed.",
+            message = f"Your payment has been failed. Because, {result_message}",
+            )
+        create_new_notification.save()
+
+    else:
+        # Updating User Account
+        Profile.objects.filter( uid = user_uid ).update( balance = restored_balance )
+
+        #Create new notification
+        create_new_notification = Notification( 
+            sender = sender,
+            username = username,
+            title = "Payment Failed.",
+            message = "Your payment has been failed. Something went wrong, contact with admin.",
+            )
+        create_new_notification.save()
+
+
 
 

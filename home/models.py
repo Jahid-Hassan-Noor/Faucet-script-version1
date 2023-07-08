@@ -90,10 +90,11 @@ class Setting(models.Model):
 
 
 class Withdrawal(core_model):
-    user_username = models.CharField(max_length=100 , null=True , blank=True)
+    username = models.CharField(max_length=100 , null=True , blank=True)
     currency_code = models.CharField(max_length=100 , null=True , blank=True)
     currency = models.CharField(max_length=100 , null=True , blank=True)
-    amount = models.IntegerField(default=0)
+    amount = models.FloatField(default=0)
+    transiction_id = models.CharField(max_length=100 , null=True , blank=True)
     withdraw_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
 

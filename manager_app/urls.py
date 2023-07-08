@@ -5,6 +5,8 @@ from manager_app.views import *
 urlpatterns = [
     path('manager_dashboard', manager_dashboard , name='manager_dashboard'),
     path('manager_withdrawals', manager_withdrawals , name='manager_withdrawals'),
+    path('manager_withdraw_requests', manager_withdraw_requests , name='manager_withdraw_requests'),
+    path('manager_confirm_payment/<uid>/', manager_confirm_payment , name='manager_confirm_payment'),
     path('manager_currencies', manager_currencies , name='manager_currencies'),
     path('manager_faucet', manager_faucet , name='manager_faucet'),
     path('manager_autofaucet', manager_autofaucet , name='manager_autofaucet'),
@@ -31,4 +33,5 @@ urlpatterns = [
     path('manager_deposit_user_balance/<uid>/', manager_deposit_user_balance , name='manager_deposit_user_balance'),
     path('manager_delete_currency/<uid>/', manager_delete_currency , name='manager_delete_currency'),
     path('manager_add_currencies', manager_add_currencies , name='manager_add_currencies'),
+
 ]

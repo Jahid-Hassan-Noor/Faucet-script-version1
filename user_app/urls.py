@@ -19,4 +19,5 @@ urlpatterns = [
     path('deposit', deposit , name='deposit'),
     path('settings', settings , name='settings'),
     path('history', history , name='history'),
+    path('notifications', notifications , name='notifications'),
 ]

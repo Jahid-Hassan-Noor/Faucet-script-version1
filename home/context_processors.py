@@ -1,10 +1,23 @@
 from home.models import *
+from notifications.models import *
 from user_app.views.views_common_functions import *
 
 def website_details(request):
 
     qs = Profile.objects.all()
     total_users = len(list(qs))
+    notifications = 0
+
+    try:
+        profile = Profile.objects.get(user = request.user)
+        username = profile.user
+        notifications_list = Notification.objects.filter( username = username )
+        notifications = len(list(notifications_list))
+        if notifications > 9:
+            notifications = "9+"
+
+    except Exception as e:
+        pass
 
 
     # Getting Settings 
@@ -26,4 +39,5 @@ def website_details(request):
             'website_total_users': website_total_users,
             'website_total_coins_claimed': website_total_coins_claimed,
             'website_total_withdrawals': website_total_withdrawals,
+            'notifications_count':notifications,
         }
