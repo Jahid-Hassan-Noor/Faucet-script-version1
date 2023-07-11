@@ -4,7 +4,6 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
 from home.models import *
 from manager_app.models import *
-# from manager_app.models import Currency
 
 
 @login_required(login_url='login')
@@ -35,6 +34,10 @@ def withdraw(request):
         
         if minimum_withdraw > float(amount):
             messages.warning(request, f"Minimum withdraw amount is {minimum_withdraw} coins.")
+            return HttpResponseRedirect(request.path_info)
+        
+        if profile.is_account_banned:
+            messages.warning(request, "You cannot withdraw. Because, your account is banned. Contact with admin.")
             return HttpResponseRedirect(request.path_info)
         
         selected_currency = Available_currency.objects.get(currency_code = currency_code)
