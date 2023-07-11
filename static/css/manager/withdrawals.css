@@ -11,7 +11,6 @@
   align-items: center;
   justify-content: center;
   padding: 10px;
-  /* font-size: 20px; */
 }
 
 .section_buttons {
@@ -33,7 +32,6 @@
 
 .section_buttons.active {
   color: #fff;
-  /* cursor: pointer; */
   background-color: rgb(252, 70, 100);
 }
 
@@ -55,6 +53,9 @@
   transform: translateX(0);
 }
 
+
+/* List Elements starts from here */
+
 .list_element {
   background-color: var(--light);
   color: var(--dark);
@@ -71,6 +72,7 @@
 
 .list_element span {
   font-size: 18px;
+  padding: 0 5px;
 }
 
 .list_element .block_reason {
@@ -169,7 +171,7 @@
   }
 
   .section_buttons {
-    padding: 10px;
+    padding: 10px 5px;
     font-size: 14px;
     font-weight: 500;
   }

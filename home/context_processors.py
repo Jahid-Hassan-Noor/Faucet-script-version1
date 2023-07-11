@@ -4,8 +4,10 @@ from user_app.views.views_common_functions import *
 
 def website_details(request):
 
-    qs = Profile.objects.all()
-    total_users = len(list(qs))
+    users = Profile.objects.all()
+    total_users = len(list(users))
+    withdrawals = Withdrawal.objects.all()
+    total_withdrawals = len(list(withdrawals))
     notifications = 0
 
     try:
@@ -37,6 +39,7 @@ def website_details(request):
             'website_name' : website_name,
             'website_description' : website_description,
             'website_total_users': website_total_users,
+            'total_withdrawals': total_withdrawals,
             'website_total_coins_claimed': website_total_coins_claimed,
             'website_total_withdrawals': website_total_withdrawals,
             'notifications_count':notifications,

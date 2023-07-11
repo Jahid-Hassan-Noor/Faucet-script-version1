@@ -1,0 +1,48 @@
+{% extends "manager/base.html" %}
+
+{% block title %} Send Notifications {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/notifications.css"/>
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet"/>
+
+
+{% endblock stylesheets %}
+{% block send_notifications_active %}active{% endblock send_notifications_active %}
+{% block page_name %}Send Notifications{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<div class="send_header">Send notifications to a single user</div>
+
+<form method="post" class="send_form">
+  {% csrf_token %}
+<label>
+  <input required type="text" class="input" name="username"/>
+  <span>User's username</span>
+</label>
+<label>
+  <input required type="text" class="input" name="title"/>
+  <span>Title</span>
+</label>
+<label>
+  <textarea required rows="6"  type="text"  placeholder="Message" id="message" class="input01" name="message"></textarea>
+</label>
+  <button type="submit" class="send_button">
+    <i class='bx bx-send'></i>
+    Send
+  </button>
+</form>
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/vendor/tinymce/tinymce.min.js"></script>
+<script src="/static/js/manager/notifications.js"></script>
+{% endblock javascripts %}

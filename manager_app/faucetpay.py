@@ -45,7 +45,7 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
             sender = sender,
             username = username,
             title = "Payment Successful.",
-            message = f"Your payment has been successful. Transiction ID - {transiction_id}, Amount - {unconverted_amount} coins.",
+            message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{unconverted_amount} coins</strong>.</p>",
             )
         create_new_notification.save()
         print(f"{result_status} -- {result_message}")
@@ -60,7 +60,7 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
             sender = sender,
             username = username,
             title = "Payment Failed.",
-            message = f"Your payment has been failed. Because, {result_message}",
+            message = f"<p>Your payment has been <strong>Failed</strong>. Because, {result_message}</p>",
             )
         create_new_notification.save()
 
@@ -73,7 +73,7 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
             sender = sender,
             username = username,
             title = "Payment Failed.",
-            message = "Your payment has been failed. Something went wrong, contact with admin.",
+            message = "Your payment has been <strong>Failed</strong>. Something went wrong, contact with admin.",
             )
         create_new_notification.save()
 

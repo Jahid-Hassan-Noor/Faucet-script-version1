@@ -8,6 +8,7 @@ from django.http import HttpResponseRedirect, HttpResponse
 from home.models import *
 from manager_app.models import *
 from user_app.views.views_common_functions import *
+from home.ip_check import *
 
 # Create your views here.
 
@@ -69,10 +70,12 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
         email = request.POST.get('email')
         pass1 = request.POST.get('pass1')
         pass2 = request.POST.get('pass2')
+        ip_address = get_ip_address(request)
 
         # Filternig username and email 
-        username_check = User.objects.filter(username = username)
-        email_check = User.objects.filter(email=email)
+        username_check = User.objects.filter( username = username )
+        email_check = User.objects.filter( email = email )
+        ip_address_check = Profile.objects.filter( ip_address = ip_address )
 
         #Check for errorneous inputs
         if pass1 != pass2 :
@@ -101,6 +104,44 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                 messages.error(request, "This email is already taken.")
                 return HttpResponseRedirect(request.path_info)
 
+            if ip_address_check.exists():
+                messages.error(request, "This IP Address is already registered.")
+                return HttpResponseRedirect(request.path_info)
+            
+            # IP protection 
+            data = ip_check(ip_address)
+            
+
+            if data['status'] == 'error':
+                block_ip = Blocked_ip( 
+                    ip_address = ip_address,
+                    block_reason = "Invalid IP",
+                )
+                block_ip.save()
+                messages.error(request, "Invalid IP Address.")
+                return HttpResponseRedirect(request.path_info)
+                
+            else:
+                country = data[ip_address]['country']
+
+                if data[ip_address]['vpn'] == 'yes':
+                    block_ip = Blocked_ip( 
+                        ip_address = ip_address,
+                        block_reason = "VPN Detected",
+                    )
+                    block_ip.save()
+                    messages.error(request, "VPN and Proxy IP are not allowed.")
+                    return HttpResponseRedirect(request.path_info)
+
+                if data[ip_address]['proxy'] == 'yes':
+                    block_ip = Blocked_ip( 
+                        ip_address = ip_address,
+                        block_reason = "Proxy Detected"
+                    )
+                    block_ip.save()
+                    messages.error(request, "VPN and Proxy IP are not allowed.")
+                    return HttpResponseRedirect(request.path_info)
+
                 #Create the User
             newuser = User.objects.create_user(
 
@@ -112,6 +153,12 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                 )
             newuser.set_password(pass1)
             newuser.save()
+
+            update_user_details = Profile( 
+               ip_address = ip_address,
+               country = country,
+            )
+            update_user_details.save()
 
                 # Referral system 
             if profile_id is not None:
@@ -144,7 +191,6 @@ def login(request):
     elif request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
-
 
         log_user = User.objects.filter(username = username)
         

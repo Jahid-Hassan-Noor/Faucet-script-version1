@@ -100,3 +100,9 @@ class Withdrawal(core_model):
 
     def __str__(self):
         return f"{self.uid}"
+
+class Available_country(models.Model):
+    name = models.CharField(max_length=100 , null=True , blank=True)
+
+    def __str__(self):
+        return f"{self.name}"

@@ -1,0 +1,53 @@
+{% extends "user/base.html" %}
+
+{% block title %}Notification Details{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/notifications.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+
+{% block page_name %}Profile{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<div class="notification__details-details">
+    <div class="notification__details-text">
+        <span class="sender">{{ notification_details.sender }} </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box-subject">
+                <i class='bx bx-send'></i>
+                <span>Subject: {{ notification_details.title }}</span>
+            </div>
+            <!-- Box 2 -->
+            <div class="info-box">
+                <i class='bx bxs-envelope'></i>
+                <span>{{ notification_details.message | safe }}</span>
+            </div>
+            <div class="info-box-time">
+                <span>{{ notification_details.time }}</span>
+            </div>
+        </div>
+        <div class="delete__button">
+            <a href="{% url 'delete_notification' notification_details.uid %}" class="button button__settings button--flex">
+              <i class='bx bxs-cog button__settings-icon'></i>
+              Delete
+            </a>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/profile.js"></script>
+{% endblock javascripts %}

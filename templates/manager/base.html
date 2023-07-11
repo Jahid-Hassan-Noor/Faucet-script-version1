@@ -55,16 +55,16 @@
 					<span class="text">Statistics</span>
 				</a>
 			</li>
-			<li class="{% block all_users_active %}{% endblock all_users_active %}">
+			<li class="{% block users_active %}{% endblock users_active %}">
 				<a href="{% url 'manager_all_users' %}">
 					<i class='bx bxs-group'></i>
-					<span class="text">All Users</span>
+					<span class="text">Users</span>
 				</a>
 			</li>
-			<li class="{% block banned_users_active %}{% endblock banned_users_active %}">
-				<a href="{% url 'manager_banned_users' %}">
-					<i class='bx bxs-user-x'></i>
-					<span class="text">Banned Users</span>
+			<li class="{% block send_notifications_active %}{% endblock send_notifications_active %}">
+				<a href="{% url 'manager_send_notifications' %}">
+					<i class='bx bx-send'></i>
+					<span class="text">Notifications</span>
 				</a>
 			</li>
 			<li class="{% block withdrawals_active %}{% endblock withdrawals_active %}">

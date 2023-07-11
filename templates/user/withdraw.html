@@ -26,19 +26,18 @@
   </label>
 
   <div class="input_fields">
-  <div class="select_withdraw_option">
-    <select name="currency_code">
-    <option value="" hidden>Select Currency</option>
+    <div class="select_withdraw_option">
+      <select name="currency_code">
+      <option value="" hidden>Select Currency</option>
 
-      {% if available_currencies %}
-      {% for p in available_currencies %}
-      <option value="{{ p.currency_code }}">{{ p.currency_code }}</option>
-      {% endfor %}
-      {% endif %}
+        {% if available_currencies %}
+        {% for p in available_currencies %}
+        <option value="{{ p.currency_code }}">{{ p.currency_code }}</option>
+        {% endfor %}
+        {% endif %}
 
-    </select>
-  </div>
-
+      </select>
+    </div>
 
     <label>
       <input required type="number" value="1" class="input" name="amount"/>

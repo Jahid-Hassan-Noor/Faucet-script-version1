@@ -21,22 +21,22 @@
     </div>
     {% if notifications %}
     {% for n in notifications %}
-    {% if n.is_seen %}
-    <a href="" class="notification_link">
+    <a href="{% url 'view_notification' n.uid %}" class="notification_link">
+        {% if n.is_seen %}
         <div class="list_element">
             <span> {{n.sender}} </span>
             <span class="title"> {{n.title}} </span>
+            <span class="time"> {{n.time}} </span>
         </div>
-    </a>
-    {% else %}
-    <a href="" class="notification_link active">
-        <div class="list_element">
+        {% else %}
+        <div class="list_element active">
             <span> {{n.sender}} </span>
             <span class="title"> {{n.title}} </span>
+            <span class="time"> {{n.time}} </span>
         </div>
         <i class='bx bxs-bell-ring'></i>
+        {% endif %}
     </a>
-    {% endif %}
     {% endfor %}
     {% endif %}
     <!-- Pagination -->
@@ -110,7 +110,6 @@
         </div>
     </div>
 </div>
-{% comment %} <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script> {% endcomment %}
 
 {% endblock content %}
 
@@ -118,5 +117,5 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-{% comment %} <script src="/static/js/user/notifications.js"></script> {% endcomment %}
+
 {% endblock javascripts %}

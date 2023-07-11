@@ -20,4 +20,6 @@ urlpatterns = [
     path('settings', settings , name='settings'),
     path('history', history , name='history'),
     path('notifications', notifications , name='notifications'),
+    path('view_notification/<uid>/', view_notification , name='view_notification'),
+    path('delete_notification/<uid>/', delete_notification , name='delete_notification'),
 ]

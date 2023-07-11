@@ -90,6 +90,7 @@
 
 #content .button__settings {
   border: 2px solid #38b9ff;
+  background-color: #38b9ff;
 }
 
 #content .button__settings:hover {

@@ -111,9 +111,8 @@ input[type="checkbox"] {
   font-weight: 600;
 }
 
-
 .feature_form button {
-	margin: 1.5rem auto;
+  margin: 1.5rem auto;
   font-family: inherit;
   display: flex;
   width: 8rem;
@@ -167,16 +166,16 @@ input[type="checkbox"] {
     grid-template-columns: 1fr;
   }
   .feature_form .form__status-check {
-	font-size: 18px;
+    font-size: 18px;
   }
   .feature_form .form__status-check > span {
-	color: var(--dark);
-	margin-right: 1rem;
+    color: var(--dark);
+    margin-right: 1rem;
   }
 
   .feature_form .checkbox,
   input[type="checkbox"] {
-	height: 18px;
-	width: 18px;
+    height: 18px;
+    width: 18px;
   }
 }

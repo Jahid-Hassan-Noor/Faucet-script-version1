@@ -32,6 +32,7 @@ INSTALLED_APPS = [
 SITE_ID = 1
 
 EXTERNAL_APPS = [
+    'tinymce',
     'home',
     'user_app',
     'manager_app',

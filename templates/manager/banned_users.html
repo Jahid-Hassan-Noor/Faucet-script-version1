@@ -8,28 +8,54 @@
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet"/>
 
 {% endblock stylesheets %}
-{% block banned_users_active %}active{% endblock banned_users_active %}
+{% block users_active %}active{% endblock users_active %}
 {% block page_name %}Banned Users{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
 
+<!-- Search Card --> 
+<div class="search_card">
+  <div class="icon"><i class='bx bx-search-alt-2'></i></div>
+    <div class="content">
+      <span class="title">Search User</span>
+      <p class="message">You can search for any user by their username.</p>
+    </div>
+
+    <form method="post" class="claim__faucet" action="{% url 'manager_search_users' %}">
+        {% csrf_token %}
+        <div class="input-field">
+            <input type="text" id="search" name="search" placeholder="Enter Username" required>
+            <i class='bx bxs-user-circle'></i>
+        </div>
+        <div class="actions">
+            <button type="submit" class="search">Search</button>
+          </div>
+    </form>
+  </div>
+</div>
+
+<!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'manager_all_users' %}" class="section_buttons">
+      <div class="withdrawals_head">
+          All Users
+      </div>
+  </a>
+  <a href="{% url 'manager_banned_users' %}" class="section_buttons active">
+      <div class="withdrawals_head">
+          Banned Users
+      </div>
+  </a>
+</div>
+
+
+  <!-- Banned Users Table --> 
 <div class="table-data">
     <div class="users">
         <div class="head">
-            <h3>All Users</h3>
-            <div class="search_container">
-                <div class="search_box-outer">
-                    <input type="checkbox" id="check">
-                    <div class="search-box">
-                        <input type="text" placeholder="Type here...">
-                        <label for="check" class="icon">
-                            <i class='bx bx-search' ></i>
-                        </label>
-                    </div>
-                </div>
-            </div>
+            <h3>Banned Users</h3>
         </div>
         <table>
             <thead>

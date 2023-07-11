@@ -1,0 +1,46 @@
+{% extends "manager/base.html" %}
+
+{% block title %} Send Notifications {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/notifications.css"/>
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet"/>
+
+
+{% endblock stylesheets %}
+{% block send_notifications_active %}active{% endblock send_notifications_active %}
+{% block page_name %}Send Notifications{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Buttons -->
+<div class="send_options">
+  <a href="{% url 'send_notification_to_all' %}" class="option_link">
+    <button>
+      <span>Sent to All</span>
+    </button>
+  </a>
+  <a href="{% url 'send_notification_to_region' %}" class="option_link">
+    <button>
+      <span>Send to any Region</span>
+    </button>
+  </a>
+  <a href="{% url 'send_notification_to_user' %}" class="option_link">
+    <button>
+      <span>Send to an User</span>
+    </button>
+  </a>
+</div>
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

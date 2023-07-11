@@ -9,7 +9,7 @@
 
 
 {% endblock stylesheets %}
-{% block all_users_active %}active{% endblock all_users_active %}
+{% block users_active %}active{% endblock users_active %}
 {% block page_name %}All Users{% endblock page_name %}
 
 {% block content %}
@@ -22,7 +22,7 @@
   <div class="icon"><i class='bx bx-search-alt-2'></i></div>
     <div class="content">
       <span class="title">Search User</span>
-      <p class="message">You can search any user by their username.</p>
+      <p class="message">You can search for any user by their username.</p>
     </div>
 
     <form method="post" class="claim__faucet" action="{% url 'manager_search_users' %}">
@@ -36,10 +36,23 @@
           </div>
     </form>
   </div>
+</div>  
+
+<!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'manager_all_users' %}" class="section_buttons active">
+      <div class="withdrawals_head">
+          All Users
+      </div>
+  </a>
+  <a href="{% url 'manager_banned_users' %}" class="section_buttons">
+      <div class="withdrawals_head">
+          Banned Users
+      </div>
+  </a>
 </div>
-      
     
-    <!-- All Users Table --> 
+  <!-- All Users Table --> 
 <div class="table-data">
   <div class="users">
     <div class="head">

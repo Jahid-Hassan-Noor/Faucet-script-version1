@@ -19,3 +19,4 @@ class SettingAdmin(admin.ModelAdmin):
 admin.site.register(Profile)
 admin.site.register(Setting, SettingAdmin)
 admin.site.register(Withdrawal)
+admin.site.register(Available_country)

@@ -1,5 +1,6 @@
 from user_app.views.views_common_functions import *
 from manager_app.views.dashboard import manager_dashboard
+from manager_app.views.send_notifications import manager_send_notifications
 from manager_app.views.withdrawals import *
 from manager_app.views.currencies import *
 from manager_app.views.faucet import manager_faucet
@@ -13,4 +14,3 @@ from manager_app.views.settings import manager_settings
 from manager_app.views.security import *
 from manager_app.views.statistics import manager_statistics
 from manager_app.views.manageusers import *
-from manager_app.faucetpay import faucetpay_payment
