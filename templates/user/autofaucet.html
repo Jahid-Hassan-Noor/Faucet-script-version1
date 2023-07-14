@@ -18,7 +18,7 @@
 
 
 <!-- Check the status of the page -->
-{% if autofaucet_status == "True" %}
+{% if autofaucet_status %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -66,6 +66,9 @@
             {% csrf_token %}
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
             <div class="claim__div" id="claim-button-div">
+                <div class="captcha_field">
+                    {{ captcha.captcha }}
+                </div>
                 <button disabled type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
                 </button>

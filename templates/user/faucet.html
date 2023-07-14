@@ -15,7 +15,7 @@
 {% include 'includes/sweetalert.html' %}
 
 <!-- Check the status of the page -->
-{% if faucet_status == "True" %}
+{% if faucet_status %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -67,6 +67,9 @@
             {% csrf_token %}
             <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait }}</span>
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
+            <div class="captcha_field">
+            {{ captcha.captcha }}
+            </div>
             <div class="claim__div">
                 <button disabled type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>

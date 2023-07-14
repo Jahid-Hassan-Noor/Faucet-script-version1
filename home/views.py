@@ -6,6 +6,7 @@ from django.contrib.auth import authenticate, login as auth_login, logout as aut
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse
 from home.models import *
+from home.forms import CaptchaVerify
 from manager_app.models import *
 from user_app.views.views_common_functions import *
 from home.ip_check import *
@@ -57,6 +58,8 @@ def error403(request, exception):
 def register(request):    # sourcery skip: extract-method, low-code-quality
 
     profile_id = request.session.get('ref_profile')
+    captcha_field = CaptchaVerify()
+     
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('manager_dashboard')
@@ -71,6 +74,11 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
         pass1 = request.POST.get('pass1')
         pass2 = request.POST.get('pass2')
         ip_address = get_ip_address(request)
+        captcha = CaptchaVerify(request.POST)
+        
+        if not captcha.is_valid():
+            messages.error(request, "Captcha Failed.")
+            return HttpResponseRedirect(request.path_info)
 
         # Filternig username and email 
         username_check = User.objects.filter( username = username )
@@ -113,12 +121,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
             
 
             if data['status'] == 'error':
-                block_ip = Blocked_ip( 
-                    ip_address = ip_address,
-                    block_reason = "Invalid IP",
-                )
-                block_ip.save()
-                messages.error(request, "Invalid IP Address.")
+                messages.error(request, "Something went wrong. Please try again later.")
                 return HttpResponseRedirect(request.path_info)
                 
             else:
@@ -141,7 +144,6 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                     block_ip.save()
                     messages.error(request, "VPN and Proxy IP are not allowed.")
                     return HttpResponseRedirect(request.path_info)
-
                 #Create the User
             newuser = User.objects.create_user(
 
@@ -160,6 +162,15 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
             )
             update_user_details.save()
 
+            country_check = Available_country.objects.filter( name = country )
+            
+            if not country_check.exists():
+            
+                new_country = Available_country( 
+                name = country,
+                )
+                new_country.save()
+
                 # Referral system 
             if profile_id is not None:
                 referred_by_profile = Profile.objects.get(uid = profile_id)
@@ -172,7 +183,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
 
     else:
     
-        return render(request , "home/register.html")
+        return render(request , "home/register.html", {'captcha' : captcha_field})
     
 
 
@@ -182,6 +193,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
 
 def login(request):
     # sourcery skip: assign-if-exp, extract-duplicate-method, extract-method, hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, remove-unnecessary-else, swap-if-else-branches, use-named-expression
+    captcha_field = CaptchaVerify()
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('manager_dashboard')
@@ -191,6 +203,11 @@ def login(request):
     elif request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
+        captcha = CaptchaVerify(request.POST)
+        
+        if not captcha.is_valid():
+            messages.error(request, "Captcha Failed.")
+            return HttpResponseRedirect(request.path_info)
 
         log_user = User.objects.filter(username = username)
         
@@ -222,7 +239,7 @@ def login(request):
             return HttpResponseRedirect(request.path_info)
         
     else:
-        return render(request , "home/login.html")
+        return render(request , "home/login.html", {'captcha' : captcha_field})
     
 
 

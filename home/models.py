@@ -105,4 +105,11 @@ class Available_country(models.Model):
     name = models.CharField(max_length=100 , null=True , blank=True)
 
     def __str__(self):
-        return f"{self.name}"
+        return self.name
+
+class Ads_code(models.Model):
+    code_tag = models.CharField(max_length=100 , null=True , blank=True)
+    Ads_code = models.TextField( null=True , blank=True, default= "Paste your Ads Code here..." )
+
+    def __str__(self):
+        return self.code_tag

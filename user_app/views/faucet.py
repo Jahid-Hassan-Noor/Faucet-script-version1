@@ -5,11 +5,12 @@ from django.http import HttpResponseRedirect
 from user_app.models import *
 from manager_app.models import *
 from user_app.views.views_common_functions import *
+from home.forms import CaptchaVerify
 
 
 @login_required(login_url='login')
 def faucet(request):
-
+    captcha_field = CaptchaVerify()
     # Getting user account access
     profile = Profile.objects.get(user = request.user)
     user_uid = profile.uid
@@ -26,7 +27,7 @@ def faucet(request):
     
 
     # Getting Settings 
-    faucet_status_setting = Feature.objects.get( feature_name = "faucet" )
+    faucet_status = Feature.objects.get( feature_name = "faucet" )
     faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
     faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
     faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
@@ -35,7 +36,6 @@ def faucet(request):
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
     # Converting Settings Value 
-    faucet_status = str(faucet_status_setting.is_on)
     faucet_wait = int(faucet_wait_setting.setting_value)
     faucet_coin = float(faucet_coin_setting.setting_value)
     faucet_exp = int(faucet_exp_setting.setting_value)
@@ -44,7 +44,7 @@ def faucet(request):
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
     faucet_coin_with_commission = faucet_coin + level_bonus
-
+ 
     context = { 
                 'faucet_status' : faucet_status,
                 'faucet_wait': faucet_wait,
@@ -52,11 +52,17 @@ def faucet(request):
                 'faucet_coin_with_commission' : faucet_coin_with_commission,
                 'level_bonus' :level_bonus,
                 'faucet_energy' : faucet_energy,
+                'captcha' : captcha_field,
                }
 
 
     if request.method == 'POST':
         current_time = request.POST.get('current-time')
+        captcha = CaptchaVerify(request.POST)
+        
+        if not captcha.is_valid():
+            messages.error(request, "Captcha Failed.")
+            return HttpResponseRedirect(request.path_info)
 
         # Updating values for sending to Database
         commission_amount = bonus_percent_function(faucet_coin, referral_commission)

@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/manager/dashboard.css">
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -14,6 +14,204 @@
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
+
+<!-- Update Rewards form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_rewards' %}">
+    {% csrf_token %}
+    <div class="form__status-check">
+        <span class="checkbox_text">Update Coin Rewards</span>
+    </div>
+  <div class="input_fields">
+    <label>
+        <input required type="text" class="input" name="faucet_coin" value="{{ faucet_coin }}"/>
+        <span>Faucet Coin Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="autofaucet_coin" value="{{ autofaucet_coin }}"/>
+        <span>Auto-Faucet Coin Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="rps_coin" value="{{ rps_coin }}"/>
+        <span>RPS Coin Reward</span>
+    </label>
+  </div>
+    <button type="submit">Update</button>
+</form>
+
+<!-- Update Energy form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_energy' %}">
+    {% csrf_token %}
+    <div class="form__status-check">
+        <span class="checkbox_text">Update Energy</span>
+    </div>
+  <div class="input_fields">
+    <label>
+        <input required type="text" class="input" name="faucet_exp" value="{{ faucet_energy }}"/>
+        <span>Faucet Energy Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="autofaucet_exp" value="{{ autofaucet_energy }}"/>
+        <span>Auto-Faucet Energy Cost</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="rps_exp" value="{{ rps_energy }}"/>
+        <span>RPS Energy Cost</span>
+    </label>
+  </div>
+    <button type="submit">Update</button>
+</form>
+
+
+<!-- Update Timers form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_timers' %}">
+    {% csrf_token %}
+    <div class="form__status-check">
+        <span class="checkbox_text">Update Timers(Seconds)</span>
+    </div>
+  <div class="input_fields">
+    <label>
+        <input required type="text" class="input" name="faucet_wait" value="{{ faucet_wait }}"/>
+        <span>Faucet Coin Timer</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="autofaucet_wait" value="{{ autofaucet_wait }}"/>
+        <span>Auto-Faucet Timer</span>
+    </label>
+  </div>
+  <button type="submit">Update</button>
+</form>
+
+<!-- Update EXPs form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_exps' %}">
+    {% csrf_token %}
+    <div class="form__status-check">
+        <span class="checkbox_text">Update EXPs</span>
+    </div>
+  <div class="input_fields">
+    <label>
+        <input required type="text" class="input" name="faucet_exp" value="{{ faucet_exp }}"/>
+        <span>Faucet EXP Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="autofaucet_exp" value="{{ autofaucet_exp }}"/>
+        <span>Auto-Faucet EXP Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="rps_exp" value="{{ rps_exp }}"/>
+        <span>RPS EXP Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="ptc_exp" value="{{ ptc_exp }}"/>
+        <span>PTC EXP Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="shortlinks_exp" value="{{ shortlinks_exp }}"/>
+        <span>Shortlinks EXP Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="offerwall_exp" value="{{ offerwall_exp }}"/>
+        <span>Offerwall EXP Reward</span>
+    </label>
+  </div>
+    <button type="submit">Update</button>
+</form>
+
+<!-- Update Website Settings form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_website_settings' %}">
+    {% csrf_token %}
+    <div class="form__status-check">
+        <span class="checkbox_text">Update Settings</span>
+    </div>
+
+    <div class="form__status-check">
+      <span class="checkbox_text">Instant Withdraw</span>
+      <input id="okayToEmail" type="checkbox" name="instant_withdraw_checkbox" {% if instant_withdraw.is_on %} checked {% endif %} />
+      <label for="okayToEmail" class="checkbox_level"> is on </label>
+    </div>
+
+  <div class="input_fields">
+    <label>
+        <input required type="text" class="input" name="minimum_withdraw_amount" value="{{ minimum_withdraw_amount }}"/>
+        <span>Minimum Wirhdraw Amount</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="max_withdraws_per_day" value="{{ max_withdraws_per_day }}"/>
+        <span>Max Withdraws Per Day</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="referral_commission" value="{{ referral_commission }}"/>
+        <span>Referral Commission(%)</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="max_faucet_claims_per_day" value="{{ max_faucet_claims_per_day }}"/>
+        <span>Max Faucet Claims Per Day</span>
+    </label>
+  </div>
+    <button type="submit">Update</button>
+</form>
+
+
+<!-- Update Website Details form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_website_details' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Update Details</span>
+  </div>
+  <label>
+    <input required type="text" class="input" name="website_name" value="{{ website_name }}"/>
+    <span>Website Name</span>
+  </label>
+  <label>
+    <input required type="text" class="input" name="website_domain" value="{{ website_domain }}"/>
+    <span>Website Domain</span>
+  </label>
+  <div class="form_textarea">
+    <label>Website Description:</label>
+    <textarea required rows="6"  type="text"  placeholder="Website Description"  class="input01" name="Website_description">{{ website_description }}</textarea>
+  </div>
+
+  <button type="submit">Update</button>
+</form>
+
+<!-- Update APIs form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_apis' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Update APIs</span>
+  </div>
+
+  <div class="form_textarea">
+    <label>FaucetPay API:</label>
+    <textarea required rows="6"  type="text"  placeholder="FaucetPay API"  class="input01" name="faucetpay_api">{{ faucetpay_api }}</textarea>
+  </div>
+
+  <div class="form_textarea">
+    <label>ProxyCheck API:</label>
+    <textarea required rows="6"  type="text"  placeholder="ProxyCheck API"  class="input01" name="proxycheck_api">{{ proxycheck_api }}</textarea>
+  </div>
+
+  <button type="submit">Update</button>
+</form>
+
+<!-- Update Ads Codes form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_apis' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Update Ads Codes</span>
+  </div>
+
+  <div class="form_textarea">
+    <label>FaucetPay API:</label>
+    <textarea required rows="6"  type="text"  placeholder="FaucetPay API"  class="input01" name="faucetpay_api">{{ faucetpay_api }}</textarea>
+  </div>
+
+  <div class="form_textarea">
+    <label>ProxyCheck API:</label>
+    <textarea required rows="6"  type="text"  placeholder="ProxyCheck API"  class="input01" name="proxycheck_api">{{ proxycheck_api }}</textarea>
+  </div>
+
+  <button type="submit">Update</button>
+</form>
 
 
 {% endblock content %}

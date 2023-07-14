@@ -1,10 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
 from notifications.models import *
-from user_app.views.views_common_functions import *
 from django.core.paginator import Paginator
 
 @login_required(login_url='login')
@@ -25,6 +23,8 @@ def notifications(request):
 @login_required(login_url='login')
 def view_notification(request , uid):
     notification_details = Notification.objects.get(pk = uid)
+    notification_details.is_seen = True
+    notification_details.save()
 
     context = { 
         'notification_details': notification_details,

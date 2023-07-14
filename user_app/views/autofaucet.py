@@ -6,11 +6,12 @@ from home.models import *
 from user_app.models import *
 from manager_app.models import *
 from user_app.views.views_common_functions import *
+from home.forms import CaptchaVerify
 
 
 @login_required(login_url='login')
 def autofaucet(request):
-    
+    captcha_field = CaptchaVerify()
     # Getting user account access and user data
     profile = Profile.objects.get(user = request.user)
     user_uid = profile.uid
@@ -28,7 +29,7 @@ def autofaucet(request):
     
 
     # Getting Settings 
-    autofaucet_status_setting = Feature.objects.get( feature_name = "autofaucet" )
+    autofaucet_status = Feature.objects.get( feature_name = "autofaucet" )
     autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
     autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
     autofaucet_exp_setting = Setting.objects.get( setting_name = "autofaucet_exp_reward" )
@@ -37,7 +38,6 @@ def autofaucet(request):
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
     # Converting Settings Value 
-    autofaucet_status = str(autofaucet_status_setting.is_on)
     autofaucet_wait = int(autofaucet_wait_setting.setting_value)
     autofaucet_coin = float(autofaucet_coin_setting.setting_value)
     autofaucet_exp = int(autofaucet_exp_setting.setting_value)
@@ -51,11 +51,18 @@ def autofaucet(request):
                 'autofaucet_coin' : autofaucet_coin,
                 'level_bonus' :level_bonus,
                 'autofaucet_energy_cost' : autofaucet_energy_cost,
+                'captcha' : captcha_field,
                }
 
 
     if request.method == 'POST':
         current_time = request.POST.get('current-time')
+        captcha = CaptchaVerify(request.POST)
+        
+        if not captcha.is_valid():
+            messages.error(request, "Captcha Failed.")
+            return HttpResponseRedirect(request.path_info)
+
 
         # Updating values to send to Database 
         commission_amount = bonus_percent_function(autofaucet_coin, referral_commission)

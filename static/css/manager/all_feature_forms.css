@@ -89,26 +89,18 @@ input[type="checkbox"] {
   border-radius: 5px;
 }
 
-.feature_form label .input01 + span {
-  position: absolute;
-  left: 10px;
-  top: 50px;
-  color: grey;
-  font-size: 0.9em;
+.feature_form .form_textarea label {
+  margin: 20px auto 5px 5px;
+  color: var(--dark);
+  font-size: 15px;
+  font-weight: 600;
   cursor: text;
   transition: 0.3s ease;
 }
 
-.feature_form label .input01:placeholder-shown + span {
+.feature_form .input01:placeholder-shown {
   top: 40px;
   font-size: 0.9em;
-}
-
-.feature_form label .input01:focus + span,
-.feature_form label .input01:valid + span {
-  top: 50px;
-  font-size: 0.7em;
-  font-weight: 600;
 }
 
 .feature_form button {

@@ -24,25 +24,30 @@
     <span>Title</span>
   </label>
   <div class="input_fields">
-    <label>
+    <div class="form_textarea">
+      <label>Feature Description:</label>
       <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
-    </label>
+    </div>
 
-    <label>
+    <div class="form_textarea">
+      <label>Top Ads:</label>
       <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
-    </label>
+    </div>
 
-    <label>
+    <div class="form_textarea">
+      <label>Bottom Ads:</label>
       <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
-    </label>
+    </div>
 
-    <label>
+    <div class="form_textarea">
+      <label>Left Ads:</label>
       <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
-    </label>
+    </div>
 
-    <label>
+    <div class="form_textarea">
+      <label>Right Ads:</label>
       <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
-    </label>
+    </div>
   </div>
     <button type="submit">Update</button>
 </form>

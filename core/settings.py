@@ -33,6 +33,7 @@ SITE_ID = 1
 
 EXTERNAL_APPS = [
     'tinymce',
+    'captcha',
     'home',
     'user_app',
     'manager_app',
@@ -140,3 +141,9 @@ EMAIL_USE_TLS = True
 EMAIL_PORT = 587
 EMAIL_HOST_USER = 'soulfaucet88@gmail.com'
 EMAIL_HOST_PASSWORD = 'gzwvjhrnprasfbzd'
+
+
+# Google Rcaptcha 
+
+RECAPTCHA_PUBLIC_KEY = '6LdnsBgnAAAAABXkkrm8oM18yziqH7idMH37_E0G'
+RECAPTCHA_PRIVATE_KEY = '6LdnsBgnAAAAAIQRNPc5jVm3r5nQXWRhr29Yc2OM'

@@ -166,7 +166,17 @@ body{
     text-align: center;
 }
 
+.captcha_field {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
 
+.before_captcha_ad {
+    margin-top: 5px auto;
+}
 
 
 /*========== SCROLL BAR ==========*/

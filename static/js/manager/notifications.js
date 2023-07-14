@@ -1,6 +1,6 @@
 tinymce.init({
     selector: 'textarea#message',
-    width: 1000,
+    width: 1800,
     height: 300,
     plugins:[
         'advlist', 'autolink', 'link', 'image', 'lists', 'charmap', 'prewiew', 'anchor', 'pagebreak',

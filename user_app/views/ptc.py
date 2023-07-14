@@ -15,7 +15,7 @@ def ptc(request):
     user_uid = profile.uid
 
     # Getting Settings 
-    ptc_status_setting = Feature.objects.get( feature_name = "ptc" )
+    ptc_status = Feature.objects.get( feature_name = "ptc" )
     available_ptcs = Ptc_ad.objects.filter( ptc_views_left__gt = 0 )
     claimed_ptcs = Ptc_history.objects.filter( user_uid = user_uid ).values("ptc_uid")
 
@@ -24,16 +24,15 @@ def ptc(request):
     try:
         for id in ptc_uid_list:
             for uid in ptc_uid_list[id]:
-                claim_already = ptc_uid_list[id][uid]
-                available_ptcs = available_ptcs.filter(~Q(uid = claim_already))
+                claimed_already = ptc_uid_list[id][uid]
+                available_ptcs = available_ptcs.filter(~Q(uid = claimed_already))
     except Exception as e:
         pass
 
     ptcs_left = len(available_ptcs)
 
-    # Converting Settings Value 
-    ptc_status = str(ptc_status_setting.is_on)
-
+    print(claimed_ptcs)
+    print(ptc_uid_list)
 
     context = { 
                 'ptc_status' : ptc_status,

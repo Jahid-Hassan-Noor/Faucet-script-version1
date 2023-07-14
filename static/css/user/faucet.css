@@ -58,6 +58,11 @@
   font-weight: 300;
 }
 
+.captcha_field{
+  display: flex;
+  justify-content: center;
+}
+
 /* Post form starts from here  */
 .hide__input-display {
   display: none;

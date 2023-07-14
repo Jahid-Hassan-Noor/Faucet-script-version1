@@ -146,11 +146,16 @@
 				<!-- CONTENT  Change theme button -->
 				<i class='bx bxs-moon change-theme theme__change-button' id="theme-button"></i>
 			</div>
-			
-			<a href="#" class="notification">
+			{% if manager_notifications_count == 0 %}
+			<a href="{% url 'manager_withdraw_requests' %}" class="notification">
 				<i class='bx bxs-bell'></i>
-				<span class="num">8</span>
 			</a>
+			{% else %}
+			<a href="{% url 'manager_withdraw_requests' %}" class="notification">
+				<i class='bx bxs-bell'></i>
+				<span class="num">{{ manager_notifications_count }}</span>
+			</a>
+			{% endif %}
 
 
 			<div class="profile">
