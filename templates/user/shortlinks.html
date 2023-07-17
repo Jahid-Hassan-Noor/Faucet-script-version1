@@ -15,7 +15,7 @@
 {% include 'includes/sweetalert.html' %}
 
 <!-- Check the status of the page -->
-{% if shortlinks_status == "True" %}
+{% if shortlinks_status %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -32,27 +32,38 @@
             <p>Level Bonus</p>
         </span>
     </li>
+    <li>
+        <i class='bx bxs-time-five'></i>
+        <span class="text">
+            <h3 class="timer_from_model" id="timer-from-model">{{ shortlink_timeout }}</h3>
+            <h3 id="shortlink-timeout"></h3>
+            <h3 class="shortlink_wait" id="shortlink-wait">{{ request.user.profile.shortlink_timeout }}</h3>
+            <p>Shortlink Time-out</p>
+        </span>
+    </li>
 </ul>
 
 
 <!-- shortlinks Claim Container -->
 
-
 <div class="shortlinks_container">
+
+    {% if available_shortlinks %}
+    {% for s in available_shortlinks %}
     
     <div class="shortlinks">
-        <span class="shortlinks_header">Claim shortlinks Rewards</span>
+        <span class="shortlinks_header"> {{ s.shortlink_name }} </span>
         <div class="shortlinks__rewards">
 
-            <p class="coin_reward"> 201 </p>
-            <p class="energy_gain"> 15 </p>
+            <p class="coin_reward"> {{ s.coin_reward }} </p>
+            <p class="energy_gain"> {{ s.energy_reward }} </p>
 
         </div>
-
-        <form method="post" class="claim__shortlinks">
+        <form action="{% url 'shortlink_claim_page' %}" method="post" class="claim__shortlink">
             {% csrf_token %}
             <input type="text" class="hide__input-display current-time" name="current-time" id="current-time" value="">
-            <input type="text" class="hide__input-display" name="shortlink-uid" id="shortlink-uid" value="{{ shortlink_uid }}">
+            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
+            <input type="text" class="hide__input-display" name="shortlink-uid" id="shortlink-uid" value="{{ s.uid }}">
             <div class="claim__div">
                 <button type="submit" class="claim__button " id= "claim-button" >
                     <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
@@ -60,7 +71,8 @@
             </div>
         </form>
     </div>
-    
+    {% endfor %}
+    {% endif %}
 </div>
 
 {% else %}
@@ -73,5 +85,5 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-
+<script src="/static/js/user/shortlinks.js"></script>
 {% endblock javascripts %}

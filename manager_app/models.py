@@ -7,8 +7,11 @@ from manager_app.faucetpay import faucetpay_payment
 # Create your models here.
 
 class Shortlink(core_model):
-    shortlink_name = models.CharField(max_length=100 , null=True , blank=True)
-    shortlink_api = models.CharField(max_length=100 , null=True , blank=True)
+    shortlink_name = models.CharField(max_length=100 , default="Name the shortlink.")
+    shortlink_website_with_api_link = models.CharField(max_length=100 , default="https://fc.lc/api?api={api_token}&url={long_url}")
+    shortlink_api = models.CharField(max_length=150 , default="Shortlink API key.")
+    coin_reward = models.FloatField(default=10)
+    energy_reward = models.FloatField(default=10)
 
     def __str__(self):
         return self.shortlink_name

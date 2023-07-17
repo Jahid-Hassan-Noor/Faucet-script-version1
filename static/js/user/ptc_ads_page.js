@@ -14,8 +14,6 @@ setInterval(() => {
 
   const diff = ptcWaitUnix - curTime;
 
-  // const d = ptcWait / (1000 * 60 * 60 * 24) - ( now / ( 1000 * 60 * 60 * 24 ))
-  // const h = ptcWait / (1000 * 60 * 60 * 24) - ( now / ( 1000 * 60 * 60 * 24 ))
   const m = Math.floor((ptcWaitUnix / 60 - curTime / 60) % 60);
   const s = Math.floor((ptcWaitUnix - curTime) % 60);
   currentTime.value = curTime;

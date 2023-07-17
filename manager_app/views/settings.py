@@ -24,6 +24,7 @@ def manager_settings(request):
     # Timer 
     faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
     autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
+    shortlink_timeout_setting = Setting.objects.get( setting_name = "shortlink_timeout" )
 
     # EXP Reward 
     faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
@@ -64,6 +65,7 @@ def manager_settings(request):
     # Timer 
     faucet_wait = faucet_wait_setting.setting_value
     autofaucet_wait = autofaucet_wait_setting.setting_value
+    shortlink_timeout = shortlink_timeout_setting.setting_value
 
     # EXP Reward
     faucet_exp = faucet_exp_setting.setting_value
@@ -102,6 +104,7 @@ def manager_settings(request):
             # Timer 
             'faucet_wait': faucet_wait,
             'autofaucet_wait': autofaucet_wait,
+            'shortlink_timeout': shortlink_timeout,
 
             # EXP Rewards 
             'faucet_exp' : faucet_exp,
@@ -203,10 +206,12 @@ def manager_update_timers(request):
     if request.method == 'POST':
         faucet_wait = request.POST.get('faucet_wait')
         autofaucet_wait = request.POST.get('autofaucet_wait')
+        shortlink_timeout = request.POST.get('shortlink_timeout')
 
         try:
-            faucet_wait = float(faucet_wait)
-            autofaucet_wait = float(autofaucet_wait)
+            faucet_wait = int(faucet_wait)
+            autofaucet_wait = int(autofaucet_wait)
+            shortlink_timeout = int(shortlink_timeout)
         except Exception:
             messages.warning(request, "Please enter a valid amount.")
             return redirect("manager_settings")
@@ -217,6 +222,9 @@ def manager_update_timers(request):
                 )
         Setting.objects.filter( setting_name = "autofaucet_wait" ).update(  
                     setting_value = autofaucet_wait,
+                )
+        Setting.objects.filter( setting_name = "shortlink_timeout" ).update(  
+                    setting_value = shortlink_timeout,
                 )
         
         messages.success(request, "Updated Successfully.")

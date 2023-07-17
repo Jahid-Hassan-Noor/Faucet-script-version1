@@ -6,6 +6,8 @@ from user_app.models import *
 from manager_app.models import *
 from user_app.views.views_common_functions import *
 from home.forms import CaptchaVerify
+from django.db.models import Q
+from datetime import date
 
 
 @login_required(login_url='login')
@@ -19,6 +21,7 @@ def faucet(request):
     user_level = profile.level
     user_exp = profile.exp
     referred_by = profile.referred_by
+    today = date.today()
 
     # Getting Referrer account access
     referrer_profile = getting_referrer_profile_function(referred_by)
@@ -34,6 +37,8 @@ def faucet(request):
     faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+    max_faucet_claims_per_day_setting = Setting.objects.get( setting_name = "max_faucet_claims_per_day" )
+    claims_today = len(Faucet_history.objects.filter( Q(user_uid = user_uid) & Q(faucet_claim_time__date = today) ))
 
     # Converting Settings Value 
     faucet_wait = int(faucet_wait_setting.setting_value)
@@ -44,6 +49,8 @@ def faucet(request):
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
     faucet_coin_with_commission = faucet_coin + level_bonus
+    max_faucet_claims_per_day = int(max_faucet_claims_per_day_setting.setting_value)
+    claims_left = max_faucet_claims_per_day - claims_today
  
     context = { 
                 'faucet_status' : faucet_status,
@@ -52,6 +59,8 @@ def faucet(request):
                 'faucet_coin_with_commission' : faucet_coin_with_commission,
                 'level_bonus' :level_bonus,
                 'faucet_energy' : faucet_energy,
+                'claims_left' : claims_left,
+                'max_faucet_claims_per_day' : max_faucet_claims_per_day,
                 'captcha' : captcha_field,
                }
 
@@ -59,6 +68,10 @@ def faucet(request):
     if request.method == 'POST':
         current_time = request.POST.get('current-time')
         captcha = CaptchaVerify(request.POST)
+        
+        if claims_left <= 0:
+            messages.warning(request, "Max faucet claims reached for today.")
+            return HttpResponseRedirect(request.path_info)
         
         if not captcha.is_valid():
             messages.error(request, "Captcha Failed.")
@@ -75,7 +88,6 @@ def faucet(request):
         update_user_exp = user_exp + faucet_exp
         updated_website_total_coins_claimed = website_total_coins_claimed + faucet_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
-
 
         if faucet_wait_from_db > update_last_faucet_claim:
             Profile.objects.filter( uid = user_uid ).update(

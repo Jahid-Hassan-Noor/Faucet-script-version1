@@ -36,6 +36,7 @@ class Profile(core_model):
     ptc_wait = models.IntegerField( default = 1683179400 )
     autofaucet_violation_checker = models.IntegerField( default = 1683179400 )
     shortlink_timeout = models.IntegerField( default = 1683179400 )
+    current_shortlink_secrete_token = models.CharField( max_length=100 , null=True , blank=True )
     currently_claiming_shortlink = models.CharField(max_length=100 , null=True , blank=True)
     currently_claiming_ptc = models.CharField(max_length=100 , null=True , blank=True)
     

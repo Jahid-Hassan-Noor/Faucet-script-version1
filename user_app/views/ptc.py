@@ -27,7 +27,7 @@ def ptc(request):
                 claimed_already = ptc_uid_list[id][uid]
                 available_ptcs = available_ptcs.filter(~Q(uid = claimed_already))
     except Exception as e:
-        pass
+        available_ptcs = {}
 
     ptcs_left = len(available_ptcs)
 
@@ -51,7 +51,6 @@ def ptc_ads_page(request, uid):
         current_time = request.POST.get('current-time')
         user_uid = request.POST.get('user-uid')
 
-
         # Getting Settings 
         ptc_uid = Ptc_ad.objects.get(pk = uid)
         ptc_watch_time = ptc_uid.seconds_to_watch
@@ -59,7 +58,7 @@ def ptc_ads_page(request, uid):
         ptc_uid_for_post = ptc_uid.uid
 
         # Updating values for sending to Database
-        updated_ptc_wait = int(current_time) + ptc_watch_time + 2
+        updated_ptc_wait = int(current_time) + ptc_watch_time + 1
 
         # Updating User Account
         Profile.objects.filter( uid = user_uid ).update(  
@@ -105,9 +104,10 @@ def ptc_claim_page(request):
         
 
         # Getting Settings 
-        ptc_uid = Ptc_ad.objects.get(uid = ptc_uid_from_post)
-        ptc_watch_time = ptc_uid.seconds_to_watch
-        ptc_coin = ptc_uid.coin_reward
+        ptc_ad = Ptc_ad.objects.get(uid = ptc_uid_from_post)
+        ptc_watch_time = ptc_ad.seconds_to_watch
+        ptc_coin = ptc_ad.coin_reward
+        ptc_views_left = ptc_ad.ptc_views_left
         ptc_exp_setting = Setting.objects.get( setting_name = "ptc_exp_reward" )
         referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
         website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
@@ -127,7 +127,7 @@ def ptc_claim_page(request):
         update_user_exp = user_exp + ptc_exp
         updated_website_total_coins_claimed = website_total_coins_claimed + ptc_coin
         updated_total_coins = str(updated_website_total_coins_claimed)
-        updated_ptc_wait = int(current_time) + ptc_watch_time
+        updated_ptc_views_left = ptc_views_left - 1
 
         if ptc_wait > update_last_ptc_claim:
             Profile.objects.filter( uid = user_uid ).update(
@@ -143,8 +143,10 @@ def ptc_claim_page(request):
                 balance = update_user_balance,
                 exp = update_user_exp,
                 last_ptc_claim = update_last_ptc_claim,
-                ptc_wait = updated_ptc_wait,
 
+            )
+            Ptc_ad.objects.filter(uid = ptc_uid_from_post).update(
+                ptc_views_left = updated_ptc_views_left
             )
 
             Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(

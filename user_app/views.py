@@ -4,7 +4,7 @@ from user_app.views.withdraw import withdraw
 from user_app.views.notifications import *
 from user_app.views.faucet import faucet
 from user_app.views.autofaucet import autofaucet
-from user_app.views.shortlinks import shortlinks
+from user_app.views.shortlinks import *
 from user_app.views.rps import rps
 from user_app.views.offerwall import offerwall
 from user_app.views.ptc import *

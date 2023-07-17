@@ -1,0 +1,152 @@
+body {
+  overflow-x: hidden;
+}
+
+.shortlink_end_page_container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 24px;
+}
+
+.shortlink_ads_container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+.shortlink_header {
+  font-size: 30px;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Post form starts from here  */
+.hide__display {
+  display: none;
+}
+
+.claim__shortlink button {
+  margin: auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #16cb10;
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 20px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #16cb10;
+}
+
+.claim__shortlink button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: #16cb10;
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.claim__shortlink button:hover {
+  color: #16cb10;
+  color: #fff;
+}
+
+.claim__shortlink button:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.claim__shortlink button:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.claim__shortlink button:active:before {
+  background: #16cb10;
+  transition: background 0s;
+}
+
+
+/* Go dashboard Button  */
+.dashboard_btn {
+  margin: auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #16cb10;
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 15px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #16cb10;
+}
+
+.dashboard_btn:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: #16cb10;
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.dashboard_btn:hover {
+  color: #16cb10;
+  color: #fff;
+}
+
+.dashboard_btn:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.dashboard_btn:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.dashboard_btn:active:before {
+  background: #16cb10;
+  transition: background 0s;
+}
+
+.iframe {
+  height: 82vh;
+  /* height: 100%; */
+  width: 100%;
+}
+
+.iframe_display {
+  height: 100%;
+  width: 100%;
+}
+
+@media screen and (max-width: 576px) {
+  .shortlink_header {
+    font-size: 20px;
+  }
+}

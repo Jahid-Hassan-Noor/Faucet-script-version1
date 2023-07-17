@@ -17,21 +17,19 @@ setInterval(() => {
 
   const now = new Date().getTime();
   const curTime = Math.floor(now / 1000);
+  currentTime.value = curTime;
 
   const diff = faucetWaitUnix - curTime;
 
-  // const d = faucetWait / (1000 * 60 * 60 * 24) - ( now / ( 1000 * 60 * 60 * 24 ))
-  // const h = faucetWait / (1000 * 60 * 60 * 24) - ( now / ( 1000 * 60 * 60 * 24 ))
   const m = Math.floor((faucetWaitUnix / 60 - curTime / 60) % 60);
   const s = Math.floor((faucetWaitUnix - curTime) % 60);
-  currentTime.value = curTime;
 
   if (diff > 0) {
     claimButton.disabled = true;
     // claimButton.disabled = false ;
     buttonText.innerHTML = m + " : " + s;
   } else if (diff == 0) {
-    claimButton.innerHTML = "Collect";
+    window.location.reload();
   } else {
     claimButton.disabled = false;
     claimButtonStyleChange.style.cursor = "pointer";

@@ -70,12 +70,16 @@
     </div>
   <div class="input_fields">
     <label>
-        <input required type="text" class="input" name="faucet_wait" value="{{ faucet_wait }}"/>
+        <input required type="number" class="input" name="faucet_wait" value="{{ faucet_wait }}"/>
         <span>Faucet Coin Timer</span>
     </label>
     <label>
-        <input required type="text" class="input" name="autofaucet_wait" value="{{ autofaucet_wait }}"/>
+        <input required type="number" class="input" name="autofaucet_wait" value="{{ autofaucet_wait }}"/>
         <span>Auto-Faucet Timer</span>
+    </label>
+    <label>
+        <input required type="number" class="input" name="shortlink_timeout" value="{{ shortlink_timeout }}"/>
+        <span>Shortlink Timeout</span>
     </label>
   </div>
   <button type="submit">Update</button>
@@ -89,27 +93,27 @@
     </div>
   <div class="input_fields">
     <label>
-        <input required type="text" class="input" name="faucet_exp" value="{{ faucet_exp }}"/>
+        <input required type="number" class="input" name="faucet_exp" value="{{ faucet_exp }}"/>
         <span>Faucet EXP Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="autofaucet_exp" value="{{ autofaucet_exp }}"/>
+        <input required type="number" class="input" name="autofaucet_exp" value="{{ autofaucet_exp }}"/>
         <span>Auto-Faucet EXP Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="rps_exp" value="{{ rps_exp }}"/>
+        <input required type="number" class="input" name="rps_exp" value="{{ rps_exp }}"/>
         <span>RPS EXP Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="ptc_exp" value="{{ ptc_exp }}"/>
+        <input required type="number" class="input" name="ptc_exp" value="{{ ptc_exp }}"/>
         <span>PTC EXP Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="shortlinks_exp" value="{{ shortlinks_exp }}"/>
+        <input required type="number" class="input" name="shortlinks_exp" value="{{ shortlinks_exp }}"/>
         <span>Shortlinks EXP Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="offerwall_exp" value="{{ offerwall_exp }}"/>
+        <input required type="number" class="input" name="offerwall_exp" value="{{ offerwall_exp }}"/>
         <span>Offerwall EXP Reward</span>
     </label>
   </div>
@@ -135,7 +139,7 @@
         <span>Minimum Wirhdraw Amount</span>
     </label>
     <label>
-        <input required type="text" class="input" name="max_withdraws_per_day" value="{{ max_withdraws_per_day }}"/>
+        <input required type="number" class="input" name="max_withdraws_per_day" value="{{ max_withdraws_per_day }}"/>
         <span>Max Withdraws Per Day</span>
     </label>
     <label>
@@ -143,7 +147,7 @@
         <span>Referral Commission(%)</span>
     </label>
     <label>
-        <input required type="text" class="input" name="max_faucet_claims_per_day" value="{{ max_faucet_claims_per_day }}"/>
+        <input required type="number" class="input" name="max_faucet_claims_per_day" value="{{ max_faucet_claims_per_day }}"/>
         <span>Max Faucet Claims Per Day</span>
     </label>
   </div>
