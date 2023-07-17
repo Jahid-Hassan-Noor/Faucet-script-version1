@@ -67,7 +67,7 @@ def createads(request):
             coin_reward = coin_reward,
             total_views = int(total_views),
             seconds_to_watch = seconds_to_watch,
-            ptc_views_left = total_views,
+            ptc_views_left = int(total_views),
             )
         create_new_ptc.save()
                 # Updating User Account

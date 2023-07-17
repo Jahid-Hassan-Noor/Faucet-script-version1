@@ -19,8 +19,11 @@ def dashboard(request):
     get_user_advertiser_balance = profile.advertiser_balance
     get_user_energy = profile.energy
     get_user_referral_rewards = profile.referral_rewards
+    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
-
+    website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
+    updated_website_total_coins_claimed = website_total_coins_claimed + get_user_referral_rewards
+    updated_total_coins = str(updated_website_total_coins_claimed)
 
     # Converting data in Million, Kilo
     balance = convert_userdata_in_MK(get_user_balance)
@@ -50,6 +53,10 @@ def dashboard(request):
 
             balance = update_user_balance_by_referral_rewards,
             referral_rewards = update_user_referral_rewards,
+        )
+
+        Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
+                setting_value = updated_total_coins
         )
         messages.success(request, f"{referral_rewards} coins have been added to your balance.")
         return HttpResponseRedirect(request.path_info)

@@ -16,7 +16,7 @@ def ptc(request):
 
     # Getting Settings 
     ptc_status = Feature.objects.get( feature_name = "ptc" )
-    available_ptcs = Ptc_ad.objects.filter( ptc_views_left__gt = 0 )
+    available_ptcs = Ptc_ad.objects.filter( Q(ptc_views_left__gt = 0) & Q( is_approved = True ))
     claimed_ptcs = Ptc_history.objects.filter( user_uid = user_uid ).values("ptc_uid")
 
     ptc_uid_list = dict(enumerate(claimed_ptcs))
@@ -30,9 +30,6 @@ def ptc(request):
         available_ptcs = {}
 
     ptcs_left = len(available_ptcs)
-
-    print(claimed_ptcs)
-    print(ptc_uid_list)
 
     context = { 
                 'ptc_status' : ptc_status,

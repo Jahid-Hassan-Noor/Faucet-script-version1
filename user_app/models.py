@@ -60,6 +60,7 @@ class Ptc_ad(core_model):
     seconds_to_watch = models.IntegerField(default=30)
     total_views = models.IntegerField(default=0)
     ptc_views_left = models.IntegerField(default=0)
+    is_approved = models.BooleanField(default = False)
 
 
     def __str__(self):

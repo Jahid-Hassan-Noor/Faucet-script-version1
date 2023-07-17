@@ -15,3 +15,4 @@ from manager_app.views.adcodes import *
 from manager_app.views.security import *
 from manager_app.views.statistics import manager_statistics
 from manager_app.views.manageusers import *
+from manager_app.views.manageads import *

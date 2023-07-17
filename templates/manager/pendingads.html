@@ -1,0 +1,137 @@
+{% extends "manager/base.html" %}
+
+{% block title %} Manage PTC Ads {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/manageads.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block manageads_active %}active{% endblock manageads_active %}
+{% block page_name %}Manage PTC Ads{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Manageads -->
+<div class="manageads">
+    <!-- Buttons -->
+    <div class="section_headers">
+        <a href="{% url 'manager_manage_ads' %}" class="section_buttons">
+            <div class="manageads_head">
+                PTC Ads
+            </div>
+        </a>
+        <a href="{% url 'manager_pending_ads' %}" class="section_buttons active">
+            <div class="manageads_head">
+                Pending Ads
+            </div>
+        </a>
+    </div>
+    <div class="list_element_container">
+        {% if pending_ads %}
+        {% for i in pending_ads %}
+        
+        <div class="list_element">
+            <h2>{{i.ptc_title}} </h2>
+            <h3>{{i.ptc_link}} </h3>
+            <span> {{i.ptc_description}} </span>
+            <h3> {{i.ptc_option_name}} </h2>
+            <h3> {{i.ptc_views_left}}/{{i.total_views}} </h2>
+            <a href="{% url 'manager_approve_ptc_ads' i.uid %}" class="section_buttons">
+                <div class="manageads_head">
+                    Approve
+                </div>
+            </a>
+            <a href="{% url 'manager_delete_ptc_ads' i.uid %}" class="section_buttons">
+                <div class="manageads_head">
+                    Delete
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination_label">Page: {{ pending_ads.number }}/{{ pending_ads.paginator.num_pages }} </div>
+        <div class="pagination_container">
+            {% if users.has_previous %}
+                <a href="?page=1">
+                    <button class="button">
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+                <a href="?page={{ users.previous_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                {% else %}
+                
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+        
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                
+                {% endif %}
+        
+                {% for num_page in pending_ads.paginator.page_range %}
+                    {% if pending_ads.number == num_page %}
+                        <div class="links">
+                            <a href="#" class="link active"> {{ num_page }} </a>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+        
+                {% if pending_ads.has_next %}
+                <a href="?page={{ users.next_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-right'></i>
+                    </button>
+                </a>
+                
+                <a href="?page={{ users.paginator.num_pages }}">
+                    <button class="button">
+                        <i class='bx bx-chevrons-right'></i>
+                    </button>
+                </a>
+        
+                {% else %}
+                
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevron-right'></i>
+                </button>
+                </a>
+        
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevrons-right'></i>
+                </button>
+                </a>
+    
+            {% endif %}
+    
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}
