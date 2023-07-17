@@ -5,6 +5,7 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+<link rel="stylesheet" href="/static/css/manager/settings.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -14,6 +15,22 @@
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
+
+<div class="settings_head_container">
+      <!-- Buttons -->
+      <div class="section_headers">
+        <a href="{% url 'manager_settings' %}" class="section_buttons active">
+            <div class="withdrawals_head">
+                Settings
+            </div>
+        </a>
+        <a href="{% url 'manager_adcodes' %}" class="section_buttons">
+            <div class="withdrawals_head">
+                Ad-Codes
+            </div>
+        </a>
+    </div>
+</div>
 
 <!-- Update Rewards form -->
 <form method="post" class="feature_form" action="{% url 'manager_update_rewards' %}">
@@ -182,26 +199,6 @@
     {% csrf_token %}
   <div class="form__status-check">
     <span class="checkbox_text">Update APIs</span>
-  </div>
-
-  <div class="form_textarea">
-    <label>FaucetPay API:</label>
-    <textarea required rows="6"  type="text"  placeholder="FaucetPay API"  class="input01" name="faucetpay_api">{{ faucetpay_api }}</textarea>
-  </div>
-
-  <div class="form_textarea">
-    <label>ProxyCheck API:</label>
-    <textarea required rows="6"  type="text"  placeholder="ProxyCheck API"  class="input01" name="proxycheck_api">{{ proxycheck_api }}</textarea>
-  </div>
-
-  <button type="submit">Update</button>
-</form>
-
-<!-- Update Ads Codes form -->
-<form method="post" class="feature_form" action="{% url 'manager_update_apis' %}">
-    {% csrf_token %}
-  <div class="form__status-check">
-    <span class="checkbox_text">Update Ads Codes</span>
   </div>
 
   <div class="form_textarea">

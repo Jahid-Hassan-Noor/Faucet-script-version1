@@ -12,6 +12,36 @@
 {% block content %} 
 {% include 'includes/beautyToast.html' %}
 
+<form method="post" class="feature_form" action="{% url 'manager_create_shortlink' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Create Shortlink</span>
+  </div>
+  <label>
+    <input required type="text" class="input" name="shortlink_name"/>
+    <span>Title</span>
+  </label>
+  <div class="form_textarea">
+    <label>Shortlink Website Link</label>
+    <textarea required rows="6"  type="text"  placeholder="Paste here the website with /api. For example: 'https://fc.lc/api'"  class="input01" name="shortlink_website_with_api_link">Paste here the website with /api. For example: "https://fc.lc/api"</textarea>
+  </div>
+  <div class="form_textarea">
+    <label>Top Ads:</label>
+    <textarea rows="6" placeholder="Paste here your api." class="input01" name="shortlink_api">Paste here your api.</textarea>
+  </div>
+  <label>
+    <input required type="text" class="input" name="coin_reward"/>
+    <span>Coin Reward</span>
+  </label>
+  <label>
+    <input required type="text" class="input" name="energy_reward"/>
+    <span>Energy Reward</span>
+  </label>
+
+    <button type="submit">Create</button>
+</form>
+
+
 <form method="post" class="feature_form">
     {% csrf_token %}
   <div class="form__status-check">

@@ -11,6 +11,7 @@ from manager_app.views.offerwall import manager_offerwall
 from manager_app.views.ptc import *
 from manager_app.views.profile import manager_profile
 from manager_app.views.settings import *
+from manager_app.views.adcodes import *
 from manager_app.views.security import *
 from manager_app.views.statistics import manager_statistics
 from manager_app.views.manageusers import *

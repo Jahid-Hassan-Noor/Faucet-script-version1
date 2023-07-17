@@ -368,12 +368,3 @@ def manager_update_apis(request):
         return redirect("manager_settings")
     
     return render(request , "manager/settings.html")
-
-@staff_member_required(login_url='error500')
-def manager_update_other_adscodes(request):
-    if request.method == 'POST':
-        # block_ip.save()
-        messages.success(request, "Updated Successfully.")
-        return HttpResponseRedirect(request.path_info)
-    
-    return render(request , "manager/settings.html")

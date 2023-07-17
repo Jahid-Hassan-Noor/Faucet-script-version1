@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from django.http import HttpResponseRedirect
@@ -38,3 +38,38 @@ def manager_shortlinks(request):
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "manager/shortlinks.html", context)
+
+@staff_member_required(login_url='error500')
+def manager_create_shortlink(request):
+
+    if request.method == 'POST':
+        shortlink_name = request.POST.get('shortlink_name')
+        shortlink_website_with_api_link = request.POST.get('shortlink_website_with_api_link')
+        shortlink_api = request.POST.get('shortlink_api')
+        coin_reward = request.POST.get('coin_reward')
+        energy_reward = request.POST.get('energy_reward')
+
+        try:
+            coin_reward = float(coin_reward)
+            energy_reward = float(energy_reward)
+        except Exception:
+            messages.warning(request, "Please enter a valid amount.")
+            return redirect("manager_shortlinks")
+        
+        #Create the log
+        create_ptc_log = Shortlink( 
+            shortlink_name = shortlink_name,
+            shortlink_website_with_api_link = shortlink_website_with_api_link,
+            shortlink_api = shortlink_api,
+            coin_reward = coin_reward,
+            energy_reward = energy_reward,
+            
+        )
+        create_ptc_log.save()
+
+
+        messages.success(request, "Created Successfully.")
+        return redirect("manager_shortlinks")
+    return redirect("manager_shortlinks")
+
+

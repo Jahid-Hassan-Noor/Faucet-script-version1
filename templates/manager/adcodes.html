@@ -1,0 +1,60 @@
+{% extends "manager/base.html" %}
+
+{% block title %}Website Ad-Codes{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+<link rel="stylesheet" href="/static/css/manager/settings.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block settings_active %}active{% endblock settings_active %}
+{% block page_name %}Website Ad-Codes{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<div class="settings_head_container">
+      <!-- Buttons -->
+      <div class="section_headers">
+        <a href="{% url 'manager_settings' %}" class="section_buttons">
+            <div class="withdrawals_head">
+                Settings
+            </div>
+        </a>
+        <a href="{% url 'manager_adcodes' %}" class="section_buttons active">
+            <div class="withdrawals_head">
+                Ad-Codes
+            </div>
+        </a>
+    </div>
+</div>
+
+
+<!-- Update Website Details form -->
+<form method="post" class="feature_form" action="{% url 'manager_adcodes' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Update Ad-Codes</span>
+  </div>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Home Before Statistics</label>
+      <textarea required rows="6"  type="text"  placeholder="Website Description"  class="input01" name="Website_description">{{ website_description }}</textarea>
+    </div>
+  </div>
+  <button type="submit">Update</button>
+</form>
+
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}
