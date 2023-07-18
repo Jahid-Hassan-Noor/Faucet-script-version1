@@ -29,7 +29,7 @@ def rps(request):
     referrer_uid = getting_referrer_uid_function(referred_by)
 
     # Getting Settings 
-    rps_status = Feature.objects.get( feature_name = "rps" )
+    feature_rps = Feature.objects.get( feature_name = "rps" )
     rps_coin_setting = Setting.objects.get( setting_name = "rps_coin_reward" )
     rps_exp_setting = Setting.objects.get( setting_name = "rps_exp_reward" )
     rps_energy_cost_setting = Setting.objects.get( setting_name = "rps_energy_cost" )
@@ -45,7 +45,7 @@ def rps(request):
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
 
     context = { 
-                'rps_status' : rps_status,
+                'feature_rps' : feature_rps,
                 'rps_coin' : rps_coin,
                 'level_bonus' : level_bonus,
                 'rps_energy_cost' : rps_energy_cost,

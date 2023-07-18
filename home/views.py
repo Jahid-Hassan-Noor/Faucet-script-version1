@@ -23,11 +23,17 @@ def home(request, *args, **kwargs):
     features = Feature.objects.filter( is_on = True )
     withdrawals = Withdrawal.objects.all().order_by('withdraw_time')[:15:-1]
     available_currencies = Available_currency.objects.all()
+    home_before_stats_setting = Ads_code.objects.get( code_tag = "home_before_stats" )
+    home_before_stats = home_before_stats_setting.ads_code
+    home_before_payment_proofs_setting = Ads_code.objects.get( code_tag = "home_before_payment_proofs" )
+    home_before_payment_proofs = home_before_payment_proofs_setting.ads_code
 
     context = { 
                 'features': features,
                 'withdrawals': withdrawals,
                 'available_currencies': available_currencies,
+                'home_before_stats': home_before_stats,
+                'home_before_payment_proofs': home_before_payment_proofs,
                }
     try:
         profile = Profile.objects.get(referral_code = referral_code)
@@ -59,6 +65,13 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
 
     profile_id = request.session.get('ref_profile')
     captcha_field = CaptchaVerify()
+    register_before_captcha_setting = Ads_code.objects.get( code_tag = "register_before_captcha" )
+    register_before_captcha = register_before_captcha_setting.ads_code
+
+    context = { 
+                'captcha' : captcha_field,
+                'register_before_captcha' : register_before_captcha,
+               }
      
     if request.user.is_authenticated:
         if request.user.is_staff:
@@ -183,7 +196,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
 
     else:
     
-        return render(request , "home/register.html", {'captcha' : captcha_field})
+        return render(request , "home/register.html", context)
     
 
 
@@ -194,6 +207,14 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
 def login(request):
     # sourcery skip: assign-if-exp, extract-duplicate-method, extract-method, hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, remove-unnecessary-else, swap-if-else-branches, use-named-expression
     captcha_field = CaptchaVerify()
+    login_before_captcha_setting = Ads_code.objects.get( code_tag = "login_before_captcha" )
+    login_before_captcha = login_before_captcha_setting.ads_code
+
+    context = { 
+                'captcha' : captcha_field,
+                'login_before_captcha' : login_before_captcha,
+               }
+     
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('manager_dashboard')
@@ -239,7 +260,7 @@ def login(request):
             return HttpResponseRedirect(request.path_info)
         
     else:
-        return render(request , "home/login.html", {'captcha' : captcha_field})
+        return render(request , "home/login.html", context)
     
 
 

@@ -1,351 +1,229 @@
 from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-from django.http import HttpResponseRedirect
 from home.models import *
-from user_app.models import *
-# from user_app.views.views_common_functions import *
 
 
 @staff_member_required(login_url='error500')
 def manager_adcodes(request):
 
-                    # Getting Settings 
-    # Coin Reward 
-    faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
-    autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
-    rps_coin_setting = Setting.objects.get( setting_name = "rps_coin_reward" )
+                    # Getting Ads_codes
+    # Home Template 
+    home_before_stats_ad_setting = Ads_code.objects.get( code_tag = "home_before_stats" )
+    home_before_payment_proofs_ad_setting = Ads_code.objects.get( code_tag = "home_before_payment_proofs" )
 
-    # Energy 
-    faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
-    autofaucet_energy_setting = Setting.objects.get( setting_name = "autofaucet_energy_cost" )
-    rps_energy_setting = Setting.objects.get( setting_name = "rps_energy_cost" )
+    # Base Template 
+    website_top_ad_setting = Ads_code.objects.get( code_tag = "website_top" )
+    website_footer_ad_setting = Ads_code.objects.get( code_tag = "website_footer" )
 
-    # Timer 
-    faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
-    autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
-    shortlink_timeout_setting = Setting.objects.get( setting_name = "shortlink_timeout" )
+    # Dashboard template
+    dashboard_after_stats_ad_setting = Ads_code.objects.get( code_tag = "dashboard_after_stats" )
+    dashboard_before_referrals_ad_setting = Ads_code.objects.get( code_tag = "dashboard_before_referrals" )
 
-    # EXP Reward 
-    faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
-    autofaucet_exp_setting = Setting.objects.get( setting_name = "autofaucet_exp_reward" )
-    rps_exp_setting = Setting.objects.get( setting_name = "rps_exp_reward" )
-    ptc_exp_setting = Setting.objects.get( setting_name = "ptc_exp_reward" )
-    shortlinks_exp_setting = Setting.objects.get( setting_name = "shortlinks_exp_reward" )
-    offerwall_exp_setting = Setting.objects.get( setting_name = "offerwall_exp_reward" )
+    # Profile template
+    profile_left_ad_setting = Ads_code.objects.get( code_tag = "profile_left" )
+    profile_right_ad_setting = Ads_code.objects.get( code_tag = "profile_right" )
 
-    # Website Settings 
-    instant_withdraw = Feature.objects.get( feature_name = "instant withdraw" )
-    minimum_withdraw_amount_setting = Setting.objects.get( setting_name = "minimum_withdraw_amount" )
-    max_withdraws_per_day_setting = Setting.objects.get( setting_name = "max_withdraws_per_day" )
-    referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
-    max_faucet_claims_per_day_setting = Setting.objects.get( setting_name = "max_faucet_claims_per_day" )
+    # Settings template
+    settings_left_ad_setting = Ads_code.objects.get( code_tag = "settings_left" )
+    settings_right_ad_setting = Ads_code.objects.get( code_tag = "settings_right" )
+    settings_before_pass_reset_ad_setting = Ads_code.objects.get( code_tag = "settings_before_pass_reset" )
 
-    # Website Details 
-    website_name_setting = Setting.objects.get( setting_name = "website_name" )
-    website_description_setting = Setting.objects.get( setting_name = "website_description" )
-    website_domain_setting = Site.objects.get( id = 1 )
+    # Notifications template
+    notifications_top_ad_setting = Ads_code.objects.get( code_tag = "notifications_top" )
+    notifications_before_pagination_ad_setting = Ads_code.objects.get( code_tag = "notifications_before_pagination" )
 
-    # APIs
-    faucetpay_api_setting = Setting.objects.get( setting_name = "faucetpay_api" )
-    proxycheck_api_setting = Setting.objects.get( setting_name = "proxycheck_api" )
+    # Deposit template
+    deposit_left_ad_setting = Ads_code.objects.get( code_tag = "deposit_left" )
+    deposit_right_ad_setting = Ads_code.objects.get( code_tag = "deposit_right" )
+
+    # Create-Ads template
+    create_ads_before_create_new_ad_setting = Ads_code.objects.get( code_tag = "create_ads_before_create_new" )
+    # settings_right_ad_setting = Ads_code.objects.get( code_tag = "settings_right" )
+
+    # Login Register template
+    login_before_captcha_ad_setting = Ads_code.objects.get( code_tag = "login_before_captcha" )
+    register_before_captcha_ad_setting = Ads_code.objects.get( code_tag = "register_before_captcha" )
 
                 
-                # Settings Value 
-    # Coin Reward
-    rps_coin = rps_coin_setting.setting_value
-    faucet_coin = faucet_coin_setting.setting_value
-    autofaucet_coin = autofaucet_coin_setting.setting_value
+                # Ads-Codes 
+    # Home Template 
+    home_before_stats_ad = home_before_stats_ad_setting.ads_code
+    home_before_payment_proofs_ad = home_before_payment_proofs_ad_setting.ads_code
 
-    # Energy 
-    faucet_energy = faucet_energy_setting.setting_value
-    autofaucet_energy = autofaucet_energy_setting.setting_value
-    rps_energy = rps_energy_setting.setting_value
+    # Base Template 
+    website_top_ad = website_top_ad_setting.ads_code
+    website_footer_ad = website_footer_ad_setting.ads_code
 
-    # Timer 
-    faucet_wait = faucet_wait_setting.setting_value
-    autofaucet_wait = autofaucet_wait_setting.setting_value
-    shortlink_timeout = shortlink_timeout_setting.setting_value
+    # Dashboard Template 
+    dashboard_after_stats_ad = dashboard_after_stats_ad_setting.ads_code
+    dashboard_before_referrals_ad = dashboard_before_referrals_ad_setting.ads_code
 
-    # EXP Reward
-    faucet_exp = faucet_exp_setting.setting_value
-    autofaucet_exp = autofaucet_exp_setting.setting_value
-    rps_exp = rps_exp_setting.setting_value
-    ptc_exp = ptc_exp_setting.setting_value
-    shortlinks_exp = shortlinks_exp_setting.setting_value
-    offerwall_exp = offerwall_exp_setting.setting_value
+    # Profile Template 
+    profile_left_ad = profile_left_ad_setting.ads_code
+    profile_right_ad = profile_right_ad_setting.ads_code
 
-    # Website Settings 
-    minimum_withdraw_amount = minimum_withdraw_amount_setting.setting_value
-    max_withdraws_per_day = max_withdraws_per_day_setting.setting_value
-    referral_commission = referral_commission_setting.setting_value
-    max_faucet_claims_per_day = max_faucet_claims_per_day_setting.setting_value
+    # Settings Template 
+    settings_left_ad = settings_left_ad_setting.ads_code
+    settings_right_ad = settings_right_ad_setting.ads_code
+    settings_before_pass_reset_ad = settings_before_pass_reset_ad_setting.ads_code
 
-    # Website Details 
-    website_name = website_name_setting.setting_value
-    website_description = website_description_setting.setting_value
-    website_domain = website_domain_setting.domain
+    # Notifications Template 
+    notifications_top_ad = notifications_top_ad_setting.ads_code
+    notifications_before_pagination_ad = notifications_before_pagination_ad_setting.ads_code
+    
+    # Deposit Template 
+    deposit_left_ad = deposit_left_ad_setting.ads_code
+    deposit_right_ad = deposit_right_ad_setting.ads_code
 
-    # APIs
-    faucetpay_api = faucetpay_api_setting.setting_value
-    proxycheck_api = proxycheck_api_setting.setting_value
+    # Create-Ads Template 
+    create_ads_before_create_new_ad = create_ads_before_create_new_ad_setting.ads_code
+    # settings_right_ad = settings_right_ad_setting.ads_code
+
+    # Login Register Template 
+    login_before_captcha_ad = login_before_captcha_ad_setting.ads_code
+    register_before_captcha_ad = register_before_captcha_ad_setting.ads_code
+
+
 
     context = {
-            # Coin Rewards 
-            'faucet_coin' : faucet_coin,
-            'autofaucet_coin' : autofaucet_coin,
-            'rps_coin' : rps_coin,
+            # Home Template 
+            'home_before_stats': home_before_stats_ad,
+            'home_before_payment_proofs': home_before_payment_proofs_ad,
 
-            # Energy
-            'faucet_energy' : faucet_energy,
-            'autofaucet_energy' : autofaucet_energy,
-            'rps_energy' : rps_energy,
+            # Base Template 
+            'website_top': website_top_ad,
+            'website_footer': website_footer_ad,
 
-            # Timer 
-            'faucet_wait': faucet_wait,
-            'autofaucet_wait': autofaucet_wait,
-            'shortlink_timeout': shortlink_timeout,
+            # Dashboard Template 
+            'dashboard_after_stats': dashboard_after_stats_ad,
+            'dashboard_before_referrals': dashboard_before_referrals_ad,
 
-            # EXP Rewards 
-            'faucet_exp' : faucet_exp,
-            'autofaucet_exp' : autofaucet_exp,
-            'rps_exp' : rps_exp,
-            'ptc_exp' : ptc_exp,
-            'shortlinks_exp' : shortlinks_exp,
-            'offerwall_exp' : offerwall_exp,
+            # Profile Template 
+            'profile_left': profile_left_ad,
+            'profile_right': profile_right_ad,
 
-            # Website Settings 
-            "instant_withdraw": instant_withdraw,
-            'minimum_withdraw_amount' : minimum_withdraw_amount,
-            'max_withdraws_per_day' : max_withdraws_per_day,
-            'referral_commission' : referral_commission,
-            'max_faucet_claims_per_day' : max_faucet_claims_per_day,
+            # Settings Template 
+            'settings_left': settings_left_ad,
+            'settings_right': settings_right_ad,
+            'settings_before_pass_reset': settings_before_pass_reset_ad,
 
-            # Website Details 
-            'website_name' : website_name,
-            'website_description' : website_description,
-            'website_domain' : website_domain,
+            # Notifications Template 
+            'notifications_top': notifications_top_ad,
+            'notifications_before_pagination': notifications_before_pagination_ad,
 
-            # APIs 
-            'faucetpay_api' : faucetpay_api,
-            'proxycheck_api' : proxycheck_api,
+            # Deposit Template 
+            'deposit_left': deposit_left_ad,
+            'deposit_right': deposit_right_ad,
+
+            # Create-Ads Template 
+            'create_ads_before_create_new': create_ads_before_create_new_ad,
+            # 'settings_right': settings_right_ad,
+
+            # Login Register Template 
+            'login_before_captcha': login_before_captcha_ad,
+            'register_before_captcha': register_before_captcha_ad,
+            
+
     }
     
     return render(request , "manager/adcodes.html", context)
 
 
-
 @staff_member_required(login_url='error500')
-def manager_update_rewards(request):
+def manager_update_horizontal_adcodes(request):
     if request.method == 'POST':
-        faucet_coin = request.POST.get('faucet_coin')
-        autofaucet_coin = request.POST.get('autofaucet_coin')
-        rps_coin = request.POST.get('rps_coin')
+        home_before_stats = request.POST.get('home_before_stats')
+        home_before_payment_proofs = request.POST.get('home_before_payment_proofs')
+        website_top = request.POST.get('website_top')
+        website_footer = request.POST.get('website_footer')
+        dashboard_after_stats = request.POST.get('dashboard_after_stats')
+        dashboard_before_referrals = request.POST.get('dashboard_before_referrals')
+        settings_before_pass_reset = request.POST.get('settings_before_pass_reset')
+        notifications_top = request.POST.get('notifications_top')
+        notifications_before_pagination = request.POST.get('notifications_before_pagination')
+        create_ads_before_create_new = request.POST.get('create_ads_before_create_new')
 
-        try:
-            faucet_coin = float(faucet_coin)
-            autofaucet_coin = float(autofaucet_coin)
-            rps_coin = float(rps_coin)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("manager_settings")
-        
-
-        Setting.objects.filter( setting_name = "faucet_coin_reward" ).update(  
-                    setting_value = faucet_coin,
+        Ads_code.objects.filter( code_tag = "home_before_stats" ).update(  
+                    ads_code = home_before_stats,
                 )
-        Setting.objects.filter( setting_name = "autofaucet_coin_reward" ).update(  
-                    setting_value = autofaucet_coin,
+        Ads_code.objects.filter( code_tag = "home_before_payment_proofs" ).update(  
+                    ads_code = home_before_payment_proofs,
                 )
-        Setting.objects.filter( setting_name = "rps_coin_reward" ).update(  
-                    setting_value = rps_coin,
+        Ads_code.objects.filter( code_tag = "website_top" ).update(  
+                    ads_code = website_top,
+                )
+        Ads_code.objects.filter( code_tag = "website_footer" ).update(  
+                    ads_code = website_footer,
+                )
+        Ads_code.objects.filter( code_tag = "dashboard_after_stats" ).update(  
+                    ads_code = dashboard_after_stats,
+                )
+        Ads_code.objects.filter( code_tag = "dashboard_before_referrals" ).update(  
+                    ads_code = dashboard_before_referrals,
+                )
+        Ads_code.objects.filter( code_tag = "settings_before_pass_reset" ).update(  
+                    ads_code = settings_before_pass_reset,
+                )
+        Ads_code.objects.filter( code_tag = "notifications_top" ).update(  
+                    ads_code = notifications_top,
+                )
+        Ads_code.objects.filter( code_tag = "notifications_before_pagination" ).update(  
+                    ads_code = notifications_before_pagination,
+                )
+        Ads_code.objects.filter( code_tag = "create_ads_before_create_new" ).update(  
+                    ads_code = create_ads_before_create_new,
                 )
         
         messages.success(request, "Updated Successfully.")
-        return redirect("manager_settings")
-
-    return render(request , "manager/settings.html")
-
-
-
-@staff_member_required(login_url='error500')
-def manager_update_energy(request):
-    if request.method == 'POST':
-        faucet_energy = request.POST.get('faucet_energy')
-        autofaucet_energy = request.POST.get('autofaucet_energy')
-        rps_energy = request.POST.get('rps_energy')
-
-        try:
-            faucet_energy = float(faucet_energy)
-            autofaucet_energy = float(autofaucet_energy)
-            rps_energy = float(rps_energy)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("manager_settings")
-        
-
-        Setting.objects.filter( setting_name = "faucet_energy_reward" ).update(  
-                    setting_value = faucet_energy,
-                )
-        Setting.objects.filter( setting_name = "autofaucet_energy_cost" ).update(  
-                    setting_value = autofaucet_energy,
-                )
-        Setting.objects.filter( setting_name = "rps_energy_cost" ).update(  
-                    setting_value = rps_energy,
-                )
-        
-        messages.success(request, "Updated Successfully.")
-        return redirect("manager_settings")
+        return redirect("manager_adcodes")
     
-    return render(request , "manager/settings.html")
-
-
-
-@staff_member_required(login_url='error500')
-def manager_update_timers(request):
-    if request.method == 'POST':
-        faucet_wait = request.POST.get('faucet_wait')
-        autofaucet_wait = request.POST.get('autofaucet_wait')
-        shortlink_timeout = request.POST.get('shortlink_timeout')
-
-        try:
-            faucet_wait = int(faucet_wait)
-            autofaucet_wait = int(autofaucet_wait)
-            shortlink_timeout = int(shortlink_timeout)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("manager_settings")
-        
-
-        Setting.objects.filter( setting_name = "faucet_wait" ).update(  
-                    setting_value = faucet_wait,
-                )
-        Setting.objects.filter( setting_name = "autofaucet_wait" ).update(  
-                    setting_value = autofaucet_wait,
-                )
-        Setting.objects.filter( setting_name = "shortlink_timeout" ).update(  
-                    setting_value = shortlink_timeout,
-                )
-        
-        messages.success(request, "Updated Successfully.")
-        return redirect("manager_settings")
-    
-    return render(request , "manager/settings.html")
-
+    return redirect("manager_adcodes")
 
 
 @staff_member_required(login_url='error500')
-def manager_update_exps(request):
+def manager_update_vertical_adcodes(request):
     if request.method == 'POST':
-        faucet_exp = request.POST.get('faucet_exp')
-        autofaucet_exp = request.POST.get('autofaucet_exp')
-        rps_exp = request.POST.get('rps_exp')
-        ptc_exp = request.POST.get('ptc_exp')
-        shortlinks_exp = request.POST.get('shortlinks_exp')
-        offerwall_exp = request.POST.get('offerwall_exp')
+        profile_left = request.POST.get('profile_left')
+        profile_right = request.POST.get('profile_right')
+        settings_left = request.POST.get('settings_left')
+        settings_right = request.POST.get('settings_right')
+        deposit_left = request.POST.get('deposit_left')
+        deposit_right = request.POST.get('deposit_right')
+        login_before_captcha = request.POST.get('login_before_captcha')
+        register_before_captcha = request.POST.get('register_before_captcha')
 
-        try:
-            faucet_exp = int(faucet_exp)
-            autofaucet_exp = int(autofaucet_exp)
-            rps_exp = int(rps_exp)
-            ptc_exp = int(ptc_exp)
-            shortlinks_exp = int(shortlinks_exp)
-            offerwall_exp = int(offerwall_exp)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("manager_settings")
-        
 
-        Setting.objects.filter( setting_name = "faucet_exp_reward" ).update(  
-                    setting_value = faucet_exp,
+
+        Ads_code.objects.filter( code_tag = "profile_left" ).update(  
+                    ads_code = profile_left,
                 )
-        Setting.objects.filter( setting_name = "autofaucet_exp_reward" ).update(  
-                    setting_value = autofaucet_exp,
+        Ads_code.objects.filter( code_tag = "profile_right" ).update(  
+                    ads_code = profile_right,
                 )
-        Setting.objects.filter( setting_name = "rps_exp_reward" ).update(  
-                    setting_value = rps_exp,
+        Ads_code.objects.filter( code_tag = "settings_left" ).update(  
+                    ads_code = settings_left,
                 )
-        Setting.objects.filter( setting_name = "ptc_exp_reward" ).update(  
-                    setting_value = ptc_exp,
+        Ads_code.objects.filter( code_tag = "settings_right" ).update(  
+                    ads_code = settings_right,
                 )
-        Setting.objects.filter( setting_name = "shortlinks_exp_reward" ).update(  
-                    setting_value = shortlinks_exp,
+        Ads_code.objects.filter( code_tag = "deposit_left" ).update(  
+                    ads_code = deposit_left,
                 )
-        Setting.objects.filter( setting_name = "offerwall_exp_reward" ).update(  
-                    setting_value = offerwall_exp,
+        Ads_code.objects.filter( code_tag = "deposit_right" ).update(  
+                    ads_code = deposit_right,
+                )
+        Ads_code.objects.filter( code_tag = "login_before_captcha" ).update(  
+                    ads_code = login_before_captcha,
+                )
+        Ads_code.objects.filter( code_tag = "register_before_captcha" ).update(  
+                    ads_code = register_before_captcha,
                 )
         
         messages.success(request, "Updated Successfully.")
-        return redirect("manager_settings")
+        return redirect("manager_adcodes")
     
-    return render(request , "manager/settings.html")
-
-
-
-@staff_member_required(login_url='error500')
-def manager_update_website_settings(request):
-    if request.method == 'POST':
-        instant_withdraw_checkbox = request.POST.get('instant_withdraw_checkbox')
-        minimum_withdraw_amount = request.POST.get('minimum_withdraw_amount')
-        max_withdraws_per_day = request.POST.get('max_withdraws_per_day')
-        referral_commission = request.POST.get('referral_commission')
-        max_faucet_claims_per_day = request.POST.get('max_faucet_claims_per_day')
-
-        checkbox_value = instant_withdraw_checkbox == "on"
-
-        try:
-            minimum_withdraw_amount = float(minimum_withdraw_amount)
-            max_withdraws_per_day = int(max_withdraws_per_day)
-            referral_commission = float(referral_commission)
-            max_faucet_claims_per_day = int(max_faucet_claims_per_day)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("manager_settings")
-        
-
-        Feature.objects.filter( feature_name = "instant withdraw" ).update(  
-                    is_on = checkbox_value,
-                )
-
-        Setting.objects.filter( setting_name = "minimum_withdraw_amount" ).update(  
-                    setting_value = minimum_withdraw_amount,
-                )
-        Setting.objects.filter( setting_name = "max_withdraws_per_day" ).update(  
-                    setting_value = max_withdraws_per_day,
-                )
-        Setting.objects.filter( setting_name = "referral_commission" ).update(  
-                    setting_value = referral_commission,
-                )
-        Setting.objects.filter( setting_name = "max_faucet_claims_per_day" ).update(  
-                    setting_value = max_faucet_claims_per_day,
-                )
-        
-        messages.success(request, "Updated Successfully.")
-        return redirect("manager_settings")
+    return redirect("manager_adcodes")
     
-    return render(request , "manager/settings.html")
 
-
-
-@staff_member_required(login_url='error500')
-def manager_update_website_details(request):
-    if request.method == 'POST':
-        website_name = request.POST.get('website_name')
-        website_description = request.POST.get('website_description')
-        website_domain = request.POST.get('website_domain')
-
-        Setting.objects.filter( setting_name = "website_name" ).update(  
-                    setting_value = website_name,
-                )
-        Setting.objects.filter( setting_name = "website_description" ).update(  
-                    setting_value = website_description,
-                )
-        Site.objects.filter( id = 1 ).update(  
-                    domain = website_domain,
-                )
-        
-        messages.success(request, "Updated Successfully.")
-        return redirect("manager_settings")
-    
-    return render(request , "manager/settings.html")
 

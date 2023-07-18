@@ -14,6 +14,15 @@ def deposit(request):
     get_user_balance = profile.balance
     get_user_advertiser_balance = profile.advertiser_balance
 
+        # Getting Ad-Codes
+    deposit_left_setting = Ads_code.objects.get( code_tag = "deposit_left" )
+    deposit_right_setting = Ads_code.objects.get( code_tag = "deposit_right" )
+
+                
+        # Ads-Codes 
+    deposit_left = deposit_left_setting.ads_code
+    deposit_right = deposit_right_setting.ads_code
+
 
     # Converting data in Million, Kilo
     balance = convert_userdata_in_MK(get_user_balance)
@@ -25,6 +34,8 @@ def deposit(request):
     context = { 
                 'balance' : balance,
                 'advertiser_balance' : advertiser_balance,
+                'deposit_left' : deposit_left,
+                'deposit_right' : deposit_right,
                }
 
     if request.method == 'POST':

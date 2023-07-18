@@ -13,7 +13,7 @@
 {% block content %}
 
 <!-- Check the status of the page -->
-{% if rps_status %}
+{% if feature_rps %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -39,38 +39,41 @@
     </li>
 </ul>
 
-
+<div class="ads-codes">{{ feature_rps.top_ads }}</div>
 
 <!-- Rock Paper Scissors Container -->
 <div class="rps_body">
+    <div class="ads-codes">{{ feature_rps.left_ads }}</div>
     <div class="rps_container">
         <div class="result_field">
-        <div class="result_images">
-            <span class="user_result">
-            <img src="/static/img/rps/rock.png" alt="" />
-            </span>
-            <span class="cpu_result">
-            <img src="/static/img/rps/rock.png" alt="" />
-            </span>
-        </div>
-        <div class="result">Let's Play!!</div>
+            <div class="result_images">
+                <span class="user_result">
+                <img src="/static/img/rps/rock.png" alt="" />
+                </span>
+                <span class="cpu_result">
+                <img src="/static/img/rps/rock.png" alt="" />
+                </span>
+            </div>
+            <div class="result">Let's Play!!</div>
         </div>
 
         <div class="option_images">
-        <span class="option_image">
-            <img src="/static/img/rps/rock.png" alt="" />
-            <p>Rock</p>
-        </span>
-        <span class="option_image">
-            <img src="/static/img/rps/paper.png" alt="" />
-            <p>Paper</p>
-        </span>
-        <span class="option_image">
-            <img src="/static/img/rps/scissors.png" alt="" />
-            <p>Scissors</p>
-        </span>
+            <span class="option_image">
+                <img src="/static/img/rps/rock.png" alt="" />
+                <p>Rock</p>
+            </span>
+            <span class="option_image">
+                <img src="/static/img/rps/paper.png" alt="" />
+                <p>Paper</p>
+            </span>
+            <span class="option_image">
+                <img src="/static/img/rps/scissors.png" alt="" />
+                <p>Scissors</p>
+            </span>
         </div>
+        <div class="ads-codes">{{ feature_rps.bottom_ads }}</div>
     </div>
+    <div class="ads-codes">{{ feature_rps.right_ads }}</div>
 </div>
 
 <!-- POST Form --> 

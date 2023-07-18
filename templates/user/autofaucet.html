@@ -18,7 +18,7 @@
 
 
 <!-- Check the status of the page -->
-{% if autofaucet_status %}
+{% if feature_autofaucet.is_on %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -52,10 +52,12 @@
     </li>
 </ul>
 
+<div class="ads-codes">{{ feature_autofaucet.top_ads }}</div>
+
 
 <div class="autofaucet-container">
 
-    <div class="autofaucet_left_ad"></div>
+    <div class="ads-codes">{{ feature_autofaucet.left_ads }}</div>
 
     <div class="progressbar-container">
         <div class="circular-progress">
@@ -66,6 +68,7 @@
             {% csrf_token %}
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
             <div class="claim__div" id="claim-button-div">
+                <div class="ads-codes">{{ feature_autofaucet.bottom_ads }}</div>
                 <div class="captcha_field">
                     {{ captcha.captcha }}
                 </div>
@@ -76,7 +79,7 @@
         </form>
     </div>
 
-    <div class="autofaucet_right_ad"></div>
+    <div class="ads-codes">{{ feature_autofaucet.left_ads }}</div>
 
 </div>
 {% else %}

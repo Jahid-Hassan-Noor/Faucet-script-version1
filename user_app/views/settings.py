@@ -13,6 +13,25 @@ def settings(request):
     profile = Profile.objects.get(user = request.user)
     user_username = profile.user
 
+    
+        # Getting Ad-Codes
+    settings_left_setting = Ads_code.objects.get( code_tag = "settings_left" )
+    settings_right_setting = Ads_code.objects.get( code_tag = "settings_right" )
+    settings_before_pass_reset_setting = Ads_code.objects.get( code_tag = "settings_before_pass_reset" )
+
+                
+        # Ads-Codes 
+    settings_left = settings_left_setting.ads_code
+    settings_right = settings_right_setting.ads_code
+    settings_before_pass_reset = settings_before_pass_reset_setting.ads_code
+
+        # Sending user data by context  
+    context = { 
+                'settings_left' : settings_left,
+                'settings_right' : settings_right,
+                'settings_before_pass_reset' : settings_before_pass_reset,
+               }
+
     if request.method == 'POST':
         first_name = request.POST.get('fname')
         last_name = request.POST.get('lname')
@@ -25,4 +44,4 @@ def settings(request):
         messages.success(request, "Account Updated Successfully.")
         return HttpResponseRedirect(request.path_info)
 
-    return render(request , "user/settings.html")
+    return render(request , "user/settings.html",  context)

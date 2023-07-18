@@ -164,7 +164,7 @@ def manager_update_rewards(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
 
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")
 
 
 
@@ -197,7 +197,7 @@ def manager_update_energy(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
     
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")
 
 
 
@@ -230,7 +230,7 @@ def manager_update_timers(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
     
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")
 
 
 
@@ -278,7 +278,7 @@ def manager_update_exps(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
     
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")
 
 
 
@@ -323,7 +323,7 @@ def manager_update_website_settings(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
     
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")
 
 
 
@@ -347,7 +347,7 @@ def manager_update_website_details(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
     
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")
 
 
 
@@ -367,4 +367,4 @@ def manager_update_apis(request):
         messages.success(request, "Updated Successfully.")
         return redirect("manager_settings")
     
-    return render(request , "manager/settings.html")
+    return redirect("manager_settings")

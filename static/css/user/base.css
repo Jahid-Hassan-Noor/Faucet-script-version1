@@ -400,6 +400,13 @@ nav .profile .profile-link a:hover {
 /* NAVBAR */
 
 /* MAIN */
+
+.ads-codes {
+  display: flex;
+  justify-content: center;
+}
+
+
 #content main {
   width: 100%;
   padding: 36px 24px 0;

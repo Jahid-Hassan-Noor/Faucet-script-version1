@@ -13,7 +13,7 @@
 {% include 'includes/beautyToast.html' %}
 
 <div class="update_information_container">
-  <div class="settings_left_ads"></div>
+  <div class="ads-codes">{{ settings_left }}</div>
   <div class="update_information_items">
     <!-- Name Update Form -->
     <form class="form_container" method="post">
@@ -46,12 +46,13 @@
       <span>Or</span>
       <hr class="line" />
     </div>
+    <div class="ads-codes">{{ settings_before_pass_reset }}</div>
     <a href="{% url 'password_reset' %}" class="change_pass">
       <i class="bx bxs-lock"></i>
       <span>Change Password</span>
     </a>
   </div>
-  <div class="settings_right_ads"></div>
+  <div class="ads-codes">{{ settings_right }}</div>
 </div>
 
 {% endblock content %}

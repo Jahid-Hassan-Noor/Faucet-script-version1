@@ -13,8 +13,19 @@ def notifications(request):
     paginator = Paginator(all_notifications, 15)
     page_number = request.GET.get('page')
     notifications = paginator.get_page(page_number)
+
+        # Getting Ad-Codes
+    notifications_top_setting = Ads_code.objects.get( code_tag = "notifications_top" )
+    notifications_before_pagination_setting = Ads_code.objects.get( code_tag = "notifications_before_pagination" )
+     
+        # Ads-Codes 
+    notifications_top = notifications_top_setting.ads_code
+    notifications_before_pagination = notifications_before_pagination_setting.ads_code
+
     context = { 
             'notifications': notifications,
+            'notifications_top': notifications_top,
+            'notifications_before_pagination': notifications_before_pagination,
             }
 
     return render(request , "user/notifications.html", context)

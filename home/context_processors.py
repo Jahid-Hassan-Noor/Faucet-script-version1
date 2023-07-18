@@ -39,6 +39,10 @@ def website_details(request):
     website_description_setting = Setting.objects.get( setting_name = "website_description" )
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
     website_total_withdrawals_setting = Setting.objects.get( setting_name = "website_total_withdrawals" )
+    # Getting Ad-codes 
+    website_top_ad_setting = Ads_code.objects.get( code_tag = "website_top" )
+    website_footer_ad_setting = Ads_code.objects.get( code_tag = "website_footer" )
+
 
     # Converting Settings Value 
     website_name = website_name_setting.setting_value
@@ -46,6 +50,9 @@ def website_details(request):
     website_total_users = convert_userdata_in_MK(total_users)
     website_total_coins_claimed = convert_userdata_in_MK(float(website_total_coins_claimed_setting.setting_value))
     website_total_withdrawals = convert_userdata_in_MK(int(website_total_withdrawals_setting.setting_value))
+    # Converting SAd-codes Value 
+    website_top_ad = website_top_ad_setting.ads_code
+    website_footer_ad = website_footer_ad_setting.ads_code
 
     return { 
             'website_name' : website_name,
@@ -56,4 +63,7 @@ def website_details(request):
             'website_total_withdrawals': website_total_withdrawals,
             'notifications_count': notifications,
             'manager_notifications_count': manager_notifications,
+            'website_top_ad': website_top_ad,
+            'website_footer_ad': website_footer_ad,
+        
         }

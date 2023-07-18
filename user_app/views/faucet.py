@@ -30,7 +30,7 @@ def faucet(request):
     
 
     # Getting Settings 
-    faucet_status = Feature.objects.get( feature_name = "faucet" )
+    feature_faucet = Feature.objects.get( feature_name = "faucet" )
     faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
     faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
     faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
@@ -53,7 +53,7 @@ def faucet(request):
     claims_left = max_faucet_claims_per_day - claims_today
  
     context = { 
-                'faucet_status' : faucet_status,
+                'feature_faucet' : feature_faucet,
                 'faucet_wait': faucet_wait,
                 'faucet_coin' : faucet_coin,
                 'faucet_coin_with_commission' : faucet_coin_with_commission,

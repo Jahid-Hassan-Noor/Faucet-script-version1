@@ -29,7 +29,7 @@ def autofaucet(request):
     
 
     # Getting Settings 
-    autofaucet_status = Feature.objects.get( feature_name = "autofaucet" )
+    feature_autofaucet = Feature.objects.get( feature_name = "autofaucet" )
     autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
     autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
     autofaucet_exp_setting = Setting.objects.get( setting_name = "autofaucet_exp_reward" )
@@ -46,7 +46,7 @@ def autofaucet(request):
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
     context = { 
-                'autofaucet_status': autofaucet_status,
+                'feature_autofaucet': feature_autofaucet,
                 'autofaucet_wait': autofaucet_wait,
                 'autofaucet_coin' : autofaucet_coin,
                 'level_bonus' :level_bonus,

@@ -110,7 +110,7 @@ class Available_country(models.Model):
 
 class Ads_code(models.Model):
     code_tag = models.CharField(max_length=100 , null=True , blank=True)
-    Ads_code = models.TextField( null=True , blank=True, default= "Paste your Ads Code here..." )
+    ads_code = models.TextField( null=True , blank=True, default= "Paste your Ads Code here..." )
 
     def __str__(self):
         return self.code_tag

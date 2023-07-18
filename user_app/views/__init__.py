@@ -9,7 +9,7 @@ from user_app.views.rps import rps
 from user_app.views.offerwall import offerwall
 from user_app.views.ptc import *
 from user_app.views.createads import createads
-from user_app.views.manageads import manageads
+from user_app.views.manageads import *
 from user_app.views.profile import profile
 from user_app.views.deposit import deposit
 from user_app.views.history import history

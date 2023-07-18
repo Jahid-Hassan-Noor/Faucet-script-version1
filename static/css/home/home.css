@@ -1146,3 +1146,10 @@ tbody tr.hide td p {
   }
 
 }
+
+
+
+.ads-codes {
+  display: flex;
+  justify-content: center;
+}

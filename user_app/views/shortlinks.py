@@ -20,7 +20,7 @@ def shortlinks(request):
     user_uid = profile.uid
 
     # Getting Settings 
-    shortlinks_status = Feature.objects.get( feature_name = "shortlinks" )
+    feature_shortlinks = Feature.objects.get( feature_name = "shortlinks" )
     available_shortlinks = Shortlink.objects.all()
     shortlink_timeout_setting = Setting.objects.get( setting_name = "shortlink_timeout" )
 
@@ -45,7 +45,7 @@ def shortlinks(request):
     print(claimed_shortlinks)
     print(shortlink_uid_list)
     context = { 
-                'shortlinks_status' : shortlinks_status,
+                'feature_shortlinks' : feature_shortlinks,
                 'shortlink_timeout' : shortlink_timeout,
                 'shortlinks_left' : shortlinks_left,
                 'available_shortlinks' : available_shortlinks,
@@ -124,9 +124,11 @@ def shortlink_end_page(request, current_shortlink_secrete_token):
     
     currently_claiming_shortlink = user.currently_claiming_shortlink
     shortlink_timeout = user.shortlink_timeout
+    feature_shortlinks = Feature.objects.get( feature_name = "shortlinks" )
 
     context = { 
         'currently_claiming_shortlink' : currently_claiming_shortlink,
+        'feature_shortlinks' : feature_shortlinks,
     }
 
     

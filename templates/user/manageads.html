@@ -9,11 +9,81 @@
 
 {% endblock stylesheets %}
 {% block manageads_active %}active{% endblock manageads_active %}
-{% block page_name %}{% endblock page_name %}
+{% block page_name %}Manage Ads{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
+<!-- Check the status of the page -->
+{% if manageads_status %}
+
+<!-- manageads Approved Ads Container -->
+<h1 class="manageads_header">All Approved Ads</h1>
+<div class="manageads_body">
+    {% if approved_ads %}
+    {% for p in approved_ads %}
+    <div class="manageads_container">
+        
+      <div class="manageads_option">
+          <span class="manageads_header"> {{ p.ptc_title }} </span>
+          <h4 class="manageads_link">{{ p.ptc_link }}</h4>
+          <p class="manageads_description"> {{ p.ptc_description }} </p>
+          <div class="manageads_data">
+    
+              <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
+              <p class="total_views"> {{ p.total_views }} </p>
+              <p class="views_left"> {{ p.ptc_views_left }} </p>
+    
+          </div>
+          <a href="{% url 'delete_ptc_ads' p.uid %}" class="section_buttons">
+            <div class="manageads_head">
+                Delete
+            </div>
+        </a>
+      </div>
+      
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+<div class="ads-codes">{{ create_ads_before_create_new }}</div>
+
+<!-- manageads Pending Ads Container -->
+<h1 class="manageads_header">All Pending Ads</h1>
+<div class="manageads_body">
+    {% if pending_ads %}
+    {% for p in pending_ads %}
+    <div class="manageads_container">
+        
+      <div class="manageads_option">
+          <span class="manageads_header"> {{ p.ptc_title }} </span>
+          <h4 class="manageads_link">{{ p.ptc_link }}</h4>
+          <p class="manageads_description"> {{ p.ptc_description }} </p>
+          <div class="manageads_data">
+    
+              <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
+              <p class="total_views"> {{ p.total_views }} </p>
+    
+          </div>
+          <a href="{% url 'delete_ptc_ads' p.uid %}" class="section_buttons">
+            <div class="manageads_head">
+                Delete
+            </div>
+        </a>
+      </div>
+      
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+
+
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 
 
 {% endblock content %}

@@ -27,8 +27,14 @@ def profile(request):
         total_exp_required = 1
         exp_required_for_next_level = 0
         level_message = "You have reached the maximum level."
-
-    # print(total_exp_required)
+    
+        # Getting Ad-Codes
+    profile_left_setting = Ads_code.objects.get( code_tag = "profile_left" )
+    profile_right_setting = Ads_code.objects.get( code_tag = "profile_right" )
+          
+        # Ads-Codes 
+    profile_left = profile_left_setting.ads_code
+    profile_right = profile_right_setting.ads_code
 
     progress_percent = int((exp/total_exp_required) * 100)
     progress_percent = min(progress_percent, 100)
@@ -39,6 +45,8 @@ def profile(request):
         "level_message" : level_message,
         "progress_percent" : progress_percent,
         "level_up_button" : level_up_button,
+        "profile_left" : profile_left,
+        "profile_right" : profile_right,
     }
 
     if request.method == 'POST':

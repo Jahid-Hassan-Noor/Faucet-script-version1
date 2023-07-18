@@ -11,16 +11,21 @@ from user_app.views.views_common_functions import *
 @login_required(login_url='login')
 def createads(request):
 
-    createads_status_setting = Feature.objects.get( feature_name = "ptc" )
+    createads_status= Feature.objects.get( feature_name = "ptc" )
 
     createads_options = Ptc_option.objects.all()
 
-    # Converting Settings Value 
-    createads_status = str(createads_status_setting.is_on)
+        # Getting Ad-Codes
+    create_ads_before_create_new_setting = Ads_code.objects.get( code_tag = "create_ads_before_create_new" )
+     
+        # Ads-Codes 
+    create_ads_before_create_new = create_ads_before_create_new_setting.ads_code
+
 
     context = {
         "createads_status": createads_status,
         "createads_options": createads_options,
+        "create_ads_before_create_new": create_ads_before_create_new,
     }
 
     if request.method == 'POST':

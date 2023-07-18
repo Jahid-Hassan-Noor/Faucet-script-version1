@@ -21,6 +21,17 @@ def dashboard(request):
     get_user_referral_rewards = profile.referral_rewards
     website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
+    
+        # Getting Ad-Codes
+    dashboard_after_stats_setting = Ads_code.objects.get( code_tag = "dashboard_after_stats" )
+    dashboard_before_referrals_setting = Ads_code.objects.get( code_tag = "dashboard_before_referrals" )
+
+                
+        # Ads-Codes 
+    dashboard_after_stats = dashboard_after_stats_setting.ads_code
+    dashboard_before_referrals = dashboard_before_referrals_setting.ads_code
+
+
     website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
     updated_website_total_coins_claimed = website_total_coins_claimed + get_user_referral_rewards
     updated_total_coins = str(updated_website_total_coins_claimed)
@@ -41,6 +52,8 @@ def dashboard(request):
                 'advertiser_balance' : advertiser_balance,
                 'energy' : energy,
                 'referral_rewards' : referral_rewards,
+                'dashboard_after_stats' : dashboard_after_stats,
+                'dashboard_before_referrals' : dashboard_before_referrals,
                }
     
     if request.method == 'POST':

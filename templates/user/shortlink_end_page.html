@@ -14,6 +14,7 @@
     <script src="/static/vendor/JQuery/JQuery.min.js"></script>
     {% include 'includes/sweetalert.html' %}
     <div class="shortlink_end_page_container">
+        <div class="ads-codes">{{ feature_shortlinks.left_ads }}</div>
         <div class="shortlink_ads_container">
             <div class="shortlink_header">shortlink Ads</div>
                 <form method="post" class="claim__shortlink" id="shortlink-claim-form">
@@ -26,6 +27,7 @@
                     <a href='{% url "dashboard" %}' class="dashboard_btn" id="go-dashboard">Go Dashboard</a>
                 </form>
         </div>
+        <div class="ads-codes">{{ feature_shortlinks.right_ads }}</div>
     </div>
     <script src="/static/js/user/shortlink_end_page.js"></script>
     <script type="text/javascript">

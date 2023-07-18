@@ -33,16 +33,96 @@
 </div>
 
 
-<!-- Update Website Details form -->
-<form method="post" class="feature_form" action="{% url 'manager_adcodes' %}">
+<!-- Update Horizontal Ad-Codes form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_horizontal_adcodes' %}">
     {% csrf_token %}
   <div class="form__status-check">
-    <span class="checkbox_text">Update Ad-Codes</span>
+    <span class="checkbox_text">Update Horizontal Ad-Codes</span>
   </div>
   <div class="input_fields">
     <div class="form_textarea">
       <label>Home Before Statistics</label>
-      <textarea required rows="6"  type="text"  placeholder="Website Description"  class="input01" name="Website_description">{{ website_description }}</textarea>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="home_before_stats">{{ home_before_stats }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Home Before Payment Proofs</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="home_before_payment_proofs">{{ home_before_payment_proofs }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Website Top</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="website_top">{{ website_top }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Website Footer</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="website_footer">{{ website_footer }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Dashboard After Stats</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="dashboard_after_stats">{{ dashboard_after_stats }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Dashboard Before Referrals</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="dashboard_before_referrals">{{ dashboard_before_referrals }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Settings Before Pass Reset</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="settings_before_pass_reset">{{ settings_before_pass_reset }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Notifications Top</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="notifications_top">{{ notifications_top }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Notifications Before Pagination</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="notifications_before_pagination">{{ notifications_before_pagination }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Create-Ads Before Create New</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="create_ads_before_create_new">{{ create_ads_before_create_new }}</textarea>
+    </div>
+  </div>
+  <button type="submit">Update</button>
+</form>
+
+
+<!-- Update Vertical Ad-Codes form -->
+<form method="post" class="feature_form" action="{% url 'manager_update_vertical_adcodes' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Update Vertical Ad-Codes</span>
+  </div>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Profile Left</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="profile_left">{{ profile_left }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Profile Right</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="profile_right">{{ profile_right }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Settings Left</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="settings_left">{{ settings_left }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Settings Right</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="settings_right">{{ settings_right }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Deposit Left</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="deposit_left">{{ deposit_left }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Deposit Right</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="deposit_right">{{ deposit_right }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Login Before Captcha</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="login_before_captcha">{{ login_before_captcha }}</textarea>
+    </div>
+    <div class="form_textarea">
+      <label>Register Before Captcha</label>
+      <textarea required rows="6"  type="text"  placeholder="Paste Your Ads-Codes Here."  class="input01" name="register_before_captcha">{{ register_before_captcha }}</textarea>
     </div>
   </div>
   <button type="submit">Update</button>

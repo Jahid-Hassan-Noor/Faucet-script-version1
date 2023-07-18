@@ -19,6 +19,7 @@
     <div class="notifications_head">
         <h3>Notifications</h3>
     </div>
+    <div class="ads-codes">{{ notifications_top }}</div>
     {% if notifications %}
     {% for n in notifications %}
     <a href="{% url 'view_notification' n.uid %}" class="notification_link">
@@ -39,6 +40,9 @@
     </a>
     {% endfor %}
     {% endif %}
+
+    <div class="ads-codes">{{ notifications_before_pagination }}</div>
+
     <!-- Pagination -->
     <div class="pagination">
         <div class="pagination_label">Page: {{ notifications.number }}/{{ notifications.paginator.num_pages }} </div>

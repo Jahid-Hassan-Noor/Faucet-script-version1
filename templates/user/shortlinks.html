@@ -15,7 +15,7 @@
 {% include 'includes/sweetalert.html' %}
 
 <!-- Check the status of the page -->
-{% if shortlinks_status %}
+{% if feature_shortlinks.is_on %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
@@ -43,6 +43,7 @@
     </li>
 </ul>
 
+<div class="ads-codes">{{ feature_shortlinks.top_ads }}</div>
 
 <!-- shortlinks Claim Container -->
 

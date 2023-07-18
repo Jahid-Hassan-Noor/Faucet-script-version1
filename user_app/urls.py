@@ -17,6 +17,7 @@ urlpatterns = [
     path('ptc_claim_page', ptc_claim_page , name='ptc_claim_page'),
     path('createads', createads , name='createads'),
     path('manageads', manageads , name='manageads'),
+    path('delete_ptc_ads/<uid>/', delete_ptc_ads , name='delete_ptc_ads'),
     path('profile', profile , name='profile'),
     path('deposit', deposit , name='deposit'),
     path('settings', settings , name='settings'),
