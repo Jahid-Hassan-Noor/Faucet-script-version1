@@ -8,7 +8,7 @@
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
     <!-- Base CSS -->
-    <link rel="stylesheet" href="/static/css/user/shortlink_ads_page.css">
+    <link rel="stylesheet" href="/static/css/user/shortlink_end_page.css">
 </head>
 <body>
     <script src="/static/vendor/JQuery/JQuery.min.js"></script>
@@ -21,8 +21,6 @@
                     {% csrf_token %}
                     <span class="hide__display" id="shortlink-wait">{{ updated_shortlink_wait }}</span>
                     <input type="text" class="hide__display" name="current-time" id="current-time" value="">
-                    <input type="text" class="hide__display" name="user-uid" id="user-uid" value="{{ user_uid }}">
-                    <input type="text" class="hide__display" name="shortlink-uid" id="shortlink-uid" value="{{ shortlink_uid }}">
                     <button disabled type="submit" id="claim-button">Collect</button>
                     <a href='{% url "dashboard" %}' class="dashboard_btn" id="go-dashboard">Go Dashboard</a>
                 </form>
@@ -36,12 +34,10 @@
         e.preventDefault();
         $.ajax({
             type:'POST',
-            url:'{% url "shortlink_end_page" %}',
+            url:'{% url "shortlink_end_page" request.user.profile.current_shortlink_secrete_token %}',
             data:
             {
                 current_time:$("#current-time").val(),
-                shortlink_uid:$("#shortlink-uid").val(),
-                user_uid:$("#user-uid").val(),
                 csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
             },
                 success: function(message){

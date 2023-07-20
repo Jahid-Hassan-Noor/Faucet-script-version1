@@ -169,16 +169,16 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
             newuser.set_password(pass1)
             newuser.save()
 
-            update_user_details = Profile( 
-               ip_address = ip_address,
-               country = country,
+            created_user = User.objects.get(username = username)
+            Profile.objects.filter( user = created_user ).update(  
+                ip_address = ip_address,
+                country = country,
             )
-            update_user_details.save()
 
             country_check = Available_country.objects.filter( name = country )
-            
+
             if not country_check.exists():
-            
+                
                 new_country = Available_country( 
                 name = country,
                 )
@@ -205,7 +205,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
 
 
 def login(request):
-    # sourcery skip: assign-if-exp, extract-duplicate-method, extract-method, hoist-similar-statement-from-if, hoist-statement-from-if, last-if-guard, remove-unnecessary-else, swap-if-else-branches, use-named-expression
+
     captcha_field = CaptchaVerify()
     login_before_captcha_setting = Ads_code.objects.get( code_tag = "login_before_captcha" )
     login_before_captcha = login_before_captcha_setting.ads_code
@@ -214,30 +214,30 @@ def login(request):
                 'captcha' : captcha_field,
                 'login_before_captcha' : login_before_captcha,
                }
-     
+
     if request.user.is_authenticated:
         if request.user.is_staff:
             return redirect('manager_dashboard')
         else:
             return redirect('dashboard')
-        
+
     elif request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
         captcha = CaptchaVerify(request.POST)
-        
+
         if not captcha.is_valid():
             messages.error(request, "Captcha Failed.")
             return HttpResponseRedirect(request.path_info)
 
         log_user = User.objects.filter(username = username)
-        
+
         # Check for errorneous inputs
 
         if not log_user.exists():
             messages.error(request, "Account not Found.")
             return HttpResponseRedirect(request.path_info)
-        
+
         if not log_user[0].profile.is_email_verified:
             messages.warning(request, "Your account is not verified.")
             return HttpResponseRedirect(request.path_info)
@@ -258,7 +258,7 @@ def login(request):
         else:
             messages.error(request, "Invalid Credentials, Please try again.")
             return HttpResponseRedirect(request.path_info)
-        
+
     else:
         return render(request , "home/login.html", context)
     

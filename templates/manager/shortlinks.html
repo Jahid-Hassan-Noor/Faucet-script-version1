@@ -4,6 +4,7 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link rel="stylesheet" href="/static/css/manager/manageads.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 {% endblock stylesheets %} 
@@ -81,6 +82,103 @@
   </div>
     <button type="submit">Update</button>
 </form>
+
+<!-- shortlinks_list -->
+<div class="shortlinks_list">
+  <!-- Shortlinks -->
+  <div class="list_element_container">
+      <div class="shortlinks_list_head">
+        <h3>All Shortlinks</h3>
+      </div>
+      {% if all_shortlinks %}
+      {% for i in all_shortlinks %}
+      
+      <div class="list_element">
+          <h2>{{i.shortlink_name}} </h2>
+          <h5>{{i.shortlink_api}} </h5>
+          <span> {{i.shortlink_website_with_api_link}} </span>
+          <h2> {{i.coin_reward}} Coins</h2>
+          <h2> {{i.energy_reward}} Energy </h2>
+          <a href="{% url 'manager_delete_shortlink' i.uid %}" class="section_buttons">
+              <div class="shortlinks_list_head">
+                  Delete
+              </div>
+          </a>
+      </div>
+      {% endfor %}
+      {% endif %}
+  </div>
+  <!-- Pagination -->
+  <div class="pagination">
+      <div class="pagination_label">Page: {{ all_shortlinks.number }}/{{ all_shortlinks.paginator.num_pages }} </div>
+      <div class="pagination_container">
+          {% if users.has_previous %}
+              <a href="?page=1">
+                  <button class="button">
+                      <i class='bx bx-chevrons-left'></i>
+                  </button>
+              </a>
+              <a href="?page={{ users.previous_page_number }}">
+                  <button class="button">
+                      <i class='bx bx-chevron-left'></i>
+                  </button>
+              </a>
+              {% else %}
+              
+              <a href="#">
+                  <button class="button" disabled>
+                      <i class='bx bx-chevrons-left'></i>
+                  </button>
+              </a>
+      
+              <a href="#">
+                  <button class="button" disabled>
+                      <i class='bx bx-chevron-left'></i>
+                  </button>
+              </a>
+              
+              {% endif %}
+      
+              {% for num_page in all_shortlinks.paginator.page_range %}
+                  {% if all_shortlinks.number == num_page %}
+                      <div class="links">
+                          <a href="#" class="link active"> {{ num_page }} </a>
+                      </div>
+                  {% endif %}
+              {% endfor %}
+      
+              {% if all_shortlinks.has_next %}
+              <a href="?page={{ users.next_page_number }}">
+                  <button class="button">
+                      <i class='bx bx-chevron-right'></i>
+                  </button>
+              </a>
+              
+              <a href="?page={{ users.paginator.num_pages }}">
+                  <button class="button">
+                      <i class='bx bx-chevrons-right'></i>
+                  </button>
+              </a>
+      
+              {% else %}
+              
+              <a href="#">
+              <button class="button" disabled>
+                  <i class='bx bx-chevron-right'></i>
+              </button>
+              </a>
+      
+              <a href="#">
+              <button class="button" disabled>
+                  <i class='bx bx-chevrons-right'></i>
+              </button>
+              </a>
+  
+          {% endif %}
+  
+      </div>
+  </div>
+</div>
 {% endblock content %}
 
 <!-- Specific JS goes HERE -->

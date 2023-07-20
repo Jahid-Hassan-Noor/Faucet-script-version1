@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.contrib.sites.shortcuts import get_current_site
+from django.contrib.sites.models import Site
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
 from user_app.views.views_common_functions import *
@@ -10,7 +10,7 @@ from user_app.views.views_common_functions import *
 @login_required(login_url='login')
 def dashboard(request):
     profile = Profile.objects.get(user = request.user)
-    current_site = get_current_site(request)
+    current_site = Site.objects.get_current()
 
     # Getting User data from database
     my_referrals = profile.get_referred_porfiles()

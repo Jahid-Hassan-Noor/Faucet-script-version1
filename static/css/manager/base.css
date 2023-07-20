@@ -125,8 +125,8 @@ body {
 }
 
 #sidebar .brand {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 500;
   height: 56px;
   display: flex;
   align-items: center;
@@ -415,7 +415,7 @@ nav .profile .profile-link a:hover {
   flex-wrap: wrap;
 }
 #content main .head-title .left span {
-  font-size: 36px;
+  font-size: 28px;
   font-weight: 600;
   margin-bottom: 10px;
   color: var(--dark);

@@ -5,7 +5,7 @@ from manager_app.views.withdrawals import *
 from manager_app.views.currencies import *
 from manager_app.views.faucet import manager_faucet
 from manager_app.views.autofaucet import manager_autofaucet
-from manager_app.views.shortlinks import manager_shortlinks
+from manager_app.views.shortlinks import *
 from manager_app.views.rps import manager_rps
 from manager_app.views.offerwall import manager_offerwall
 from manager_app.views.ptc import *

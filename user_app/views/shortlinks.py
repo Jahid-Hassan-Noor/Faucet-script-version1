@@ -5,7 +5,7 @@ from datetime import date
 import requests
 import uuid
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.http import JsonResponse, HttpResponseRedirect
 from home.models import *
 from manager_app.models import *
 from user_app.models import *
@@ -42,8 +42,6 @@ def shortlinks(request):
 
     shortlinks_left = len(available_shortlinks)
 
-    print(claimed_shortlinks)
-    print(shortlink_uid_list)
     context = { 
                 'feature_shortlinks' : feature_shortlinks,
                 'shortlink_timeout' : shortlink_timeout,
@@ -78,13 +76,11 @@ def shortlink_claim_page(request):
         api_token = shortlink.shortlink_api
         shortlink_website_with_api_link = shortlink.shortlink_website_with_api_link
         current_shortlink_secrete_token = str(uuid.uuid4())[:20]
-        # website_domain = Site.objects.get( id = 1 )
-        long_url = "try2link.com"
+        website_domain = Site.objects.get( id = 1 )
+        # long_url = "try2link.com"
         # website_domain = "https://try2link.com"
         # url_to_shorten = "https://try2link.com/"
-        # long_url = f"{website_domain}/user/shortlink_end_page/{current_shortlink_secrete_token}/"
-
-        print(f'{shortlink_website_with_api_link}')
+        long_url = f"{website_domain}/user/shortlink_end_page/{current_shortlink_secrete_token}/"
 
 
         response = requests.get(f"{shortlink_website_with_api_link}?api={api_token}&url={long_url}")
@@ -103,7 +99,6 @@ def shortlink_claim_page(request):
                 current_shortlink_secrete_token = current_shortlink_secrete_token,
                 currently_claiming_shortlink = shortlink_uid,
             )
-            messages.success(request, f"{shortened_url}")
             return render(request , "user/shortlink_claim_page.html", context)
         
         else:
@@ -113,9 +108,9 @@ def shortlink_claim_page(request):
     return redirect("error500")
 
 @login_required(login_url='login')
-def shortlink_end_page(request, current_shortlink_secrete_token):
+def shortlink_end_page(request, uid):
 
-    user = Profile.objects.get(current_shortlink_uid = current_shortlink_secrete_token)
+    user = Profile.objects.get(current_shortlink_secrete_token = uid)
 
     if user is None:
         messages.error(request, "Something went wrong. Please try again.")
@@ -134,11 +129,11 @@ def shortlink_end_page(request, current_shortlink_secrete_token):
     
     if request.method == 'POST':
         current_time = request.POST.get('current_time')
-        user_uid = request.POST.get('user_uid')
-        shortlink_uid_from_post = request.POST.get('shortlink_uid')
 
         # Getting user account access
-        profile = Profile.objects.get(uid = user_uid)
+        profile = Profile.objects.get(user = request.user)
+        shortlink_uid = profile.currently_claiming_shortlink
+        user_uid = profile.uid
         user_balance = profile.balance
         user_energy = profile.energy
         user_level = profile.level
@@ -153,10 +148,10 @@ def shortlink_end_page(request, current_shortlink_secrete_token):
         
 
         # Getting Settings 
-        current_shortlink = Shortlink.objects.get(uid = shortlink_uid_from_post)
+        current_shortlink = Shortlink.objects.get(uid = shortlink_uid)
         shortlink_coin = current_shortlink.coin_reward
         shortlink_energy = current_shortlink.energy_reward
-        shortlink_exp_setting = Setting.objects.get( setting_name = "shortlink_exp_reward" )
+        shortlink_exp_setting = Setting.objects.get( setting_name = "shortlinks_exp_reward" )
         referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
         website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
 
@@ -179,9 +174,8 @@ def shortlink_end_page(request, current_shortlink_secrete_token):
 
         if shortlink_timeout < update_last_shortlink_claim:
 
-            return_message = "Shortlink claim time-out."
-            icon_type = "error"
-            message_type = "Time-out"
+            messages.warning(request, "Claiming time-out.")
+            return redirect("shortlinks")
         else:
             # Updating User Account
             Profile.objects.filter( uid = user_uid ).update(  
@@ -200,7 +194,7 @@ def shortlink_end_page(request, current_shortlink_secrete_token):
             #Create the log
             create_shortlink_log = Shortlink_history( 
                 user_uid = user_uid,
-                shortlink_uid = shortlink_uid_from_post,
+                shortlink_uid = shortlink_uid,
             )
             create_shortlink_log.save()
 
@@ -212,6 +206,5 @@ def shortlink_end_page(request, current_shortlink_secrete_token):
             message_type = "Congratulaions..."
             icon_type = "success"
         return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})
-
 
     return render(request , "user/shortlink_end_page.html", context)

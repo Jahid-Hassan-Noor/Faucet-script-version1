@@ -3,14 +3,20 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from django.http import HttpResponseRedirect
 from manager_app.models import *
+from django.core.paginator import Paginator
 
 
 @staff_member_required(login_url='error500')
 def manager_shortlinks(request):
     feature_settings = Feature.objects.get( feature_name = "shortlinks" )
+    shortlinks = Shortlink.objects.all().order_by('shortlink_name')
+    paginator = Paginator(shortlinks, 15)
+    page_number = request.GET.get('page')
+    all_shortlinks = paginator.get_page(page_number)
 
     context = {
         "feature_settings": feature_settings,
+        "all_shortlinks": all_shortlinks,
     }
     if request.method == 'POST':
         feature_checkbox = request.POST.get('feature_checkbox')
@@ -70,6 +76,15 @@ def manager_create_shortlink(request):
 
         messages.success(request, "Created Successfully.")
         return redirect("manager_shortlinks")
+    return redirect("manager_shortlinks")
+
+
+@staff_member_required(login_url='error500')
+def manager_delete_shortlink(request, uid):
+
+    shortlink = Shortlink.objects.get(pk = uid)
+    shortlink.delete()
+    messages.success(request, "Deleted Successfully.")
     return redirect("manager_shortlinks")
 
 
