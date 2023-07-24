@@ -8,23 +8,23 @@ from home.forms import CaptchaVerify
 
 @login_required(login_url='login')
 def withdraw(request):
-    captcha_field = CaptchaVerify()
-    available_currencies = Available_currency.objects.all()
+    # captcha_field = CaptchaVerify()
+    available_currencies = Available_currency.objects.filter( is_active = True )
 
     context = {
         "available_currencies": available_currencies,
-        'captcha' : captcha_field,
+        # 'captcha' : captcha_field,
     }
 
     if request.method == 'POST':
         address = request.POST.get('address')
         amount = request.POST.get('amount')
         currency_code = request.POST.get('currency_code')
-        captcha = CaptchaVerify(request.POST)
+        # captcha = CaptchaVerify(request.POST)
         
-        if not captcha.is_valid():
-            messages.error(request, "Captcha Failed.")
-            return HttpResponseRedirect(request.path_info)
+        # if not captcha.is_valid():
+        #     messages.error(request, "Captcha Failed.")
+        #     return HttpResponseRedirect(request.path_info)
 
             # Getting user account access
         profile = Profile.objects.get(user = request.user)
@@ -39,7 +39,7 @@ def withdraw(request):
             return HttpResponseRedirect(request.path_info)
         
         if minimum_withdraw > float(amount):
-            messages.warning(request, f"Minimum withdraw amount is {minimum_withdraw} coins.")
+            messages.warning(request, f"Minimum withdraw amount is {minimum_withdraw} tokens.")
             return HttpResponseRedirect(request.path_info)
         
         if profile.is_account_banned:

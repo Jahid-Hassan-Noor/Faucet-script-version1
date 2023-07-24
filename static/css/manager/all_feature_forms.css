@@ -92,7 +92,7 @@ input[type="checkbox"] {
 .feature_form .form_textarea label {
   margin: 20px auto 5px 5px;
   color: var(--dark);
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 600;
   cursor: text;
   transition: 0.3s ease;

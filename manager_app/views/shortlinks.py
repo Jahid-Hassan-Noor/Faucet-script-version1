@@ -52,11 +52,11 @@ def manager_create_shortlink(request):
         shortlink_name = request.POST.get('shortlink_name')
         shortlink_website_with_api_link = request.POST.get('shortlink_website_with_api_link')
         shortlink_api = request.POST.get('shortlink_api')
-        coin_reward = request.POST.get('coin_reward')
+        token_reward = request.POST.get('token_reward')
         energy_reward = request.POST.get('energy_reward')
 
         try:
-            coin_reward = float(coin_reward)
+            token_reward = float(token_reward)
             energy_reward = float(energy_reward)
         except Exception:
             messages.warning(request, "Please enter a valid amount.")
@@ -67,7 +67,7 @@ def manager_create_shortlink(request):
             shortlink_name = shortlink_name,
             shortlink_website_with_api_link = shortlink_website_with_api_link,
             shortlink_api = shortlink_api,
-            coin_reward = coin_reward,
+            token_reward = token_reward,
             energy_reward = energy_reward,
             
         )

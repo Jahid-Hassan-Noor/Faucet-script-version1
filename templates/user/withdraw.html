@@ -13,17 +13,132 @@
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
-<!-- Form of Withdraw -->
-<form method="post" class="withdraw_form" action="{% url 'withdraw' %}">
+
+<h1 class="withdraw_header">Your Wallet</h1>
+
+
+<!-- Box of showing wallet Data -->
+<div class="wallets">
+  <div class="wallet_currency-details">
+    <div class="wallet_currency-img">
+        <img src="/static/img/currencies/ltc.png" alt="Currency">
+    </div>
+    <div class="wallet_currency-text">
+        <span class="user__username"> LTC </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+              <i class='bx bxs-coupon'></i>
+                <span> {{ request.user.profile.balance }} </span>
+            </div>
+        </div>
+        <div class="withdraw__button">
+            <a href="{% url 'settings' %}" class="button button__settings button--flex">
+              <i class='bx bx-download button__settings-icon'></i>
+              Withdraw
+            </a>
+        </div>
+    </div>
+  </div>
+  <div class="wallet_currency-details">
+    <div class="wallet_currency-img">
+        <img src="/static/img/currencies/ltc.png" alt="Currency">
+    </div>
+    <div class="wallet_currency-text">
+        <span class="user__username"> LTC </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+              <i class='bx bxs-coupon'></i>
+                <span> {{ request.user.profile.balance }} </span>
+            </div>
+        </div>
+        <div class="withdraw__button">
+            <a href="{% url 'settings' %}" class="button button__settings button--flex">
+              <i class='bx bx-download button__settings-icon'></i>
+              Withdraw
+            </a>
+        </div>
+    </div>
+  </div>
+  <div class="wallet_currency-details">
+    <div class="wallet_currency-img">
+        <img src="/static/img/currencies/ltc.png" alt="Currency">
+    </div>
+    <div class="wallet_currency-text">
+        <span class="user__username"> LTC </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+              <i class='bx bxs-coupon'></i>
+                <span> {{ request.user.profile.balance }} </span>
+            </div>
+        </div>
+        <div class="withdraw__button">
+            <a href="{% url 'settings' %}" class="button button__settings button--flex">
+              <i class='bx bx-download button__settings-icon'></i>
+              Withdraw
+            </a>
+        </div>
+    </div>
+  </div>
+  <div class="wallet_currency-details">
+    <div class="wallet_currency-img">
+        <img src="/static/img/currencies/ltc.png" alt="Currency">
+    </div>
+    <div class="wallet_currency-text">
+        <span class="user__username"> LTC </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+              <i class='bx bxs-coupon'></i>
+                <span> {{ request.user.profile.balance }} </span>
+            </div>
+        </div>
+        <div class="withdraw__button">
+            <a href="{% url 'settings' %}" class="button button__settings button--flex">
+              <i class='bx bx-download button__settings-icon'></i>
+              Withdraw
+            </a>
+        </div>
+    </div>
+  </div>
+  <div class="wallet_currency-details">
+    <div class="wallet_currency-img">
+        <img src="/static/img/currencies/ltc.png" alt="Currency">
+    </div>
+    <div class="wallet_currency-text">
+        <span class="user__username"> LTC </span>
+        <div class="information">
+            <!-- Box 1 -->
+            <div class="info-box">
+              <i class='bx bxs-coupon'></i>
+                <span> {{ request.user.profile.balance }} </span>
+            </div>
+        </div>
+        <div class="withdraw__button">
+            <a href="{% url 'settings' %}" class="button button__settings button--flex">
+              <i class='bx bx-download button__settings-icon'></i>
+              Withdraw
+            </a>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- <form method="post" class="withdraw_form" action="{% url 'withdraw' %}">
     {% csrf_token %}
 
   <div class="form__status-check">
-    <span class="checkbox_text">Withdraw</span>
+    <span class="checkbox_text">Note</span>
   </div>
 
-  <label>
-    <textarea required rows="3"  type="text"  placeholder="Paste your payment address here."  class="input01" name="address"></textarea>
-  </label>
 
   <div class="input_fields">
     <div class="select_withdraw_option">
@@ -49,7 +164,7 @@
     {{ captcha.captcha }}
   </div>
     <button type="submit">Withdraw</button>
-</form>
+</form> -->
 
 {% endblock content %}
 

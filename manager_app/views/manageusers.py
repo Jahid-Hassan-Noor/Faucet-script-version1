@@ -136,7 +136,7 @@ def manager_deposit_user_balance(request, uid):
         amount = request.POST.get('amount')
         user.balance = user.balance + int(amount)
         user.save()
-        return_message = f"{amount} coins deposited Successfully."
+        return_message = f"{amount} tokens deposited Successfully."
         icon_type = "success"
         message_type = "Successful"
         return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})

@@ -36,20 +36,20 @@
 <form method="post" class="feature_form" action="{% url 'manager_update_rewards' %}">
     {% csrf_token %}
     <div class="form__status-check">
-        <span class="checkbox_text">Update Coin Rewards</span>
+        <span class="checkbox_text">Update Token Rewards</span>
     </div>
   <div class="input_fields">
     <label>
-        <input required type="text" class="input" name="faucet_coin" value="{{ faucet_coin }}"/>
-        <span>Faucet Coin Reward</span>
+        <input required type="text" class="input" name="faucet_token" value="{{ faucet_token }}"/>
+        <span>Faucet Token Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="autofaucet_coin" value="{{ autofaucet_coin }}"/>
-        <span>Auto-Faucet Coin Reward</span>
+        <input required type="text" class="input" name="autofaucet_token" value="{{ autofaucet_token }}"/>
+        <span>Auto-Faucet Token Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="rps_coin" value="{{ rps_coin }}"/>
-        <span>RPS Coin Reward</span>
+        <input required type="text" class="input" name="rps_token" value="{{ rps_token }}"/>
+        <span>RPS Token Reward</span>
     </label>
   </div>
     <button type="submit">Update</button>
@@ -88,7 +88,7 @@
   <div class="input_fields">
     <label>
         <input required type="number" class="input" name="faucet_wait" value="{{ faucet_wait }}"/>
-        <span>Faucet Coin Timer</span>
+        <span>Faucet Timer</span>
     </label>
     <label>
         <input required type="number" class="input" name="autofaucet_wait" value="{{ autofaucet_wait }}"/>
@@ -151,6 +151,10 @@
     </div>
 
   <div class="input_fields">
+    <label>
+        <input required type="text" class="input" name="token_to_dollar" value="{{ token_to_dollar }}"/>
+        <span>1 Token = ? $</span>
+    </label>
     <label>
         <input required type="text" class="input" name="minimum_withdraw_amount" value="{{ minimum_withdraw_amount }}"/>
         <span>Minimum Wirhdraw Amount</span>

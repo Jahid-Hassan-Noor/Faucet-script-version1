@@ -1,4 +1,3 @@
-/* createads_option Container  */
 #content .createads_header {
   margin-top: 36px;
   color: var(--dark);
@@ -7,6 +6,7 @@
   text-align: center;
   padding: 5px;
 }
+/* createads_option Container  */
 #content .createads_options_body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -70,8 +70,8 @@
   font-weight: 300;
 }
 
-.createads_option_data .coin_cost:after {
-  content: "coins per view";
+.createads_option_data .token_cost:after {
+  content: "tokens per view";
   margin-left: 5px;
   font-size: 12px;
   font-weight: 300;

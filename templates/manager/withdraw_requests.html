@@ -36,7 +36,7 @@
     
     <div class="list_element">
         <a href="{% url 'manager_user_details' i.user_uid %}" class="user_link"><span> {{forloop.counter}}. {{i.username}} </span> </a>
-        <span class="block_reason"> {{i.amount}} coins </span>
+        <span class="block_reason"> {{i.amount}} tokens </span>
         <form method="post" action="{% url 'manager_confirm_payment' i.uid %}">
             {% csrf_token %}
             <button type="submit" class="ip_list_element__btn">Confirm</button>

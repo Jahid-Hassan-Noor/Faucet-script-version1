@@ -10,7 +10,7 @@ class Shortlink(core_model):
     shortlink_name = models.CharField(max_length=100 , default="Name the shortlink.")
     shortlink_website_with_api_link = models.CharField(max_length=100 , default="https://fc.lc/api?api={api_token}&url={long_url}")
     shortlink_api = models.CharField(max_length=150 , default="Shortlink API key.")
-    coin_reward = models.FloatField(default=10)
+    token_reward = models.FloatField(default=10)
     energy_reward = models.FloatField(default=10)
 
     def __str__(self):
@@ -20,7 +20,7 @@ class Ptc_option(core_model):
     option_name = models.CharField(max_length=100, unique=True,)
     your_commission = models.IntegerField(default=10)
     seconds_to_watch = models.IntegerField(default=0)
-    coin_cost = models.FloatField(default=0)
+    token_cost = models.FloatField(default=0)
     minimum_views = models.IntegerField(default=0)
 
     def __str__(self):
@@ -63,10 +63,11 @@ class Payment_request(core_model):
 
 
 class Available_currency(core_model):
+    is_active = models.BooleanField(default=True)
     title = models.CharField(max_length=100, default="bitcoin")
     currency_code = models.CharField(max_length=100, default="btc" )
     currency = models.CharField(max_length=100, default="BTC" )
-    satoshi_to_coin = models.IntegerField(default=0)
+    token_to_currency = models.IntegerField(default=0)
 
     def __str__(self):
         return self.title

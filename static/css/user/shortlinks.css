@@ -51,7 +51,7 @@
   border-radius: 5px;
 }
 
-.shortlinks__rewards .coin_reward:after {
+.shortlinks__rewards .token_reward:after {
   content: " Coins";
   margin-left: 5px;
   font-size: 15px;

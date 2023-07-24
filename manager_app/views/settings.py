@@ -12,9 +12,9 @@ def manager_settings(request):
 
                     # Getting Settings 
     # Coin Reward 
-    faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
-    autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
-    rps_coin_setting = Setting.objects.get( setting_name = "rps_coin_reward" )
+    faucet_token_setting = Setting.objects.get( setting_name = "faucet_token_reward" )
+    autofaucet_token_setting = Setting.objects.get( setting_name = "autofaucet_token_reward" )
+    rps_token_setting = Setting.objects.get( setting_name = "rps_token_reward" )
 
     # Energy 
     faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
@@ -36,6 +36,7 @@ def manager_settings(request):
 
     # Website Settings 
     instant_withdraw = Feature.objects.get( feature_name = "instant withdraw" )
+    token_to_dollar_setting = Setting.objects.get( setting_name = "token_to_dollar" )
     minimum_withdraw_amount_setting = Setting.objects.get( setting_name = "minimum_withdraw_amount" )
     max_withdraws_per_day_setting = Setting.objects.get( setting_name = "max_withdraws_per_day" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
@@ -53,9 +54,9 @@ def manager_settings(request):
                 
                 # Settings Value 
     # Coin Reward
-    rps_coin = rps_coin_setting.setting_value
-    faucet_coin = faucet_coin_setting.setting_value
-    autofaucet_coin = autofaucet_coin_setting.setting_value
+    rps_token = rps_token_setting.setting_value
+    faucet_token = faucet_token_setting.setting_value
+    autofaucet_token = autofaucet_token_setting.setting_value
 
     # Energy 
     faucet_energy = faucet_energy_setting.setting_value
@@ -76,6 +77,7 @@ def manager_settings(request):
     offerwall_exp = offerwall_exp_setting.setting_value
 
     # Website Settings 
+    token_to_dollar = token_to_dollar_setting.setting_value
     minimum_withdraw_amount = minimum_withdraw_amount_setting.setting_value
     max_withdraws_per_day = max_withdraws_per_day_setting.setting_value
     referral_commission = referral_commission_setting.setting_value
@@ -92,9 +94,9 @@ def manager_settings(request):
 
     context = {
             # Coin Rewards 
-            'faucet_coin' : faucet_coin,
-            'autofaucet_coin' : autofaucet_coin,
-            'rps_coin' : rps_coin,
+            'faucet_token' : faucet_token,
+            'autofaucet_token' : autofaucet_token,
+            'rps_token' : rps_token,
 
             # Energy
             'faucet_energy' : faucet_energy,
@@ -116,6 +118,7 @@ def manager_settings(request):
 
             # Website Settings 
             "instant_withdraw": instant_withdraw,
+            'token_to_dollar' : token_to_dollar,
             'minimum_withdraw_amount' : minimum_withdraw_amount,
             'max_withdraws_per_day' : max_withdraws_per_day,
             'referral_commission' : referral_commission,
@@ -138,27 +141,27 @@ def manager_settings(request):
 @staff_member_required(login_url='error500')
 def manager_update_rewards(request):
     if request.method == 'POST':
-        faucet_coin = request.POST.get('faucet_coin')
-        autofaucet_coin = request.POST.get('autofaucet_coin')
-        rps_coin = request.POST.get('rps_coin')
+        faucet_token = request.POST.get('faucet_token')
+        autofaucet_token = request.POST.get('autofaucet_token')
+        rps_token = request.POST.get('rps_token')
 
         try:
-            faucet_coin = float(faucet_coin)
-            autofaucet_coin = float(autofaucet_coin)
-            rps_coin = float(rps_coin)
+            faucet_token = float(faucet_token)
+            autofaucet_token = float(autofaucet_token)
+            rps_token = float(rps_token)
         except Exception:
             messages.warning(request, "Please enter a valid amount.")
             return redirect("manager_settings")
         
 
-        Setting.objects.filter( setting_name = "faucet_coin_reward" ).update(  
-                    setting_value = faucet_coin,
+        Setting.objects.filter( setting_name = "faucet_token_reward" ).update(  
+                    setting_value = faucet_token,
                 )
-        Setting.objects.filter( setting_name = "autofaucet_coin_reward" ).update(  
-                    setting_value = autofaucet_coin,
+        Setting.objects.filter( setting_name = "autofaucet_token_reward" ).update(  
+                    setting_value = autofaucet_token,
                 )
-        Setting.objects.filter( setting_name = "rps_coin_reward" ).update(  
-                    setting_value = rps_coin,
+        Setting.objects.filter( setting_name = "rps_token_reward" ).update(  
+                    setting_value = rps_token,
                 )
         
         messages.success(request, "Updated Successfully.")
@@ -286,6 +289,7 @@ def manager_update_exps(request):
 def manager_update_website_settings(request):
     if request.method == 'POST':
         instant_withdraw_checkbox = request.POST.get('instant_withdraw_checkbox')
+        token_to_dollar = request.POST.get('token_to_dollar')
         minimum_withdraw_amount = request.POST.get('minimum_withdraw_amount')
         max_withdraws_per_day = request.POST.get('max_withdraws_per_day')
         referral_commission = request.POST.get('referral_commission')
@@ -294,6 +298,7 @@ def manager_update_website_settings(request):
         checkbox_value = instant_withdraw_checkbox == "on"
 
         try:
+            token_to_dollar = float(token_to_dollar)
             minimum_withdraw_amount = float(minimum_withdraw_amount)
             max_withdraws_per_day = int(max_withdraws_per_day)
             referral_commission = float(referral_commission)
@@ -307,6 +312,9 @@ def manager_update_website_settings(request):
                     is_on = checkbox_value,
                 )
 
+        Setting.objects.filter( setting_name = "token_to_dollar" ).update(  
+                    setting_value = token_to_dollar,
+                )
         Setting.objects.filter( setting_name = "minimum_withdraw_amount" ).update(  
                     setting_value = minimum_withdraw_amount,
                 )

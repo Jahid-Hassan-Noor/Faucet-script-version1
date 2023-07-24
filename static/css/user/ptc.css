@@ -62,7 +62,7 @@
   border-radius: 5px;
 }
 
-.ptc__rewards .coin_reward:after {
+.ptc__rewards .token_reward:after {
   content: " Coins";
   margin-left: 5px;
   font-size: 15px;

@@ -55,7 +55,7 @@ def manager_ptc_options(request):
         your_commission = request.POST.get('your_commission')
         minimum_views = request.POST.get('minimum_views')
         seconds_to_watch = request.POST.get('seconds_to_watch')
-        coin_cost = request.POST.get('coin_cost')
+        token_cost = request.POST.get('token_cost')
 
         option_name_check = Ptc_option.objects.filter(option_name = option_name)
 
@@ -69,7 +69,7 @@ def manager_ptc_options(request):
             your_commission = int(your_commission),
             minimum_views = int(minimum_views),
             seconds_to_watch = int(seconds_to_watch),
-            coin_cost = float(coin_cost),
+            token_cost = float(token_cost),
         )
         create_ptc_option.save()
 

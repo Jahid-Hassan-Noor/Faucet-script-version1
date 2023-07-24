@@ -17,48 +17,22 @@ def manager_currencies(request):
     return render(request , "manager/currencies.html" , context)
 
 
-@staff_member_required(login_url='error500')
-def manager_delete_currency(request, uid):
-    if request.method == 'POST':
-        pi = Available_currency.objects.get(pk = uid)
-        pi.delete()
-        messages.success(request, "Deleted Successfully.")
-        return redirect("manager_currencies")
-    return redirect("error500")
-
-
                     # PTC Options handler
 
 @staff_member_required(login_url='error500')
-def manager_add_currencies(request):
+def manager_update_currencies(request, uid):
 
     if request.method == 'POST':
+        currency_status = request.POST.get('currency_status')
         title = request.POST.get('title')
-        currency_code = request.POST.get('currency_code')
-        currency = request.POST.get('currency')
-        satoshi_to_coin = request.POST.get('satoshi_to_coin')
 
-        currency_check = Available_currency.objects.filter(currency_code = currency_code)
+        checkbox_value = currency_status == "on"
 
-        if currency_check.exists():
-            messages.error(request, "This currency is already added.")
-            return redirect("manager_currencies")
+        Available_currency.objects.filter( uid = uid ).update( 
+                title = title,
+                is_active = checkbox_value,
+                )
 
-        try:
-            satoshi_to_coin = float(satoshi_to_coin)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("manager_currencies")
-        
-        #Create the option
-        add_currency = Available_currency( 
-            title = title,
-            currency_code = currency_code,
-            currency = currency,
-            satoshi_to_coin = satoshi_to_coin,
-        )
-        add_currency.save()
-
-        messages.success(request, "Added Successfully.")
+        messages.success(request, "Updaated Successfully.")
         return redirect("manager_currencies")
     return redirect("manager_currencies")

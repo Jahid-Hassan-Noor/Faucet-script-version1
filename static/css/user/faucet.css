@@ -52,7 +52,7 @@
 }
 
 .faucet__reward p:after {
-  content: " Coins";
+  content: " Tokens";
   margin-left: 5px;
   font-size: 15px;
   font-weight: 300;

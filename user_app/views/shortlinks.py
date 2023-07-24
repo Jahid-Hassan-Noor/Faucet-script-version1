@@ -5,7 +5,7 @@ from datetime import date
 import requests
 import uuid
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse, HttpResponseRedirect
+from django.http import JsonResponse
 from home.models import *
 from manager_app.models import *
 from user_app.models import *
@@ -149,28 +149,28 @@ def shortlink_end_page(request, uid):
 
         # Getting Settings 
         current_shortlink = Shortlink.objects.get(uid = shortlink_uid)
-        shortlink_coin = current_shortlink.coin_reward
+        shortlink_token = current_shortlink.token_reward
         shortlink_energy = current_shortlink.energy_reward
         shortlink_exp_setting = Setting.objects.get( setting_name = "shortlinks_exp_reward" )
         referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
-        website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+        website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
 
         # Converting Settings Value 
-        level_bonus = bonus_percent_function(shortlink_coin, user_level)
+        level_bonus = bonus_percent_function(shortlink_token, user_level)
         shortlink_exp = int(shortlink_exp_setting.setting_value)
         referral_commission = float(referral_commission_setting.setting_value)
-        website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
-        shortlink_coin_with_commission = shortlink_coin + level_bonus
+        website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
+        shortlink_token_with_commission = shortlink_token + level_bonus
 
         # Updating values for sending to Database
-        commission_amount = bonus_percent_function(shortlink_coin, referral_commission)
+        commission_amount = bonus_percent_function(shortlink_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_shortlink_claim = int(current_time)
-        update_user_balance = user_balance + shortlink_coin + level_bonus
+        update_user_balance = user_balance + shortlink_token + level_bonus
         update_user_energy = user_energy + shortlink_energy
         update_user_exp = user_exp + shortlink_exp
-        updated_website_total_coins_claimed = website_total_coins_claimed + shortlink_coin
-        updated_total_coins = str(updated_website_total_coins_claimed)
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + shortlink_token
+        updated_total_tokens = str(updated_website_total_tokens_claimed)
 
         if shortlink_timeout < update_last_shortlink_claim:
 
@@ -187,8 +187,8 @@ def shortlink_end_page(request, uid):
 
             )
 
-            Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
-                setting_value = updated_total_coins
+            Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
+                setting_value = updated_total_tokens
             )
 
             #Create the log
@@ -202,7 +202,7 @@ def shortlink_end_page(request, uid):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            return_message = f"{shortlink_coin_with_commission} coins have been added to your balance."
+            return_message = f"{shortlink_token_with_commission} tokens have been added to your balance."
             message_type = "Congratulaions..."
             icon_type = "success"
         return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})

@@ -32,31 +32,31 @@ def faucet(request):
     # Getting Settings 
     feature_faucet = Feature.objects.get( feature_name = "faucet" )
     faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
-    faucet_coin_setting = Setting.objects.get( setting_name = "faucet_coin_reward" )
+    faucet_token_setting = Setting.objects.get( setting_name = "faucet_token_reward" )
     faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
     faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+    website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
     max_faucet_claims_per_day_setting = Setting.objects.get( setting_name = "max_faucet_claims_per_day" )
     claims_today = len(Faucet_history.objects.filter( Q(user_uid = user_uid) & Q(faucet_claim_time__date = today) ))
 
     # Converting Settings Value 
     faucet_wait = int(faucet_wait_setting.setting_value)
-    faucet_coin = float(faucet_coin_setting.setting_value)
+    faucet_token = float(faucet_token_setting.setting_value)
     faucet_exp = int(faucet_exp_setting.setting_value)
-    level_bonus = bonus_percent_function(faucet_coin, user_level)
+    level_bonus = bonus_percent_function(faucet_token, user_level)
     faucet_energy = float(faucet_energy_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
-    website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
-    faucet_coin_with_commission = faucet_coin + level_bonus
+    website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
+    faucet_token_with_commission = faucet_token + level_bonus
     max_faucet_claims_per_day = int(max_faucet_claims_per_day_setting.setting_value)
     claims_left = max_faucet_claims_per_day - claims_today
  
     context = { 
                 'feature_faucet' : feature_faucet,
                 'faucet_wait': faucet_wait,
-                'faucet_coin' : faucet_coin,
-                'faucet_coin_with_commission' : faucet_coin_with_commission,
+                'faucet_token' : faucet_token,
+                'faucet_token_with_commission' : faucet_token_with_commission,
                 'level_bonus' :level_bonus,
                 'faucet_energy' : faucet_energy,
                 'claims_left' : claims_left,
@@ -78,16 +78,16 @@ def faucet(request):
             return HttpResponseRedirect(request.path_info)
 
         # Updating values for sending to Database
-        commission_amount = bonus_percent_function(faucet_coin, referral_commission)
+        commission_amount = bonus_percent_function(faucet_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_faucet_claim = int(current_time)
         faucet_wait_from_db = int(profile.faucet_wait)
         update_faucet_wait = int(current_time) + faucet_wait
-        update_user_balance = user_balance + faucet_coin + level_bonus
+        update_user_balance = user_balance + faucet_token + level_bonus
         update_user_energy = user_energy + faucet_energy
         update_user_exp = user_exp + faucet_exp
-        updated_website_total_coins_claimed = website_total_coins_claimed + faucet_coin
-        updated_total_coins = str(updated_website_total_coins_claimed)
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + faucet_token
+        updated_total_tokens = str(updated_website_total_tokens_claimed)
 
         if faucet_wait_from_db > update_last_faucet_claim:
             Profile.objects.filter( uid = user_uid ).update(
@@ -106,8 +106,8 @@ def faucet(request):
 
             )
 
-            Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
-                setting_value = updated_total_coins
+            Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
+                setting_value = updated_total_tokens
             )
 
             #Create the log
@@ -118,7 +118,7 @@ def faucet(request):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{faucet_coin_with_commission} coins have been added to your balance.")
+            messages.success(request, f"{faucet_token_with_commission} tokens have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/faucet.html" , context)

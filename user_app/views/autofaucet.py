@@ -31,24 +31,24 @@ def autofaucet(request):
     # Getting Settings 
     feature_autofaucet = Feature.objects.get( feature_name = "autofaucet" )
     autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
-    autofaucet_coin_setting = Setting.objects.get( setting_name = "autofaucet_coin_reward" )
+    autofaucet_token_setting = Setting.objects.get( setting_name = "autofaucet_token_reward" )
     autofaucet_exp_setting = Setting.objects.get( setting_name = "autofaucet_exp_reward" )
     autofaucet_energy_cost_setting = Setting.objects.get( setting_name = "autofaucet_energy_cost" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+    website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
 
     # Converting Settings Value 
     autofaucet_wait = int(autofaucet_wait_setting.setting_value)
-    autofaucet_coin = float(autofaucet_coin_setting.setting_value)
+    autofaucet_token = float(autofaucet_token_setting.setting_value)
     autofaucet_exp = int(autofaucet_exp_setting.setting_value)
-    level_bonus = bonus_percent_function(autofaucet_coin, user_level)
+    level_bonus = bonus_percent_function(autofaucet_token, user_level)
     autofaucet_energy_cost = float(autofaucet_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
-    website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
+    website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
     context = { 
                 'feature_autofaucet': feature_autofaucet,
                 'autofaucet_wait': autofaucet_wait,
-                'autofaucet_coin' : autofaucet_coin,
+                'autofaucet_token' : autofaucet_token,
                 'level_bonus' :level_bonus,
                 'autofaucet_energy_cost' : autofaucet_energy_cost,
                 'captcha' : captcha_field,
@@ -65,15 +65,15 @@ def autofaucet(request):
 
 
         # Updating values to send to Database 
-        commission_amount = bonus_percent_function(autofaucet_coin, referral_commission)
+        commission_amount = bonus_percent_function(autofaucet_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_autofaucet_claim = int(current_time)
         update_autofaucet_violation_checker = int(current_time) + autofaucet_wait
         update_user_energy = user_energy - autofaucet_energy_cost
-        update_user_balance = user_balance + autofaucet_coin + level_bonus
+        update_user_balance = user_balance + autofaucet_token + level_bonus
         update_user_exp = user_exp + autofaucet_exp
-        updated_website_total_coins_claimed = website_total_coins_claimed + autofaucet_coin
-        updated_total_coins = str(updated_website_total_coins_claimed)
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + autofaucet_token
+        updated_total_tokens = str(updated_website_total_tokens_claimed)
 
 
         if autofaucet_violation_checker > update_last_autofaucet_claim:
@@ -96,8 +96,8 @@ def autofaucet(request):
                 autofaucet_violation_checker = update_autofaucet_violation_checker,
             )
 
-            Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
-                setting_value = updated_total_coins
+            Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
+                setting_value = updated_total_tokens
             )
 
             #Create the log
@@ -108,7 +108,7 @@ def autofaucet(request):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{autofaucet_coin + level_bonus} coins have been added to your balance.")
+            messages.success(request, f"{autofaucet_token + level_bonus} tokens have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/autofaucet.html" , context)

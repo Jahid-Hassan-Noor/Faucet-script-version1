@@ -147,9 +147,14 @@
           <span class="stats__title">Happy Users</span>
         </div>
         <div class="stats__box">
-          <i class='bx bxl-bitcoin stats__icon'></i>
-          <h3 class="stats__count"> {{ website_total_coins_claimed }} </h3>
+          <i class='bx bxs-coupon stats__icon'></i>
+          <h3 class="stats__count"> {{ website_total_tokens_claimed }} </h3>
           <span class="stats__title">Tokens Earned</span>
+        </div>
+        <div class="stats__box">
+          <i class='bx bxs-gift stats__icon'></i>
+          <h3 class="stats__count"> {{ website_total_faucet_claimed }} </h3>
+          <span class="stats__title">Faucet Claimed</span>
         </div>
         <div class="stats__box">
           <i class='bx bx-download stats__icon'></i>
@@ -218,7 +223,7 @@
             <tr>
               <td> {{ forloop.counter }} </td>
               <td> {{ w.username }} </td>
-              <td> <strong> {{ w.amount }} coins </strong></td>                    
+              <td> <strong> {{ w.amount }} tokens </strong></td>                    
               <td> <strong> {{ w.currency }} </strong></td>                    
             </tr>
             {% endfor %}

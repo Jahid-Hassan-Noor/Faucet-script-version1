@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
@@ -12,6 +12,7 @@ def settings(request):
     # Getting user account access
     profile = Profile.objects.get(user = request.user)
     user_username = profile.user
+    faucetpay_email = profile.faucetpay_email
 
     
         # Getting Ad-Codes
@@ -27,6 +28,7 @@ def settings(request):
 
         # Sending user data by context  
     context = { 
+                'faucetpay_email' :faucetpay_email,
                 'settings_left' : settings_left,
                 'settings_right' : settings_right,
                 'settings_before_pass_reset' : settings_before_pass_reset,
@@ -45,3 +47,18 @@ def settings(request):
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/settings.html",  context)
+
+@login_required(login_url='login')
+def update_faucetpay_email(request):
+    if request.method == 'POST':
+        faucetpay_email = request.POST.get('faucetpay_email')
+
+        profile = Profile.objects.get(user = request.user)
+        user_uid = profile.uid
+        Profile.objects.filter( uid = user_uid ).update(
+                faucetpay_email = faucetpay_email ,
+            )
+        
+        messages.success(request, "Updated Successfully.")
+        return HttpResponseRedirect(request.path_info)
+    return redirect("settings")

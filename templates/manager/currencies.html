@@ -21,64 +21,40 @@
 <div class="currencies_body">
     {% if currencies %}
     {% for p in currencies %}
-    <div class="currencies_container">
-        
-      <div class="currencies">
-          <span class="currencies_header"> {{ p.title }} </span>
-          <div class="currencies_data">
-    
-            <p> {{ p.currency_code }} </p>
-            <p> {{ p.currency }} </p>
-              
+    <form method="post" class="feature_form"  action="{% url 'manager_update_currencies' p.uid %}">
+        {% csrf_token %}
+        <div class="form__status-check">
+            <span class="checkbox_text">Currency Status</span>
+            <input id="okayToEmail" type="checkbox" name="currency_status" {% if p.is_active %} checked {% endif %} />
+            <label for="okayToEmail" class="checkbox_level"> is Active </label>
+        </div>
+        <label>
+            <input required type="text" class="input" name="title" value="{{ p.title }}"/>
+            <span>Title</span>
+        </label>
+        <div class="form_textarea">
+            <label>Token to Currency</label>
+            <input type="text" class="input01" value="{{ p.token_to_currency }}" readonly/>
           </div>
-          <p class="satoshi_to_coin"> 1 Satoshi = {{ p.satoshi_to_coin }} coins </p>
-    
-          <form action="{% url 'manager_delete_currency' p.uid %}" method="post" class="currencies_button_delete">
-              {% csrf_token %}
-              <button type="submit">Delete</button>
-          </form>
-      </div>
-      
-    </div>
+        <div class="input_fields">
+            <div class="form_textarea">
+                <label>Token to Currency</label>
+                <input type="text" class="input01" value="{{ p.currency }}" readonly/>
+            </div>
+            <div class="form_textarea">
+                <label>Currency Code</label>
+                <input type="text" class="input01" value="{{ p.currency_code }}" readonly/>
+            </div>
+        </div>
+        <button type="submit">Update</button>
+    </form>
     {% endfor %}
     {% endif %}
 </div>
-    
-    
-    
-<!-- Form of Creating Currencies optios -->
-<form method="post" class="feature_form" action="{% url 'manager_add_currencies' %}">
-    {% csrf_token %}
 
-    <div class="form__status-check">
-        <span class="checkbox_text">Add new Currency</span>
-    </div>
 
-    <label>
-        <input required type="text" class="input" name="title"/>
-        <span>Coin name (Bitcoin)</span>
-    </label>
 
-    <label>
-        <input required type="text" class="input" name="satoshi_to_coin"/>
-        <span>1 Satoshi = ?</span>
-    </label>
 
-    <div class="input_fields">
-
-        <label>
-            <input required type="text" class="input" name="currency_code"/>
-            <span>Currency code (btc)</span>
-        </label>
-
-        <label>
-            <input required type="text" class="input" name="currency"/>
-            <span>Currency (BTC)</span>
-        </label>
-
-    </div>
-    <button type="submit">Add</button>
-</form>
 
 {% endblock content %}
 

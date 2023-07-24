@@ -69,8 +69,8 @@
   font-weight: 300;
 }
 
-.ptc_option_data .coin_cost:after {
-  content: "coins per view";
+.ptc_option_data .token_cost:after {
+  content: "tokens per view";
   margin-left: 3px;
   font-size: 12px;
   font-weight: 300;

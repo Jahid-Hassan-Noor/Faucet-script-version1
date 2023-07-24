@@ -30,23 +30,23 @@ def rps(request):
 
     # Getting Settings 
     feature_rps = Feature.objects.get( feature_name = "rps" )
-    rps_coin_setting = Setting.objects.get( setting_name = "rps_coin_reward" )
+    rps_token_setting = Setting.objects.get( setting_name = "rps_token_reward" )
     rps_exp_setting = Setting.objects.get( setting_name = "rps_exp_reward" )
     rps_energy_cost_setting = Setting.objects.get( setting_name = "rps_energy_cost" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
-    website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+    website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
 
     # Converting Settings Value 
-    rps_coin = float(rps_coin_setting.setting_value)
+    rps_token = float(rps_token_setting.setting_value)
     rps_exp = float(rps_exp_setting.setting_value)
-    level_bonus = bonus_percent_function(rps_coin, user_level)
+    level_bonus = bonus_percent_function(rps_token, user_level)
     rps_energy_cost = float(rps_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
-    website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
+    website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
 
     context = { 
                 'feature_rps' : feature_rps,
-                'rps_coin' : rps_coin,
+                'rps_token' : rps_token,
                 'level_bonus' : level_bonus,
                 'rps_energy_cost' : rps_energy_cost,
                }
@@ -57,15 +57,15 @@ def rps(request):
         rps_result = request.POST.get('rps_result')
 
         # Updating values to send to Database 
-        commission_amount = bonus_percent_function(rps_coin, referral_commission)
+        commission_amount = bonus_percent_function(rps_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         rps_violation_checker = last_rps_played + 2
         update_last_rps_played = int(current_time)
         update_user_energy = user_energy - rps_energy_cost
         update_user_exp = user_exp + rps_exp
-        update_user_balance = user_balance + rps_coin + level_bonus
-        updated_website_total_coins_claimed = website_total_coins_claimed + rps_coin
-        updated_total_coins = str(updated_website_total_coins_claimed)
+        update_user_balance = user_balance + rps_token + level_bonus
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + rps_token
+        updated_total_tokens = str(updated_website_total_tokens_claimed)
 
 
         if rps_violation_checker > update_last_rps_played:
@@ -135,8 +135,8 @@ def rps(request):
 
                 )
                 
-                Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
-                setting_value = updated_total_coins
+                Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
+                setting_value = updated_total_tokens
                 )
 
                 #Create the log
@@ -147,7 +147,7 @@ def rps(request):
                     Profile.objects.filter( uid = referrer_uid ).update(
                         referral_rewards = update_referral_rewards
                     )
-                return_message = f"{rps_coin + level_bonus} coins have been added to your balance."
+                return_message = f"{rps_token + level_bonus} tokens have been added to your balance."
                 message_type = "Congratulaions..."
                 icon_type = "success"
         return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})

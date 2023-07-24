@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth.forms import SetPasswordForm
-from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout, update_session_auth_hash
+from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout, update_session_auth_hash 
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse
 from home.models import *
@@ -22,7 +22,7 @@ def home(request, *args, **kwargs):
     # Getting Features for Home Page
     features = Feature.objects.filter( is_on = True )
     withdrawals = Withdrawal.objects.all().order_by('withdraw_time')[:15:-1]
-    available_currencies = Available_currency.objects.all()
+    available_currencies = Available_currency.objects.filter( is_active = True )
     home_before_stats_setting = Ads_code.objects.get( code_tag = "home_before_stats" )
     home_before_stats = home_before_stats_setting.ads_code
     home_before_payment_proofs_setting = Ads_code.objects.get( code_tag = "home_before_payment_proofs" )
@@ -251,6 +251,7 @@ def login(request):
                 return redirect('manager_dashboard')
 
             else:
+                request.session.set_expiry(86400)
                 auth_login(request, log_user)
                 messages.success(request, "Logged in successfully.")
                 return redirect('dashboard')

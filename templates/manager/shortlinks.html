@@ -31,8 +31,8 @@
     <textarea rows="6" placeholder="Paste here your api." class="input01" name="shortlink_api">Paste here your api.</textarea>
   </div>
   <label>
-    <input required type="text" class="input" name="coin_reward"/>
-    <span>Coin Reward</span>
+    <input required type="text" class="input" name="token_reward"/>
+    <span>Token Reward</span>
   </label>
   <label>
     <input required type="text" class="input" name="energy_reward"/>
@@ -97,7 +97,7 @@
           <h2>{{i.shortlink_name}} </h2>
           <h5>{{i.shortlink_api}} </h5>
           <span> {{i.shortlink_website_with_api_link}} </span>
-          <h2> {{i.coin_reward}} Coins</h2>
+          <h2> {{i.token_reward}} Tokens</h2>
           <h2> {{i.energy_reward}} Energy </h2>
           <a href="{% url 'manager_delete_shortlink' i.uid %}" class="section_buttons">
               <div class="shortlinks_list_head">

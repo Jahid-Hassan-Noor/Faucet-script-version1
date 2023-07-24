@@ -103,27 +103,27 @@ def ptc_claim_page(request):
         # Getting Settings 
         ptc_ad = Ptc_ad.objects.get(uid = ptc_uid_from_post)
         ptc_watch_time = ptc_ad.seconds_to_watch
-        ptc_coin = ptc_ad.coin_reward
+        ptc_token = ptc_ad.token_reward
         ptc_views_left = ptc_ad.ptc_views_left
         ptc_exp_setting = Setting.objects.get( setting_name = "ptc_exp_reward" )
         referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
-        website_total_coins_claimed_setting = Setting.objects.get( setting_name = "website_total_coins_claimed" )
+        website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
 
         # Converting Settings Value 
-        level_bonus = bonus_percent_function(ptc_coin, user_level)
+        level_bonus = bonus_percent_function(ptc_token, user_level)
         ptc_exp = int(ptc_exp_setting.setting_value)
         referral_commission = float(referral_commission_setting.setting_value)
-        website_total_coins_claimed = float(website_total_coins_claimed_setting.setting_value)
-        ptc_coin_with_commission = ptc_coin + level_bonus
+        website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
+        ptc_token_with_commission = ptc_token + level_bonus
 
         # Updating values for sending to Database
-        commission_amount = bonus_percent_function(ptc_coin, referral_commission)
+        commission_amount = bonus_percent_function(ptc_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
         update_last_ptc_claim = int(current_time)
-        update_user_balance = user_balance + ptc_coin + level_bonus
+        update_user_balance = user_balance + ptc_token + level_bonus
         update_user_exp = user_exp + ptc_exp
-        updated_website_total_coins_claimed = website_total_coins_claimed + ptc_coin
-        updated_total_coins = str(updated_website_total_coins_claimed)
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + ptc_token
+        updated_total_tokens = str(updated_website_total_tokens_claimed)
         updated_ptc_views_left = ptc_views_left - 1
 
         if ptc_wait > update_last_ptc_claim:
@@ -146,8 +146,8 @@ def ptc_claim_page(request):
                 ptc_views_left = updated_ptc_views_left
             )
 
-            Setting.objects.filter( setting_name = "website_total_coins_claimed" ).update(
-                setting_value = updated_total_coins
+            Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
+                setting_value = updated_total_tokens
             )
 
             #Create the log
@@ -161,7 +161,7 @@ def ptc_claim_page(request):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            return_message = f"{ptc_coin_with_commission} coins have been added to your balance."
+            return_message = f"{ptc_token_with_commission} tokens have been added to your balance."
             message_type = "Congratulaions..."
             icon_type = "success"
         return JsonResponse({"return_message": return_message, "message_type": message_type, "icon_type": icon_type,})

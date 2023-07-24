@@ -41,24 +41,24 @@ def deposit(request):
     if request.method == 'POST':
 
         user_uid = request.POST.get('user-uid')
-        transfer_coin_amount = request.POST.get('transfer-coin-amount')
+        transfer_token_amount = request.POST.get('transfer-token-amount')
 
         try:
             print(get_user_balance)
-            transfer_coin_amount_int = float(transfer_coin_amount)
-            print(transfer_coin_amount_int)
-            if get_user_balance >= transfer_coin_amount_int:
-                update_user_balance = get_user_balance - transfer_coin_amount_int
-                update_advertiser_balance = get_user_advertiser_balance + transfer_coin_amount_int
+            transfer_token_amount_int = float(transfer_token_amount)
+            print(transfer_token_amount_int)
+            if get_user_balance >= transfer_token_amount_int:
+                update_user_balance = get_user_balance - transfer_token_amount_int
+                update_advertiser_balance = get_user_advertiser_balance + transfer_token_amount_int
 
                 Profile.objects.filter( uid = user_uid ).update(  
 
                     balance = update_user_balance,
                     advertiser_balance = update_advertiser_balance,
                 )
-                messages.success(request, f"{transfer_coin_amount} coins have been transfered to your  balance.")
+                messages.success(request, f"{transfer_token_amount} tokens have been transfered to your  balance.")
             else:
-                messages.warning(request, "You don't have enough coins.")
+                messages.warning(request, "You don't have enough tokens.")
             return HttpResponseRedirect(request.path_info)
 
         except Exception as e:

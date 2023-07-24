@@ -56,7 +56,7 @@ class Ptc_ad(core_model):
     ptc_link = models.CharField(max_length=100, default="Paste here the url. For example https://claimcrypto.cc")
     ptc_description = models.CharField(max_length=300 , null=True , blank=True)
     ptc_option_name = models.CharField(max_length=100 , null=True , blank=True)
-    coin_reward = models.FloatField(default=0)
+    token_reward = models.FloatField(default=0)
     seconds_to_watch = models.IntegerField(default=30)
     total_views = models.IntegerField(default=0)
     ptc_views_left = models.IntegerField(default=0)

@@ -15,6 +15,29 @@
 <div class="update_information_container">
   <div class="ads-codes">{{ settings_left }}</div>
   <div class="update_information_items">
+    <!-- FaucetPay Update Form -->
+    <form class="form_container" method="post" action="{% url 'update_faucetpay_email' %}">
+      {% csrf_token %}
+      <div class="title_container">
+        <p class="title">Update your FaucetPay Account</p>
+      </div>
+      <br />
+      <div class="input_container">
+        <label class="input_label" for="email_field">FaucetPay E-mail</label>
+        <i class="bx bxs-user-pin icon"></i>
+      {% if faucetpay_email == None %}
+        <input placeholder="Add your FaucetPay E-mail" name="faucetpay_email" type="text" class="input_field" value="{{ faucetpay_email }}"/>
+      </div>
+      <button type="submit" class="update_btn">
+        <span>Update</span>
+      </button>
+
+      {% else %}
+
+      <input type="text" class="input_field" value="{{ faucetpay_email }}" readonly/>
+      </div>
+      {% endif %}
+    </form>
     <!-- Name Update Form -->
     <form class="form_container" method="post">
       {% csrf_token %}
