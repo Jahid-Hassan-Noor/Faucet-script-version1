@@ -49,5 +49,6 @@ urlpatterns = [
     path('manager_unban_user/<uid>/', manager_unban_user , name='manager_unban_user'),
     path('manager_deposit_user_balance/<uid>/', manager_deposit_user_balance , name='manager_deposit_user_balance'),
     path('manager_update_currencies/<uid>/', manager_update_currencies , name='manager_update_currencies'),
+    path('manager_refresh_currencies', manager_refresh_currencies , name='manager_refresh_currencies'),
 
 ]

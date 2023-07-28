@@ -36,3 +36,12 @@ def manager_update_currencies(request, uid):
         messages.success(request, "Updaated Successfully.")
         return redirect("manager_currencies")
     return redirect("manager_currencies")
+
+@staff_member_required(login_url='error500')
+def manager_refresh_currencies(request):
+
+    if request.method == 'POST':
+        coid_id = {}
+        messages.success(request, "Updaated Successfully.")
+        return redirect("manager_currencies")
+    return redirect("manager_currencies")

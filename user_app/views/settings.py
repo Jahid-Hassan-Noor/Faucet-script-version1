@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import *
 from user_app.views.views_common_functions import *
+import requests
 
 
 @login_required(login_url='login')
@@ -53,12 +54,31 @@ def update_faucetpay_email(request):
     if request.method == 'POST':
         faucetpay_email = request.POST.get('faucetpay_email')
 
-        profile = Profile.objects.get(user = request.user)
-        user_uid = profile.uid
-        Profile.objects.filter( uid = user_uid ).update(
-                faucetpay_email = faucetpay_email ,
-            )
-        
-        messages.success(request, "Updated Successfully.")
-        return HttpResponseRedirect(request.path_info)
+            # api_key = 'YOUR_FAUCETPAY_API_KEY'
+        api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
+        api_key = api_key_setting.setting_value
+
+        payload = {
+            'api_key': api_key,
+            'address': faucetpay_email,
+        }
+        url = 'https://faucetpay.io/api/v1/checkaddress'
+
+        response = requests.post(url, data=payload)
+        result = response.json()
+        result_status = result['status']
+        result_message = result['message']
+
+        if result_status == 200:
+            profile = Profile.objects.get(user = request.user)
+            user_uid = profile.uid
+            Profile.objects.filter( uid = user_uid ).update(
+                    faucetpay_email = faucetpay_email ,
+                )
+            
+            messages.success(request, "Updated Successfully.")
+
+        else:
+            messages.warning(request, f"{result_message}")
+        return redirect("settings")
     return redirect("settings")

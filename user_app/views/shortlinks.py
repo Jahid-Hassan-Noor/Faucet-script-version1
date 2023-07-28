@@ -85,7 +85,6 @@ def shortlink_claim_page(request):
 
         response = requests.get(f"{shortlink_website_with_api_link}?api={api_token}&url={long_url}")
         json_data = response.json()
-        print(json_data)
 
         if json_data['status'] == 'success':
             shortened_url = json_data['shortenedUrl']
