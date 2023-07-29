@@ -1,87 +1,16 @@
 import requests
-from home.models import *
-from notifications.models import *
+from manager_app.models import *
+from home.models import Setting
 
 
+def get_crypto_price(coin_id):
 
-# def faucetpay_payment(address, amount, currency, currency_code, username, satoshi_to_coin, transiction_id, user_uid):
+    token_to_dollar_setting = Setting.objects.get( setting_name = "token_to_dollar" )
+    token_to_dollar = float(token_to_dollar_setting.setting_value)
+    dollar_to_token = 1/token_to_dollar
 
-#     # api_key = 'YOUR_FAUCETPAY_API_KEY'
-#     api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
-#     api_key = api_key_setting.setting_value
-
-#     payload = {
-#         'api_key': api_key,
-#         'amount': amount,
-#         'to': address,
-#         'currency': currency
-#     }
-#     url = 'https://faucetpay.io/api/v1/send'
-
-#     response = requests.post(url, data=payload)
-#     result = response.json()
-#     result_status = result['status']
-#     result_message = result['message']
-#     unconverted_amount = amount * satoshi_to_coin
-#     profile = Profile.objects.get(uid = user_uid)
-#     user_balance = profile.balance
-#     restored_balance = user_balance + unconverted_amount
-#     sender_setting = Setting.objects.get( setting_name = "website_name" )
-#     sender = sender_setting.setting_value
-
-#     if result_status == 200:
-#         #Create new withdrawal history
-#         create_new_withdrawal = Withdrawal( 
-#             username = username,
-#             currency = currency,
-#             currency_code = currency_code,
-#             amount = unconverted_amount,
-#             transiction_id = transiction_id,
-#         )
-#         create_new_withdrawal.save()
-
-#         #Create new Withdraw log
-#         create_new_notification = Notification( 
-#             sender = sender,
-#             username = username,
-#             title = "Payment Successful.",
-#             message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{unconverted_amount} coins</strong>.</p>",
-#             )
-#         create_new_notification.save()
-#         print(f"{result_status} -- {result_message}")
-
-
-#     elif result_status in [456, 301]:
-#         # Updating User Account
-#         Profile.objects.filter( uid = user_uid ).update( balance = restored_balance )
-
-#         #Create new notification
-#         create_new_notification = Notification( 
-#             sender = sender,
-#             username = username,
-#             title = "Payment Failed.",
-#             message = f"<p>Your payment has been <strong>Failed</strong>. Because, {result_message}</p>",
-#             )
-#         create_new_notification.save()
-
-#     else:
-#         # Updating User Account
-#         Profile.objects.filter( uid = user_uid ).update( balance = restored_balance )
-
-#         #Create new notification
-#         create_new_notification = Notification( 
-#             sender = sender,
-#             username = username,
-#             title = "Payment Failed.",
-#             message = "Your payment has been <strong>Failed</strong>. Something went wrong, contact with admin.",
-#             )
-#         create_new_notification.save()
-
-
-
-
-def get_crypto_price(coin_id, currency):
     url = f"https://api.coingecko.com/api/v3/simple/price"
+    currency = 'usd'
     params = {
         "ids": coin_id,
         "vs_currencies": currency,
@@ -94,6 +23,167 @@ def get_crypto_price(coin_id, currency):
 
     if response.status_code == 200:
         data = response.json()
-        return data.get(coin_id, {}).get(currency)
+
+        # Bitcoin Price Update
+        btc_to_dollar = data['bitcoin']['usd']
+        token_to_btc = round((1/(btc_to_dollar * dollar_to_token)), 10)
+        token_to_btc = "{:.10f}".format(token_to_btc)
+
+        print(token_to_btc)
+
+        Available_currency.objects.filter( currency_code = "btc" ).update(
+            currency_to_dollar = btc_to_dollar,
+            token_to_currency = token_to_btc
+        )
+
+        # Litecoin Price Update
+        ltc_to_dollar = data['litecoin']['usd']
+        token_to_ltc = round((1/(ltc_to_dollar * dollar_to_token)), 10)
+        token_to_ltc = "{:.10f}".format(token_to_ltc)
+
+        print(token_to_ltc)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+        # Available_currency.objects.filter( currency_code = "ltc" ).update(
+        #     currency_to_dollar = ltc_to_dollar,
+        #     token_to_currency = token_to_ltc
+        # )
+
+        # # Bitcoin-cash Price Update
+        # bch_to_dollar = data['bitcoin-cash']['usd']
+        # token_to_bch = round((1/(bch_to_dollar * dollar_to_token)), 10)
+        # token_to_bch = "{:.10f}".format(token_to_bch)
+
+        # print(token_to_bch)
+
+        # Available_currency.objects.filter( currency_code = "bch" ).update(
+        #     currency_to_dollar = bch_to_dollar,
+        #     token_to_currency = token_to_bch
+        # )
+
+        # # Binanace Coin Price Update
+        # bnb_to_dollar = data['binancecoin']['usd']
+        # token_to_bnb = round((1/(bnb_to_dollar * dollar_to_token)), 10)
+        # token_to_bnb = "{:.10f}".format(token_to_bnb)
+
+        # print(token_to_bnb)
+
+        # Available_currency.objects.filter( currency_code = "bnb" ).update(
+        #     currency_to_dollar = bnb_to_dollar,
+        #     token_to_currency = token_to_bnb
+        # )
+
+        # # Ripple Price Update
+        # xrp_to_dollar = data['ripple']['usd']
+        # token_to_xrp = round((1/(xrp_to_dollar * dollar_to_token)), 10)
+        # token_to_xrp = "{:.10f}".format(token_to_xrp)
+
+        # print(token_to_xrp)
+
+        # Available_currency.objects.filter( currency_code = "xrp" ).update(
+        #     currency_to_dollar = xrp_to_dollar,
+        #     token_to_currency = token_to_xrp
+        # )
+
+        # # Ethereum Price Update
+        # eth_to_dollar = data['ethereum']['usd']
+        # token_to_eth = round((1/(eth_to_dollar * dollar_to_token)), 10)
+        # token_to_eth = "{:.10f}".format(token_to_eth)
+
+        # print(token_to_eth)
+
+        # Available_currency.objects.filter( currency_code = "eth" ).update(
+        #     currency_to_dollar = eth_to_dollar,
+        #     token_to_currency = token_to_eth
+        # )
+
+        # # Solana Price Update
+        # sol_to_dollar = data['solana']['usd']
+        # token_to_sol = round((1/(sol_to_dollar * dollar_to_token)), 10)
+        # token_to_sol = "{:.10f}".format(token_to_sol)
+
+        # print(token_to_sol)
+
+        # Available_currency.objects.filter( currency_code = "sol" ).update(
+        #     currency_to_dollar = sol_to_dollar,
+        #     token_to_currency = token_to_sol
+        # )
+
+        # # Dogecoin Price Update
+        # doge_to_dollar = data['dogecoin']['usd']
+        # token_to_doge = round((1/(doge_to_dollar * dollar_to_token)), 10)
+        # token_to_doge = "{:.10f}".format(token_to_doge)
+
+        # print(token_to_doge)
+
+        # Available_currency.objects.filter( currency_code = "doge" ).update(
+        #     currency_to_dollar = doge_to_dollar,
+        #     token_to_currency = token_to_doge
+        # )
+
+        # # Tron Price Update
+        # trx_to_dollar = data['tron']['usd']
+        # token_to_trx = round((1/(trx_to_dollar * dollar_to_token)), 10)
+        # token_to_trx = "{:.10f}".format(token_to_trx)
+
+        # print(token_to_trx)
+
+        # Available_currency.objects.filter( currency_code = "trx" ).update(
+        #     currency_to_dollar = trx_to_dollar,
+        #     token_to_currency = token_to_trx
+        # )
+
+        # # Polygon Price Update
+        # matic_to_dollar = data['matic-network']['usd']
+        # token_to_matic = round((1/(matic_to_dollar * dollar_to_token)), 10)
+        # token_to_matic = "{:.10f}".format(token_to_matic)
+
+        # print(token_to_matic)
+
+        # Available_currency.objects.filter( currency_code = "matic" ).update(
+        #     currency_to_dollar = matic_to_dollar,
+        #     token_to_currency = token_to_matic
+        # )
+
+        # # Feyorra Price Update
+        # fey_to_dollar = data['feyorra']['usd']
+        # token_to_fey = round((1/(fey_to_dollar * dollar_to_token)), 10)
+        # token_to_fey = "{:.10f}".format(token_to_fey)
+
+        # print(token_to_matic)
+
+        # Available_currency.objects.filter( currency_code = "fey" ).update(
+        #     currency_to_dollar = fey_to_dollar,
+        #     token_to_currency = token_to_fey
+        # )
+        # dash = 'dash'
+        # # Dash Price Update
+        # dash_to_dollar = data[dash]['usd']
+        # dash = round((1/(dash_to_dollar * dollar_to_token)), 10)
+        # dash = "{:.10f}".format(dash)
+
+        # print(token_to_matic)
+
+        # Available_currency.objects.filter( currency_code = "dash" ).update(
+        #     currency_to_dollar = dash_to_dollar,
+        #     token_to_currency = dash
+        # )
+
+        return "Updated Successfully."
     else:
-        return None
+        return "Something went wrong."

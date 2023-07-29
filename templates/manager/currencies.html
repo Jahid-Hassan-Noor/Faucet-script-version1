@@ -17,6 +17,27 @@
 {% include 'includes/beautyToast.html' %}
 
 
+
+<!-- Buttons -->
+<div class="section_headers">
+    <form method="post" action="{% url 'manager_refresh_currencies' %}">
+        {% csrf_token %}
+        <button type="submit" class="section_buttons">
+            Refresh Currencies
+        </button>
+    </form>
+</div>
+
+<!-- Buttons -->
+<div class="section_headers">
+    <a href="{% url 'manager_add_currency' %}" class="section_buttons">
+        <div class="withdrawals_head">
+            Add Currency
+        </div>
+    </a>
+</div>
+
+
 <!-- Currencies Option Container -->
 <div class="currencies_body">
     {% if currencies %}
@@ -32,13 +53,21 @@
             <input required type="text" class="input" name="title" value="{{ p.title }}"/>
             <span>Title</span>
         </label>
+        <label>
+            <input required type="text" class="input" name="minimum_withdraw" value="{{ p.minimum_withdraw }}"/>
+            <span>Minimum Withdraw</span>
+        </label>
         <div class="form_textarea">
             <label>Token to Currency</label>
             <input type="text" class="input01" value="{{ p.token_to_currency }}" readonly/>
-          </div>
+        </div>
+        <div class="form_textarea">
+            <label>Currency to Dollar($)</label>
+            <input type="text" class="input01" value="{{ p.currency_to_dollar }}" readonly/>
+        </div>
         <div class="input_fields">
             <div class="form_textarea">
-                <label>Token to Currency</label>
+                <label>Currency Attribute</label>
                 <input type="text" class="input01" value="{{ p.currency }}" readonly/>
             </div>
             <div class="form_textarea">
@@ -47,6 +76,10 @@
             </div>
         </div>
         <button type="submit">Update</button>
+    </form>
+    <form method="post" action="{% url 'manager_delete_currencies' p.uid %}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
     </form>
     {% endfor %}
     {% endif %}

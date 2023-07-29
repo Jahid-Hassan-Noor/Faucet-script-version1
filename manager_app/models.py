@@ -64,10 +64,13 @@ class Payment_request(core_model):
 
 class Available_currency(core_model):
     is_active = models.BooleanField(default=True)
-    title = models.CharField(max_length=100, default="bitcoin")
+    title = models.CharField(max_length=100, default="Bitcoin")
+    minimum_withdraw = models.FloatField(default=0)
+    coingecko_id = models.CharField(max_length=100, default="btc" )
     currency_code = models.CharField(max_length=100, default="btc" )
     currency = models.CharField(max_length=100, default="BTC" )
-    token_to_currency = models.IntegerField(default=0)
+    token_to_currency = models.FloatField(default=0)
+    currency_to_dollar = models.FloatField(default=0)
 
     def __str__(self):
         return self.title
