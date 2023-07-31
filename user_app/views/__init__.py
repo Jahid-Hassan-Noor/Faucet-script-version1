@@ -14,3 +14,5 @@ from user_app.views.profile import profile
 from user_app.views.deposit import deposit
 from user_app.views.history import history
 from user_app.views.settings import *
+from user_app.views.convert import *
+from user_app.views.coin_swap import *

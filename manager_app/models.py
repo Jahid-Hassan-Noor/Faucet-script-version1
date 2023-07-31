@@ -92,9 +92,8 @@ def send_payment( sender, instance , created , **kwargs):
                 currency_code = withdraw_request.currency_code
                 transiction_id = withdraw_request.uid
                 selected_currency = Available_currency.objects.get(currency = currency)
-                satoshi_to_coin = selected_currency.satoshi_to_coin
-                amount = float(withdraw_request.amount) / satoshi_to_coin
-                faucetpay_payment(address, amount, currency, currency_code, username, satoshi_to_coin, transiction_id, user_uid)
+                amount = float(withdraw_request.amount)
+                faucetpay_payment(address, amount, currency, currency_code, username, transiction_id, user_uid)
                 withdraw_request.delete()
     except Exception as e:
         print(e)

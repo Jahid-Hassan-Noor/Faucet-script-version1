@@ -1,0 +1,66 @@
+{% extends "manager/base.html" %} 
+{% block title %}Add Currencies{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
+
+<style>
+  .coingecko_coin_id {
+    background-color: var(--light);
+    color: var(--red);
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px auto;
+  }
+</style>
+
+{% endblock stylesheets %}
+
+{% block currencies_active %}active{% endblock currencies_active %}
+{% block page_name %}Add Currencies{% endblock page_name %}
+
+{% block content %} 
+{% include 'includes/beautyToast.html' %}
+
+<p class="coingecko_coin_id">Note: Get CoinGecko Coin ID from "https://api.coingecko.com/api/v3/coins/list" this link. If you don't add Coin ID from CoinGecko correctly, the currency you added will not update automatically and your website may face errors.</p>
+
+<form method="post" class="feature_form">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Add New Currency</span>
+  </div>
+  <label>
+    <input required type="text" class="input" name="title"/>
+    <span>Coin Name</span>
+  </label>
+  <div class="input_fields">
+    <label>
+      <input required type="text" class="input" name="currency"/>
+      <span>Currency (UPPERCASE)</span>
+    </label>
+    <label>
+      <input required type="text" class="input" name="currency_code"/>
+      <span>Currency Code (lowercase)</span>
+    </label>
+    <label>
+      <input required type="text" class="input" name="coingecko_id"/>
+      <span>CoinGecko ID</span>
+    </label>
+    <label>
+      <input required type="text" class="input" name="minimum_withdraw"/>
+      <span>Minimum Withdraw</span>
+    </label>
+    
+  </div>
+    <button type="submit">Add</button>
+</form>
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

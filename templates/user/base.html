@@ -40,6 +40,20 @@
 					<span class="text">Withdraw</span>
 				</a>
 			</li>
+			
+			<li class="{% block convert_active %}{% endblock convert_active %}">
+				<a href="{% url 'convert' %}">
+					<i class='bx bxs-wallet-alt'></i>
+					<span class="text">Convert Tokens</span>
+				</a>
+			</li>
+			
+			<li class="{% block coin_swap_active %}{% endblock coin_swap_active %}">
+				<a href="{% url 'coin_swap' %}">
+					<i class='bx bxs-wallet-alt'></i>
+					<span class="text">Coin Swap</span>
+				</a>
+			</li>
 
 			<li class="sidebar__section-title" data-text="Earn Tokens">Earn Tokens</li> 
 

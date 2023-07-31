@@ -4,6 +4,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from manager_app.coingecko import get_crypto_price
 
+
 @staff_member_required(login_url='error500')
 def manager_currencies(request):
     currencies = Available_currency.objects.all()
@@ -16,15 +17,40 @@ def manager_currencies(request):
     return render(request , "manager/currencies.html" , context)
 
 
-                    # PTC Options handler
+
+@staff_member_required(login_url='error500')
+def manager_add_currencies(request):
+
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        currency = request.POST.get('currency')
+        currency_code = request.POST.get('currency_code')
+        coingecko_id = request.POST.get('coingecko_id')
+        minimum_withdraw = request.POST.get('minimum_withdraw')
+
+        #Create new withdrawal history
+        add_currency = Available_currency( 
+            title = title,
+            currency = currency,
+            currency_code = currency_code,
+            coingecko_id = coingecko_id,
+            minimum_withdraw = minimum_withdraw
+        )
+        add_currency.save()
+        messages.success(request, "Added Successfully.")
+        return redirect("manager_currencies")
+
+    return render(request , "manager/add_currencies.html")
+
+
 
 @staff_member_required(login_url='error500')
 def manager_update_currencies(request, uid):
 
     if request.method == 'POST':
         currency_status = request.POST.get('currency_status')
-        minimum_withdraw = request.POST.get('minimum_withdraw')
         title = request.POST.get('title')
+        minimum_withdraw = request.POST.get('minimum_withdraw')
 
         try:
             minimum_withdraw = float(minimum_withdraw)
@@ -35,41 +61,34 @@ def manager_update_currencies(request, uid):
         checkbox_value = currency_status == "on"
 
         Available_currency.objects.filter( uid = uid ).update( 
-                title = title,
                 is_active = checkbox_value,
+                title = title,
+                minimum_withdraw = minimum_withdraw,
                 )
 
         messages.success(request, "Updaated Successfully.")
         return redirect("manager_currencies")
     return redirect("manager_currencies")
 
-@staff_member_required(login_url='error500')
-def manager_refresh_currencies(request):
 
-    if request.method == 'POST':
-        coin_id = "bitcoin,litecoin,bitcoin-cash,binancecoin,ripple,ethereum,solana,dogecoin,tron,matic-network,feyorra,dash"
-
-        get_crypto_price(coin_id)
-
-    return redirect("manager_currencies")
-
-@staff_member_required(login_url='error500')
-def manager_add_currencies(request):
-
-    if request.method == 'POST':
-        coin_id = "bitcoin,litecoin,bitcoin-cash,binancecoin,ripple,ethereum,solana,dogecoin,tron,matic-network,feyorra,dash"
-
-        get_crypto_price(coin_id)
-
-        return redirect("manager_currencies")
-    return render(request , "manager/add_currencies.html")
 
 @staff_member_required(login_url='error500')
 def manager_delete_currencies(request, uid):
 
-    if request.method == 'POST':
-        coin_id = "bitcoin,litecoin,bitcoin-cash,binancecoin,ripple,ethereum,solana,dogecoin,tron,matic-network,feyorra,dash"
+    currency = Available_currency.objects.get(pk = uid)
+    currency.delete()
+    messages.success(request, "Deleted Successfully.")
+    return redirect("manager_currencies")
 
-        get_crypto_price(coin_id)
+
+
+@staff_member_required(login_url='error500')
+def manager_refresh_currencies(request):
+
+    if request.method == 'POST':
+
+        return_result = get_crypto_price()
+        messages.success(request, return_result)
+        return redirect("manager_currencies")
 
     return redirect("manager_currencies")

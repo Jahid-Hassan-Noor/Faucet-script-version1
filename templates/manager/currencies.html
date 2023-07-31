@@ -30,7 +30,7 @@
 
 <!-- Buttons -->
 <div class="section_headers">
-    <a href="{% url 'manager_add_currency' %}" class="section_buttons">
+    <a href="{% url 'manager_add_currencies' %}" class="section_buttons">
         <div class="withdrawals_head">
             Add Currency
         </div>
@@ -65,6 +65,10 @@
             <label>Currency to Dollar($)</label>
             <input type="text" class="input01" value="{{ p.currency_to_dollar }}" readonly/>
         </div>
+        <div class="form_textarea">
+            <label>CoinGecko ID</label>
+            <input type="text" class="input01" name="coingecko_id" value="{{ p.coingecko_id }}" readonly/>
+        </div>
         <div class="input_fields">
             <div class="form_textarea">
                 <label>Currency Attribute</label>
@@ -76,11 +80,11 @@
             </div>
         </div>
         <button type="submit">Update</button>
+        <a href="{% url 'manager_delete_currencies' p.uid %}" class="currencies_button_delete">
+            <span>Delete</span>
+        </a>
     </form>
-    <form method="post" action="{% url 'manager_delete_currencies' p.uid %}">
-        {% csrf_token %}
-        <button type="submit">Delete</button>
-    </form>
+        
     {% endfor %}
     {% endif %}
 </div>

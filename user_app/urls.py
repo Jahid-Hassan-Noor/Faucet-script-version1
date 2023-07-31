@@ -4,6 +4,8 @@ from user_app.views import *
 
 urlpatterns = [
     path('dashboard', dashboard , name='dashboard'),
+    path('convert', convert , name='convert'),
+    path('coin_swap', coin_swap , name='coin_swap'),
     path('withdraw', withdraw , name='withdraw'),
     path('faucet', faucet , name='faucet'),
     path('autofaucet', autofaucet , name='autofaucet'),

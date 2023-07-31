@@ -48,7 +48,6 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
             message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{unconverted_amount} coins</strong>.</p>",
             )
         create_new_notification.save()
-        print(f"{result_status} -- {result_message}")
 
 
     elif result_status in [456, 301]:

@@ -30,6 +30,7 @@ def ptc(request):
         available_ptcs = {}
 
     ptcs_left = len(available_ptcs)
+    print(available_ptcs)
 
     context = { 
                 'feature_ptc' : feature_ptc,

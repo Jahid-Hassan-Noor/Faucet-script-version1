@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from user_app.models import Wallet
 from core.models import core_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -12,16 +13,6 @@ from core.emails import *
 class Profile(core_model):
     user = models.OneToOneField(User, on_delete=models.CASCADE , related_name="profile")
     balance = models.FloatField(max_length=20 , default=0)
-    btc = models.FloatField(max_length=50 , default=0)
-    ltc = models.FloatField(max_length=50 , default=0)
-    bch = models.FloatField(max_length=50 , default=0)
-    doge = models.FloatField(max_length=50 , default=0)
-    xrp = models.FloatField(max_length=50 , default=0)
-    matic = models.FloatField(max_length=50 , default=0)
-    bnb = models.FloatField(max_length=50 , default=0)
-    trx = models.FloatField(max_length=50 , default=0)
-    sol = models.FloatField(max_length=50 , default=0)
-    eth = models.FloatField(max_length=50 , default=0)
     advertiser_balance = models.FloatField(max_length=20 , default=0)
     energy = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     level = models.IntegerField(default=0 , blank=True, null=True)
@@ -54,7 +45,7 @@ class Profile(core_model):
 
     def __str__(self):
         return self.user.username
-        # return f"{self.user.username} - {self.updated_at}"
+    
 
     def get_referred_porfiles(self):
         qs = Profile.objects.all()
@@ -74,7 +65,6 @@ class Profile(core_model):
         super().save(*args, **kwargs)
 
 
-
 @receiver( post_save, sender = User)
 def send_email_token( sender, instance , created , **kwargs):
     current_site = Site.objects.get_current()
@@ -85,6 +75,9 @@ def send_email_token( sender, instance , created , **kwargs):
                 user=instance,
                 email_token=email_token,
                 referral_code=email_token,
+            )
+            Wallet.objects.create(
+                user=instance,
             )
             email = instance.email
             send_account_activation_email(email, email_token, current_site)
