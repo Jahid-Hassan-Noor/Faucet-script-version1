@@ -1,6 +1,6 @@
 import requests
-from home.models import *
-from notifications.models import *
+from home.models import Setting, Profile, Withdrawal
+from notifications.models import Notification
 
 
 

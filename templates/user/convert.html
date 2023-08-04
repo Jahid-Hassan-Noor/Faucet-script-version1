@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/deposit.css">
+<link rel="stylesheet" href="/static/css/user/convert.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -15,58 +15,60 @@
 
 {% include 'includes/beautyToast.html' %}
 
+<ul class="box-info">
+  <li>
+      <i class='bx bxs-coupon'></i>
+      <span class="text">
+      <h3> {{ request.user.profile.balance }} </h3>
+      <p>Tokens</p>
+      </span>
+  </li>
+</ul>
+
+<!-- Form of Creating New PTC Ads -->
+<form method="post" class="convert_token_form">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Convert Token to Crypto</span>
+  </div>
+
+  <label>
+    <input required type="text" class="input amount" name="amount"/>
+    <span>Tokens</span>
+  </label>
+
+  <div class="select_convert_token_option">
+    <select name="currency">
+    <option value="" hidden>Select Currency</option>
+
+      {% if wallet %}
+      {% for key, value in wallet.items %}
+      <option value="{{ key }}">{{ key }}</option>
+      {% endfor %}
+      {% endif %}
+
+    </select>
+
+  </div>
+    <button type="submit">Convert</button>
+</form>
+
 <!-- Box of showing setting Data -->
 
 <ul class="box-info">
-    <li>
-        <i class='bx bxs-coupon'></i>
-        <span class="text">
-        <h3>595</h3>
-        <p>Tokens</p>
-        </span>
-    </li>
     
-    {% for currency in currencies %}
+    {% for key, value in wallet.items %}
     
     <li>
-        <i class='bx bxs-megaphone'></i>
+        <img src="/static/img/currencies/{{ key }}.png" alt="" class="currencies_img">
         <span class="text">
-            <h3>{{ request.user.profile.balance }}</h3>
-            <p> Balance</p>
+            <h3>{{ value }}</h3>
+            <p> <b> {{ key }} </b> </p>
         </span>
     </li>
     {% endfor %}
 </ul>
-
-<!-- Transfer Balance Card --> 
-<div class="transfer_card_container">
-
-    <!-- <div class="ads-codes">{{ deposit_left }}</div> -->
-
-    <div class="transfer_card">
-        <div class="icon"><i class='bx bx-transfer-alt'></i></div>
-        <div class="content">
-            <span class="title">Transfer Balance</span>
-            <p class="message">Once you transfer the balance to advertiser balance, you won't be able to retrieve it. The process is irreversible.</p>
-        </div>
-
-            <form method="post" class="claim__faucet">
-                {% csrf_token %}
-                <div class="input-field">
-                    <input type="text" id="transfer-token-amount" name="transfer-token-amount" placeholder="Enter token amount" required>
-                    <i class='bx bxs-dollar-circle' ></i>
-                </div>
-                <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
-                <div class="actions">
-                    <button type="submit" class="transfer">Transfer</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- <div class="ads-codes">{{ deposit_right }}</div> -->
-
-</div>
 
 
 {% endblock content %}

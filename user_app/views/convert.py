@@ -4,12 +4,12 @@ from manager_app.models import Available_currency
 from django.shortcuts import render , redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.db.models import F
 # from user_app.coingecko import get_crypto_price
 
 
 @login_required(login_url='login')
 def convert(request):
-    # profile = Profile.objects.get(user = request.user)
     wallet = Wallet.objects.get(user = request.user)
     currencies = Available_currency.objects.filter(is_active = True).values("currency_code")
     currencies_dict = dict(enumerate(currencies))
@@ -19,40 +19,66 @@ def convert(request):
     values = []
     for c in currencies:
         values.append(getattr(wallet, c))
-        
-    print(values)
+
+    dictionary = {}
+    for i in range(len(currencies)):
+        dictionary[currencies[i]] = values[i]
 
     context = {
-        "currencies": currencies,
+        "wallet": dictionary,
     }
+
+    if request.method == 'POST':
+        amount = request.POST.get('amount')
+        currency = request.POST.get('currency')
+
+        
+        try:
+            amount = float(amount)
+        except Exception:
+            messages.warning(request, "Please enter a valid amount.")
+            return redirect("convert")
+
+        profile = Profile.objects.get(user = request.user)
+        wallet = Wallet.objects.get(user = request.user)
+        selected_currency = Available_currency.objects.get(currency_code = currency)
+        token_balance = profile.balance
+        currency_balance = getattr(wallet, currency)
+        token_to_currency = selected_currency.token_to_currency
+
+        if amount > token_balance:
+
+            messages.success(request, "Not enough tokens.")
+            return redirect("convert")
+        
+        if currency == "":
+
+            messages.warning(request, "Please select a currency.")
+            return redirect("convert")
+
+        crypto_amount = token_balance * token_to_currency
+        print(token_to_currency)
+        print(crypto_amount)
+        print(currency_balance)
+        updated_currency = currency_balance + crypto_amount
+        # updated_currency = F(currency_balance) + crypto_amount
+        update_fields = {currency : updated_currency}
+
+
+        Wallet.objects.filter( user = request.user ).update(
+                    **update_fields
+                )
+        # Wallet.objects.filter( user = request.user ).update(
+        #             currency_balance = updated_currency
+        #         )
+        messages.success(request, f"Convertion Successfull.")
+        return redirect("convert")
+
+
+
     
     return render(request , "user/convert.html" , context)
 
-
-
-@login_required(login_url='login')
-def user_add_currencies(request):
-
-    if request.method == 'POST':
-        title = request.POST.get('title')
-        currency = request.POST.get('currency')
-        currency_code = request.POST.get('currency_code')
-        coingecko_id = request.POST.get('coingecko_id')
-        minimum_withdraw = request.POST.get('minimum_withdraw')
-
-        #Create new withdrawal history
-        add_currency = Available_currency( 
-            title = title,
-            currency = currency,
-            currency_code = currency_code,
-            coingecko_id = coingecko_id,
-            minimum_withdraw = minimum_withdraw
-        )
-        add_currency.save()
-        messages.success(request, "Added Successfully.")
-        return redirect("user_currencies")
-
-    return render(request , "user/add_currencies.html")
 
 
 

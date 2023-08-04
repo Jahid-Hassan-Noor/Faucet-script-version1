@@ -1,20 +1,34 @@
 from manager_app.models import *
+from home.models import Profile
 from django.shortcuts import render , redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from user_app.models import Wallet
+
 # from user_app.coingecko import get_crypto_price
 
 
 @login_required(login_url='login')
 def coin_swap(request):
-    currencies = Available_currency.objects.filter(is_active = True)
+    wallet = Wallet.objects.get(user = request.user)
+    currencies = Available_currency.objects.filter(is_active = True).values("currency_code")
+    currencies_dict = dict(enumerate(currencies))
 
+    currencies = [inner_dict['currency_code'] for inner_dict in currencies_dict.values()]
+
+    values = []
+    for c in currencies:
+        values.append(getattr(wallet, c))
+
+    dictionary = {}
+    for i in range(len(currencies)):
+        dictionary[currencies[i]] = values[i]
 
     context = {
-        "currencies": currencies,
+        "wallet": dictionary,
     }
-    
-    return render(request , "user/convert.html" , context)
+
+    return render(request , "user/coin_swap.html" , context)
 
 
 

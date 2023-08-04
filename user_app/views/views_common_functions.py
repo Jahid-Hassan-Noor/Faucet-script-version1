@@ -1,4 +1,4 @@
-from home.models import *
+from home.models import Profile
 
 # General functions which will be used in many views 
 

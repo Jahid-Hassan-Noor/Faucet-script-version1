@@ -2,9 +2,10 @@ from django.shortcuts import render , redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from django.http import JsonResponse
-from home.models import *
+from home.models import Profile
+from django.contrib.auth.models import User
 from user_app.models import *
-from user_app.views.views_common_functions import *
+from user_app.views.views_common_functions import convert_userdata_in_MK
 from django.core.paginator import Paginator
 
 

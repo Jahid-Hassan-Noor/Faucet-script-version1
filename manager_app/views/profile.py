@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpResponseRedirect
-from home.models import *
+from home.models import Profile
 
 
 @staff_member_required(login_url='error500')

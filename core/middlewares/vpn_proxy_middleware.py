@@ -2,7 +2,8 @@ from user_app.views.views_common_functions import get_ip_address
 from django.shortcuts import redirect
 from django.contrib import messages
 from django.contrib.auth import logout as auth_logout
-from user_app.models import *
+from manager_app.models import Blocked_ip
+
 
 def vpn_proxy_checker(get_response):
     def checking(request):

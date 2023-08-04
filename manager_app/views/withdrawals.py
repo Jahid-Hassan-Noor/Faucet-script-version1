@@ -2,10 +2,10 @@ from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 # from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-from home.models import *
+from home.models import Withdrawal
 # from user_app.models import *
-from manager_app.models import *
-from user_app.views.views_common_functions import *
+from manager_app.models import Payment_request, Available_currency
+# from user_app.views.views_common_functions import 
 from django.core.paginator import Paginator
 from manager_app.faucetpay import faucetpay_payment
 

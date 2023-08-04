@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-from manager_app.models import *
+from manager_app.models import Blocked_ip
 from django.core.paginator import Paginator
 
 

@@ -2,8 +2,7 @@ from django.shortcuts import render , redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from django.http import HttpResponseRedirect
-from user_app.models import *
-from manager_app.models import *
+from manager_app.models import Ptc_option, Feature
 
 
 @staff_member_required(login_url='error500')

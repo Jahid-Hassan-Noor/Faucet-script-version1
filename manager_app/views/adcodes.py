@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-from home.models import *
+from home.models import Ads_code
 
 
 @staff_member_required(login_url='error500')

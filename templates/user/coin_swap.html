@@ -1,0 +1,79 @@
+{% extends "user/base.html" %}
+
+{% block title %}Swap Coins{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/convert.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block coin_swap_active %}active{% endblock coin_swap_active %}
+{% block page_name %}Swap Coins{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<!-- Convert Token to Crypto Card --> 
+<!-- Form of Creating New PTC Ads -->
+<form method="post" class="convert_token_form">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Convert Token to Crypto</span>
+  </div>
+
+  <label>
+    <input required type="text" class="input amount" name="amount"/>
+    <span>Amoun to Swap</span>
+  </label>
+
+  <div class="select_convert_token_option">
+    <select name="ptc_option_name">
+    <option value="" hidden>Select Currency</option>
+
+      {% if wallet %}
+      {% for key, value in wallet.items %}
+      <option value="{{ key }}">{{ key }}</option>
+      {% endfor %}
+      {% endif %}
+
+    </select>
+
+  </div>
+    <button type="submit">Swap</button>
+</form>
+
+<!-- Box of showing setting Data -->
+
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-coupon'></i>
+        <span class="text">
+        <h3>{{ request.user.profile.balance }}</h3>
+        <p>Tokens</p>
+        </span>
+    </li>
+    
+    {% for key, value in wallet.items %}
+    
+    <li>
+        <img src="/static/img/currencies/{{ key }}.png" alt="" class="currencies_img">
+        <span class="text">
+            <h3>{{ value }}</h3>
+            <p> <b> {{ key }} </b> </p>
+        </span>
+    </li>
+    {% endfor %}
+</ul>
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/profile.js"></script>
+{% endblock javascripts %}

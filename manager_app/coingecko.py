@@ -1,5 +1,5 @@
 import requests
-from manager_app.models import *
+from manager_app.models import Available_currency
 from home.models import Setting
 
 
