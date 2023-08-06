@@ -7,7 +7,7 @@
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 <style>
-  .coingecko_coin_id {
+  .disclaimer {
     background-color: var(--light);
     color: var(--red);
     font-size: 15px;
@@ -28,7 +28,9 @@
 {% block content %} 
 {% include 'includes/beautyToast.html' %}
 
-<p class="coingecko_coin_id">Note: Get CoinGecko Coin ID from "https://api.coingecko.com/api/v3/coins/list" this link. If you don't add Coin ID from CoinGecko correctly, the currency you added will not update automatically and your website may face errors.</p>
+<p class="disclaimer">Note: Get CoinGecko Coin ID from "https://api.coingecko.com/api/v3/coins/list" this link.
+  If you don't add Coin ID from CoinGecko correctly, the currency you added will not update automatically and your website may face errors.
+</p>
 
 <form method="post" class="feature_form">
     {% csrf_token %}

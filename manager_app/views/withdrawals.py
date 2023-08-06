@@ -1,11 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
-# from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
 from home.models import Withdrawal
-# from user_app.models import *
 from manager_app.models import Payment_request, Available_currency
-# from user_app.views.views_common_functions import 
 from django.core.paginator import Paginator
 from manager_app.faucetpay import faucetpay_payment
 
@@ -41,15 +38,13 @@ def manager_confirm_payment(request , uid):
     if request.method == 'POST':
         withdraw_request = Payment_request.objects.get( pk = uid )
         username = withdraw_request.username
-        user_uid = withdraw_request.user_uid
+        wallet_uid = withdraw_request.wallet_uid
         address = withdraw_request.address
         currency = withdraw_request.currency
         currency_code = withdraw_request.currency_code
         transiction_id = withdraw_request.uid
-        selected_currency = Available_currency.objects.get(currency = currency)
-        satoshi_to_token = selected_currency.satoshi_to_token
-        amount = float(withdraw_request.amount) / satoshi_to_token
-        faucetpay_payment(address, amount, currency, currency_code, username, satoshi_to_token, transiction_id, user_uid)
+        amount = float(withdraw_request.amount)
+        faucetpay_payment(address, amount, currency, currency_code, username, transiction_id, wallet_uid)
         withdraw_request.delete()
         messages.success(request, "Withdrawal Request Confirmed.")
         return redirect("manager_withdraw_requests")

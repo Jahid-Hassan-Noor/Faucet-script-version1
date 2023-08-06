@@ -3,10 +3,10 @@ from django.contrib import messages
 from django.db.models import Q
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
-from home.models import *
-from manager_app.models import *
-from user_app.models import *
-from user_app.views.views_common_functions import *
+from home.models import Profile , Setting
+from manager_app.models import Feature
+from user_app.models import Ptc_ad , Ptc_history
+from user_app.views.views_common_functions import bonus_percent_function , getting_referrer_profile_function , getting_referrer_referral_rewards_function , getting_referrer_uid_function
 
 
 @login_required(login_url='login')

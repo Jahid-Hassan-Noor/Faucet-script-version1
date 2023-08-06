@@ -2,16 +2,65 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from user_app.models import *
-from manager_app.models import *
-from user_app.views.views_common_functions import *
+from user_app.models import Faucet_history, Wallet
+from manager_app.models import Available_currency
+from home.models import Setting, Profile
+from manager_app.models import Feature
+from user_app.views.views_common_functions import bonus_percent_function, getting_referrer_uid_function , getting_referrer_profile_function , getting_referrer_referral_rewards_function
 from home.forms import CaptchaVerify
 from django.db.models import Q
 from datetime import date
 
 
+
+
+
 @login_required(login_url='login')
 def faucet(request):
+    
+    # Getting Settings 
+    faucet_token_setting = Setting.objects.get( setting_name = "faucet_token_reward" )
+
+    # Converting Settings Value 
+    faucet_token = float(faucet_token_setting.setting_value)
+
+
+    wallet = Wallet.objects.get(user = request.user)
+    currencies = Available_currency.objects.filter(is_active = True).values("currency_code")
+    currencies_dict = dict(enumerate(currencies))
+
+    currencies = [inner_dict['currency_code'] for inner_dict in currencies_dict.values()]
+
+    values = []
+    for c in currencies:
+
+        selected_currency = Available_currency.objects.get(currency_code = c)
+        token_to_currency = selected_currency.token_to_currency
+        reward_in_crypto = token_to_currency * faucet_token
+        values.append(reward_in_crypto)
+
+    dictionary = {}
+    for i in range(len(currencies)):
+        dictionary[currencies[i]] = values[i]
+
+
+    context = {
+        "reward": dictionary,
+    }
+
+    
+    return render(request , "user/faucet.html" , context)
+
+
+
+
+
+
+
+@login_required(login_url='login')
+def faucet_claim(request, key):
+
+    corrency_code = key
     captcha_field = CaptchaVerify()
     # Getting user account access
     profile = Profile.objects.get(user = request.user)
@@ -121,4 +170,4 @@ def faucet(request):
             messages.success(request, f"{faucet_token_with_commission} tokens have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
-    return render(request , "user/faucet.html" , context)
+    return render(request , "user/faucet_claim.html" , context)

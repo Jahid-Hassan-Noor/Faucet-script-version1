@@ -1,0 +1,106 @@
+{% extends "user/base.html" %}
+
+{% block title %}Faucet{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/faucet.css">
+
+{% endblock stylesheets %}
+{% block faucet_active %}active{% endblock faucet_active %}
+{% block page_name %}Faucet{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_faucet.is_on %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-coupon'></i>
+        <span class="text">
+            <h3>{{ faucet_token }}</h3>
+            <p>Token Rewards</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ level_bonus }}</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+    <li>
+        <i class="bx bxs-bolt"></i>
+        <span class="text">
+            <h3>{{ faucet_energy }}</h3>
+            <p>Energy Gain</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-time-five'></i>
+        <span class="text">
+            <h3 class="timer_from_model" id="timer-from-model">{{ faucet_wait }}</h3>
+            <h3 id="faucet-timer"></h3>
+            <p>Timer</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bx-question-mark'></i>
+        <span class="text">
+            <h3>{{ claims_left }}/{{ max_faucet_claims_per_day }}</h3>
+            <p>Claims Left</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ feature_faucet.top_ads }}</div>
+
+<!-- Faucet Claim Container -->
+
+
+<div class="faucet_container">
+
+    <div class="ads-codes">{{ feature_faucet.left_ads }}</div>
+    
+    <div class="faucet">
+        <span class="faucet_header">Claim Faucet Rewards</span>
+        <div class="faucet__reward">
+            <p> {{ faucet_token_with_commission }} </p>
+        </div>
+
+        <form method="post" class="claim__faucet">
+            {% csrf_token %}
+            <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait }}</span>
+            <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
+            <div class="ads-codes">{{ feature_faucet.bottom_ads }}</div>
+            <div class="captcha_field">
+            {{ captcha.captcha }}
+            </div>
+            <div class="claim__div">
+                <button disabled type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="ads-codes">{{ feature_faucet.left_ads }}</div>
+
+</div>
+
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/faucet.js"></script>
+
+{% endblock javascripts %}

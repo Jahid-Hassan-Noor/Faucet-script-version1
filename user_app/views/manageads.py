@@ -1,12 +1,11 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-from home.models import *
-from user_app.models import *
+from home.models import Profile, Ads_code
+from user_app.models import Ptc_ad
+from manager_app.models import Feature
 from django.core.paginator import Paginator
 from django.db.models import Q
-from user_app.views.views_common_functions import *
 
 
 @login_required(login_url='login')

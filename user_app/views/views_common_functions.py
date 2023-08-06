@@ -10,7 +10,6 @@ def bonus_percent_function(a,b):
 
 # Function of Converting data in Million, Kilo
 def convert_userdata_in_MK(a):
-    # sourcery skip: extract-duplicate-method, lift-return-into-if
     if a > 10000 and a < 1000000:
         converted_data = a / 1000
         round_data = round(converted_data,2)

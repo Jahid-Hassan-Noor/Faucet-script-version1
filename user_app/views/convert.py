@@ -4,8 +4,6 @@ from manager_app.models import Available_currency
 from django.shortcuts import render , redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.db.models import F
-# from user_app.coingecko import get_crypto_price
 
 
 @login_required(login_url='login')
@@ -45,6 +43,7 @@ def convert(request):
         token_balance = profile.balance
         currency_balance = getattr(wallet, currency)
         token_to_currency = selected_currency.token_to_currency
+        token_to_currency = round( token_to_currency , 10)
 
         if amount > token_balance:
 
@@ -56,55 +55,30 @@ def convert(request):
             messages.warning(request, "Please select a currency.")
             return redirect("convert")
 
-        crypto_amount = token_balance * token_to_currency
+        crypto_amount = amount * token_to_currency
+        updated_balance = token_balance - amount
+        updated_currency = currency_balance + crypto_amount
+        updated_currency = "{:.11f}".format(updated_currency)
+        update_fields = {currency : updated_currency}
+        crypto_amount = "{:.11f}".format(crypto_amount)
         print(token_to_currency)
         print(crypto_amount)
+        print(amount)
         print(currency_balance)
-        updated_currency = currency_balance + crypto_amount
-        # updated_currency = F(currency_balance) + crypto_amount
-        update_fields = {currency : updated_currency}
+        print(updated_currency)
 
+
+        Profile.objects.filter( user = request.user ).update(
+                    balance = updated_balance
+                )
 
         Wallet.objects.filter( user = request.user ).update(
                     **update_fields
                 )
-        # Wallet.objects.filter( user = request.user ).update(
-        #             currency_balance = updated_currency
-        #         )
         messages.success(request, f"Convertion Successfull.")
         return redirect("convert")
-
-
 
     
     return render(request , "user/convert.html" , context)
 
-
-
-
-@login_required(login_url='login')
-def user_update_currencies(request, uid):
-
-    if request.method == 'POST':
-        currency_status = request.POST.get('currency_status')
-        title = request.POST.get('title')
-        minimum_withdraw = request.POST.get('minimum_withdraw')
-
-        try:
-            minimum_withdraw = float(minimum_withdraw)
-        except Exception:
-            messages.warning(request, "Please enter a valid amount.")
-            return redirect("user_currencies")
-
-        checkbox_value = currency_status == "on"
-
-        Available_currency.objects.filter( uid = uid ).update( 
-                is_active = checkbox_value,
-                title = title,
-                minimum_withdraw = minimum_withdraw,
-                )
-
-        messages.success(request, "Updaated Successfully.")
-        return redirect("user_currencies")
-    return redirect("user_currencies")
 

@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-from home.models import *
-from user_app.views.views_common_functions import *
+from django.http import HttpResponseRedirect
+from home.models import Ads_code, Profile, Setting
+from django.contrib.auth.models import User
 import requests
 
 

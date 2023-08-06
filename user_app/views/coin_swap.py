@@ -93,16 +93,3 @@ def user_delete_currencies(request, uid):
     currency.delete()
     messages.success(request, "Deleted Successfully.")
     return redirect("user_currencies")
-
-
-
-# @login_required(login_url='login')
-# def user_refresh_currencies(request):
-
-#     if request.method == 'POST':
-
-#         return_result = get_crypto_price()
-#         messages.success(request, return_result)
-#         return redirect("user_currencies")
-
-#     return redirect("user_currencies")

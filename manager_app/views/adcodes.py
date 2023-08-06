@@ -20,6 +20,10 @@ def manager_adcodes(request):
     dashboard_after_stats_ad_setting = Ads_code.objects.get( code_tag = "dashboard_after_stats" )
     dashboard_before_referrals_ad_setting = Ads_code.objects.get( code_tag = "dashboard_before_referrals" )
 
+    # Withdraw page 2 template
+    withdraw_top_ad_setting = Ads_code.objects.get( code_tag = "withdraw_top" )
+    withdraw_before_captcha_ad_setting = Ads_code.objects.get( code_tag = "withdraw_before_captcha" )
+
     # Profile template
     profile_left_ad_setting = Ads_code.objects.get( code_tag = "profile_left" )
     profile_right_ad_setting = Ads_code.objects.get( code_tag = "profile_right" )
@@ -59,6 +63,10 @@ def manager_adcodes(request):
     dashboard_after_stats_ad = dashboard_after_stats_ad_setting.ads_code
     dashboard_before_referrals_ad = dashboard_before_referrals_ad_setting.ads_code
 
+    # Withdraw page 2 Template 
+    withdraw_top_ad = withdraw_top_ad_setting.ads_code
+    withdraw_before_captcha_ad = withdraw_before_captcha_ad_setting.ads_code
+
     # Profile Template 
     profile_left_ad = profile_left_ad_setting.ads_code
     profile_right_ad = profile_right_ad_setting.ads_code
@@ -87,44 +95,47 @@ def manager_adcodes(request):
 
 
     context = {
-            # Home Template 
-            'home_before_stats': home_before_stats_ad,
-            'home_before_payment_proofs': home_before_payment_proofs_ad,
+        # Home Template 
+        'home_before_stats': home_before_stats_ad,
+        'home_before_payment_proofs': home_before_payment_proofs_ad,
 
-            # Base Template 
-            'website_top': website_top_ad,
-            'website_footer': website_footer_ad,
+        # Base Template 
+        'website_top': website_top_ad,
+        'website_footer': website_footer_ad,
 
-            # Dashboard Template 
-            'dashboard_after_stats': dashboard_after_stats_ad,
-            'dashboard_before_referrals': dashboard_before_referrals_ad,
+        # Dashboard Template 
+        'dashboard_after_stats': dashboard_after_stats_ad,
+        'dashboard_before_referrals': dashboard_before_referrals_ad,
 
-            # Profile Template 
-            'profile_left': profile_left_ad,
-            'profile_right': profile_right_ad,
+        # Withdraw page 2 Template 
+        'withdraw_top': withdraw_top_ad,
+        'withdraw_before_captcha': withdraw_before_captcha_ad,
 
-            # Settings Template 
-            'settings_left': settings_left_ad,
-            'settings_right': settings_right_ad,
-            'settings_before_pass_reset': settings_before_pass_reset_ad,
+        # Profile Template 
+        'profile_left': profile_left_ad,
+        'profile_right': profile_right_ad,
 
-            # Notifications Template 
-            'notifications_top': notifications_top_ad,
-            'notifications_before_pagination': notifications_before_pagination_ad,
+        # Settings Template 
+        'settings_left': settings_left_ad,
+        'settings_right': settings_right_ad,
+        'settings_before_pass_reset': settings_before_pass_reset_ad,
 
-            # Deposit Template 
-            'deposit_left': deposit_left_ad,
-            'deposit_right': deposit_right_ad,
+        # Notifications Template 
+        'notifications_top': notifications_top_ad,
+        'notifications_before_pagination': notifications_before_pagination_ad,
 
-            # Create-Ads Template 
-            'create_ads_before_create_new': create_ads_before_create_new_ad,
-            # 'settings_right': settings_right_ad,
+        # Deposit Template 
+        'deposit_left': deposit_left_ad,
+        'deposit_right': deposit_right_ad,
 
-            # Login Register Template 
-            'login_before_captcha': login_before_captcha_ad,
-            'register_before_captcha': register_before_captcha_ad,
-            
+        # Create-Ads Template 
+        'create_ads_before_create_new': create_ads_before_create_new_ad,
+        # 'settings_right': settings_right_ad,
 
+        # Login Register Template 
+        'login_before_captcha': login_before_captcha_ad,
+        'register_before_captcha': register_before_captcha_ad,
+        
     }
     
     return render(request , "manager/adcodes.html", context)
@@ -139,6 +150,8 @@ def manager_update_horizontal_adcodes(request):
         website_footer = request.POST.get('website_footer')
         dashboard_after_stats = request.POST.get('dashboard_after_stats')
         dashboard_before_referrals = request.POST.get('dashboard_before_referrals')
+        withdraw_top = request.POST.get('withdraw_top')
+        withdraw_before_captcha = request.POST.get('withdraw_before_captcha')
         settings_before_pass_reset = request.POST.get('settings_before_pass_reset')
         notifications_top = request.POST.get('notifications_top')
         notifications_before_pagination = request.POST.get('notifications_before_pagination')
@@ -161,6 +174,12 @@ def manager_update_horizontal_adcodes(request):
                 )
         Ads_code.objects.filter( code_tag = "dashboard_before_referrals" ).update(  
                     ads_code = dashboard_before_referrals,
+                )
+        Ads_code.objects.filter( code_tag = "withdraw_top" ).update(  
+                    ads_code = withdraw_top,
+                )
+        Ads_code.objects.filter( code_tag = "withdraw_before_captcha" ).update(  
+                    ads_code = withdraw_before_captcha,
                 )
         Ads_code.objects.filter( code_tag = "settings_before_pass_reset" ).update(  
                     ads_code = settings_before_pass_reset,

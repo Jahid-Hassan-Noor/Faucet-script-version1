@@ -1,3 +1,4 @@
+/* Withdraw Page 1  */
 #content .withdraw_header {
   margin-top: 36px;
   color: var(--dark);
@@ -44,9 +45,10 @@
   text-overflow: ellipsis;
 }
 
-#content .wallet_currency-text .user__username {
+#content .wallet_currency-text .currency_code_uppercase {
   font-size: 2rem;
   font-weight: 600;
+  text-transform: uppercase;
 }
 
 .wallet_currency-text .information {
@@ -123,37 +125,21 @@
 
 
 
+/* Withdraw Page 2  */
+#content .disclaimer {
+  background-color: var(--light);
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 10px auto;
+}
 
+/* Create Ads form starts from here  */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Withdraw form starts from here  */
-/* 
 .withdraw_form {
   margin: 2rem 0;
   flex-direction: column;
@@ -180,7 +166,6 @@
   grid-template-columns: repeat(2, 1fr);
   grid-gap: 24px;
   margin-top: 36px;
-  margin-bottom: 20px;
 }
 
 .withdraw_form label {
@@ -235,27 +220,20 @@
   border-radius: 5px;
 }
 
-.withdraw_form label .input01 + span {
-  position: absolute;
-  left: 10px;
-  top: 50px;
-  color: grey;
-  font-size: 0.9em;
+.withdraw_form .form_textarea label {
+  margin: 20px auto 5px 5px;
+  color: var(--dark);
+  font-size: 20px;
+  font-weight: 600;
   cursor: text;
   transition: 0.3s ease;
 }
 
-.withdraw_form label .input01:placeholder-shown + span {
+.withdraw_form .input01:placeholder-shown {
   top: 40px;
   font-size: 0.9em;
 }
 
-.withdraw_form label .input01:focus + span,
-.withdraw_form label .input01:valid + span {
-  top: 50px;
-  font-size: 0.7em;
-  font-weight: 600;
-}
 
 select {
   appearance: none;
@@ -269,12 +247,12 @@ select {
   background-color: #2c3e50;
   cursor: pointer;
 }
-/* 
- Remove IE arrow 
+
+/* Remove IE arrow */
 select::-ms-expand {
   display: none;
 }
- Custom Select wrapper 
+/* Custom Select wrapper */
 .select_withdraw_option {
   background-color: #2c3e50;
   position: relative;
@@ -284,7 +262,7 @@ select::-ms-expand {
   border-radius: 0.25em;
   overflow: hidden;
 }
- Arrow 
+/* Arrow */
 .select_withdraw_option::after {
   content: "\25BC";
   position: absolute;
@@ -295,7 +273,7 @@ select::-ms-expand {
   transition: 0.25s all ease;
   pointer-events: none;
 }
- Transition 
+/* Transition */
 .select_withdraw_option:hover::after {
   color: #f39c12;
 }
@@ -303,6 +281,7 @@ select::-ms-expand {
 .captcha_field{
   display: flex;
   justify-content: center;
+  margin-top: 10px;
 }
 
 .withdraw_form button {
@@ -355,13 +334,7 @@ select::-ms-expand {
   transition: background 0s;
 }
 
- Media Queries 
-
-@media screen and (max-width: 1080px) {
-  .withdraw_option_data {
-    grid-template-columns: 1fr;
-  }
-}
+/* Media Queries */
 
 @media screen and (max-width: 780px) {
   #content .withdraw_options_body {
@@ -394,8 +367,3 @@ select::-ms-expand {
   }
 }
 
-@media screen and (max-width: 400px) {
-  .withdraw_option_container {
-    padding: 15px;
-  }
-} */

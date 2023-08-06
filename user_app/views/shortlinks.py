@@ -6,10 +6,11 @@ import requests
 import uuid
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
-from home.models import *
-from manager_app.models import *
-from user_app.models import *
-from user_app.views.views_common_functions import *
+from home.models import Setting, Profile
+from django.contrib.sites.models import Site
+from manager_app.models import Feature, Shortlink
+from user_app.models import Shortlink_history
+from user_app.views.views_common_functions import bonus_percent_function, getting_referrer_profile_function, getting_referrer_referral_rewards_function, getting_referrer_uid_function
 
 
 @login_required(login_url='login')

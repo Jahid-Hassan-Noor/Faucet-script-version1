@@ -51,10 +51,11 @@ class Blocked_ip(models.Model):
 class Payment_request(core_model):
     username = models.CharField(max_length=100 , null=True , blank=True)
     user_uid = models.CharField(max_length=100 , null=True , blank=True)
+    wallet_uid = models.CharField(max_length=100 , null=True , blank=True)
     address = models.CharField(max_length=150 , null=True , blank=True)
     currency_code = models.CharField(max_length=100 , null=True , blank=True)
     currency = models.CharField(max_length=100 , null=True , blank=True)
-    amount = models.IntegerField(default=0)
+    amount = models.FloatField(default=0)
     request_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
     def __str__(self):
@@ -66,7 +67,7 @@ class Available_currency(core_model):
     is_active = models.BooleanField(default=True)
     title = models.CharField(max_length=100, default="Bitcoin")
     minimum_withdraw = models.FloatField(default=0)
-    coingecko_id = models.CharField(max_length=100, default="btc" )
+    coingecko_id = models.CharField(max_length=100, default="bitcoin" )
     currency_code = models.CharField(max_length=100, default="btc" )
     currency = models.CharField(max_length=100, default="BTC" )
     token_to_currency = models.FloatField(default=0)
@@ -80,20 +81,19 @@ class Available_currency(core_model):
 def send_payment( sender, instance , created , **kwargs):
     try:
         if created:
-            instant_withdraw_status_setting = Feature.objects.get( feature_name = "instant withdraw" )
+            instant_withdraw_status_setting = Feature.objects.get( feature_name = "instant_withdraw" )
             instant_withdraw_status = instant_withdraw_status_setting.is_on
             if instant_withdraw_status:
                 request_id = instance.uid
                 withdraw_request = Payment_request.objects.get( uid = request_id )
                 username = withdraw_request.username
-                user_uid = withdraw_request.user_uid
+                wallet_uid = withdraw_request.wallet_uid
                 address = withdraw_request.address
                 currency = withdraw_request.currency
                 currency_code = withdraw_request.currency_code
                 transiction_id = withdraw_request.uid
-                selected_currency = Available_currency.objects.get(currency = currency)
                 amount = float(withdraw_request.amount)
-                faucetpay_payment(address, amount, currency, currency_code, username, transiction_id, user_uid)
+                faucetpay_payment(address, amount, currency, currency_code, username, transiction_id, wallet_uid)
                 withdraw_request.delete()
     except Exception as e:
         print(e)

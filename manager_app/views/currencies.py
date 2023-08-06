@@ -1,5 +1,5 @@
 from manager_app.models import Available_currency
-from django.shortcuts import render , redirect
+from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from manager_app.coingecko import get_crypto_price

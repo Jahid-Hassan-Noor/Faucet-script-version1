@@ -2,10 +2,10 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from home.models import *
-from user_app.models import *
-from manager_app.models import *
-from user_app.views.views_common_functions import *
+from home.models import Profile, Setting
+from user_app.models import Autofaucet_history
+from manager_app.models import Feature
+from user_app.views.views_common_functions import bonus_percent_function, getting_referrer_profile_function, getting_referrer_referral_rewards_function, getting_referrer_uid_function
 from home.forms import CaptchaVerify
 
 

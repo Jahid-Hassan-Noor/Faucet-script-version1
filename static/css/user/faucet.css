@@ -42,7 +42,6 @@
 .faucet__reward p {
   margin: 10px 10px;
   color: #000;
-  /* color: var(--dark); */
   background: #fdbd4a;
   padding: 0.4rem 0.5rem;
   display: flex;
@@ -61,6 +60,7 @@
 .captcha_field{
   display: flex;
   justify-content: center;
+  margin-top: 10px;
 }
 
 /* Post form starts from here  */

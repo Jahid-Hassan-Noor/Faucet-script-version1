@@ -2,9 +2,9 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.sites.models import Site
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-from home.models import *
-from user_app.views.views_common_functions import *
+from django.http import HttpResponseRedirect
+from home.models import Profile, Setting, Ads_code
+from user_app.views.views_common_functions import convert_userdata_in_MK
 
 
 @login_required(login_url='login')

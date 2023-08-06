@@ -1,0 +1,89 @@
+{% extends "user/base.html" %}
+
+{% block title %}Withdraw{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/withdraw.css">
+
+{% endblock stylesheets %}
+{% block withdraw_active %}active{% endblock withdraw_active %}
+{% block page_name %}Withdraw{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/sweetalert.html' %}
+
+<p class="disclaimer">Note: If didn't update your withdraw information in the settings menue, then go to settings (Click on the profile image in top-right corner, then go to settings) and update your withdraw account informations.</p>
+
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-coupon'></i>
+        <span class="text">
+            <h3>{{ request.user.profile.balance }}</h3>
+            <p>Tokens</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3>{{ currency_balance }}</h3>
+            <p>{{ currency_details.currency }}</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ withdraw_top }}</div>
+
+
+<!-- Form of Creating New PTC Ads -->
+<form method="post" class="withdraw_form" action="{% url 'withdraw_request' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Withdraw {{ currency_details.title }} </span>
+  </div>
+
+  <label>
+    <input required type="text" class="input ptc_title" name="amount"/>
+    <span>Paste the Amount</span>
+  </label>
+  
+  <div class="select_withdraw_option">
+      <select name="payment_option">
+          <option value="" hidden>Select Payment Option</option>
+          
+          <option value="FaucetPay"> FaycetPay </option>
+          
+      </select>
+  </div>
+
+  <div class="input_fields">
+
+    <div class="form_textarea">
+        <label>Currency</label>
+        <input type="text" class="input01" name="currency_code" value="{{ currency_details.currency_code }}" readonly/>
+    </div>
+    <div class="form_textarea">
+        <label>Minimum Withdraw</label>
+        <input type="text" class="input01" value="{{ currency_details.minimum_withdraw }}" readonly/>
+    </div>
+  </div>
+  <div class="ads-codes">{{ withdraw_before_captcha }}</div>
+  <div class="captcha_field">
+    {{ captcha.captcha }}
+  </div>
+  <button type="submit">Withdraw</button>
+</form>
+
+
+
+{% endblock content %}
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/faucet.js"></script>
+
+{% endblock javascripts %}

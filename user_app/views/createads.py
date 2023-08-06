@@ -2,10 +2,10 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from home.models import *
-from user_app.models import *
-from manager_app.models import *
-from user_app.views.views_common_functions import *
+from home.models import Ads_code , Profile
+from user_app.models import Ptc_ad
+from manager_app.models import Feature , Ptc_option
+from user_app.views.views_common_functions import bonus_percent_function
 
 
 @login_required(login_url='login')

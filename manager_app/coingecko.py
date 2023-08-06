@@ -37,10 +37,8 @@ def get_crypto_price():
             coingecko_id = coin.coingecko_id
 
             currency_to_dollar = data[coingecko_id]['usd']
-            token_to_currency = round((1/(currency_to_dollar * dollar_to_token)), 10)
-            token_to_currency = "{:.10f}".format(token_to_currency)
-
-            print(token_to_currency)
+            token_to_currency = round((1/(currency_to_dollar * dollar_to_token)), 11)
+            token_to_currency = "{:.11f}".format(token_to_currency)
 
             Available_currency.objects.filter( currency_code = currency_code ).update(
                 currency_to_dollar = currency_to_dollar,

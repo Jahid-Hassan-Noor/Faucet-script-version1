@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from django.http import HttpResponseRedirect
-from manager_app.models import Feature , Shortlink
+from manager_app.models import Feature, Shortlink
 from django.core.paginator import Paginator
 
 

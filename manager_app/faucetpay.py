@@ -1,18 +1,20 @@
 import requests
-from home.models import Setting, Profile, Withdrawal
+from home.models import Setting, Withdrawal
+from user_app.models import Wallet
 from notifications.models import Notification
 
 
 
-def faucetpay_payment(address, amount, currency, currency_code, username, satoshi_to_coin, transiction_id, user_uid):
+def faucetpay_payment(address, amount, currency, currency_code, username, transiction_id, wallet_uid):
 
     # api_key = 'YOUR_FAUCETPAY_API_KEY'
     api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
     api_key = api_key_setting.setting_value
+    satoshi_amount = float(amount * 100000000)
 
     payload = {
         'api_key': api_key,
-        'amount': amount,
+        'amount': satoshi_amount,
         'to': address,
         'currency': currency
     }
@@ -22,10 +24,11 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
     result = response.json()
     result_status = result['status']
     result_message = result['message']
-    unconverted_amount = amount * satoshi_to_coin
-    profile = Profile.objects.get(uid = user_uid)
-    user_balance = profile.balance
-    restored_balance = user_balance + unconverted_amount
+    user_wallet = Wallet.objects.get(uid = wallet_uid)
+    currency_balance = getattr(user_wallet, currency_code)
+    restored_balance = float(currency_balance) + amount
+    updated_currency = "{:.11f}".format(restored_balance)
+    update_fields = {currency_code : updated_currency}
     sender_setting = Setting.objects.get( setting_name = "website_name" )
     sender = sender_setting.setting_value
 
@@ -35,7 +38,7 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
             username = username,
             currency = currency,
             currency_code = currency_code,
-            amount = unconverted_amount,
+            amount = amount,
             transiction_id = transiction_id,
         )
         create_new_withdrawal.save()
@@ -45,27 +48,31 @@ def faucetpay_payment(address, amount, currency, currency_code, username, satosh
             sender = sender,
             username = username,
             title = "Payment Successful.",
-            message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{unconverted_amount} coins</strong>.</p>",
+            message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{amount} {currency}</strong>.</p>",
             )
         create_new_notification.save()
 
 
     elif result_status in [456, 301]:
         # Updating User Account
-        Profile.objects.filter( uid = user_uid ).update( balance = restored_balance )
+        Wallet.objects.filter( uid = wallet_uid ).update(
+            **update_fields
+        )
 
         #Create new notification
         create_new_notification = Notification( 
             sender = sender,
             username = username,
             title = "Payment Failed.",
-            message = f"<p>Your payment has been <strong>Failed</strong>. Because, {result_message}</p>",
+            message = f"<p>Your payment has <strong>Failed</strong>. Because, {result_message} Your balance has been restored.</p>",
             )
         create_new_notification.save()
 
     else:
         # Updating User Account
-        Profile.objects.filter( uid = user_uid ).update( balance = restored_balance )
+        Wallet.objects.filter( uid = wallet_uid ).update(
+            **update_fields
+        )
 
         #Create new notification
         create_new_notification = Notification( 
