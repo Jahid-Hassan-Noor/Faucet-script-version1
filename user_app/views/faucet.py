@@ -13,8 +13,6 @@ from datetime import date
 
 
 
-
-
 @login_required(login_url='login')
 def faucet(request):
     
@@ -60,12 +58,17 @@ def faucet(request):
 @login_required(login_url='login')
 def faucet_claim(request, key):
 
-    corrency_code = key
     captcha_field = CaptchaVerify()
+    # Getting data
+    currency_code = key
+    wallet = Wallet.objects.get(user = request.user)
+    wallet_uid = wallet.uid
+    currency_balance = getattr(wallet, currency_code)
+    selected_currency = Available_currency.objects.get(currency_code = currency_code)
+    token_to_currency = selected_currency.token_to_currency
     # Getting user account access
     profile = Profile.objects.get(user = request.user)
     user_uid = profile.uid
-    user_balance = profile.balance
     user_energy = profile.energy
     user_level = profile.level
     user_exp = profile.exp
@@ -92,20 +95,20 @@ def faucet_claim(request, key):
     # Converting Settings Value 
     faucet_wait = int(faucet_wait_setting.setting_value)
     faucet_token = float(faucet_token_setting.setting_value)
+    reward_in_crypto = token_to_currency * faucet_token
     faucet_exp = int(faucet_exp_setting.setting_value)
-    level_bonus = bonus_percent_function(faucet_token, user_level)
+    level_bonus = bonus_percent_function(reward_in_crypto, user_level)
     faucet_energy = float(faucet_energy_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
-    faucet_token_with_commission = faucet_token + level_bonus
+    faucet_reward_with_commission = reward_in_crypto + level_bonus
     max_faucet_claims_per_day = int(max_faucet_claims_per_day_setting.setting_value)
     claims_left = max_faucet_claims_per_day - claims_today
  
     context = { 
                 'feature_faucet' : feature_faucet,
                 'faucet_wait': faucet_wait,
-                'faucet_token' : faucet_token,
-                'faucet_token_with_commission' : faucet_token_with_commission,
+                'faucet_reward' : reward_in_crypto,
                 'level_bonus' :level_bonus,
                 'faucet_energy' : faucet_energy,
                 'claims_left' : claims_left,
@@ -132,7 +135,8 @@ def faucet_claim(request, key):
         update_last_faucet_claim = int(current_time)
         faucet_wait_from_db = int(profile.faucet_wait)
         update_faucet_wait = int(current_time) + faucet_wait
-        update_user_balance = user_balance + faucet_token + level_bonus
+        update_user_balance = currency_balance + faucet_reward_with_commission
+        update_fields = {currency_code : update_user_balance}
         update_user_energy = user_energy + faucet_energy
         update_user_exp = user_exp + faucet_exp
         updated_website_total_tokens_claimed = website_total_tokens_claimed + faucet_token
@@ -155,6 +159,12 @@ def faucet_claim(request, key):
 
             )
 
+            Wallet.objects.filter( uid = wallet_uid ).update(  
+
+                **update_fields
+
+            )
+
             Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
                 setting_value = updated_total_tokens
             )
@@ -167,7 +177,7 @@ def faucet_claim(request, key):
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{faucet_token_with_commission} tokens have been added to your balance.")
+            messages.success(request, f"{faucet_reward_with_commission} tokens have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "user/faucet_claim.html" , context)
