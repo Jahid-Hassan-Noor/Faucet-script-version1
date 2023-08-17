@@ -82,3 +82,42 @@ def update_faucetpay_email(request):
             messages.warning(request, f"{result_message}")
         return redirect("settings")
     return redirect("settings")
+
+@login_required(login_url='login')
+def update_cwallet_email(request):
+    if request.method == 'POST':
+        cwallet_email = request.POST.get('cwallet_email')
+
+            # api_key = 'YOUR_FAUCETPAY_API_KEY'
+        # api_key_setting = Setting.objects.get( setting_name = "cwallet_api" )
+        # api_key = api_key_setting.setting_value
+
+        # payload = {
+        #     'api_key': api_key,
+        #     'address': faucetpay_email,
+        # }
+        # url = 'https://faucetpay.io/api/v1/checkaddress'
+
+        # response = requests.post(url, data=payload)
+        # result = response.json()
+        # result_status = result['status']
+        # result_message = result['message']
+
+        # if result_status == 200:
+        #     profile = Profile.objects.get(user = request.user)
+        #     user_uid = profile.uid
+        #     Profile.objects.filter( uid = user_uid ).update(
+        #             faucetpay_email = faucetpay_email ,
+        #         )
+            
+        #     messages.success(request, "Updated Successfully.")
+
+        # else:
+        #     messages.warning(request, f"{result_message}")
+        profile = Profile.objects.get(user = request.user)
+        user_uid = profile.uid
+        Profile.objects.filter( uid = user_uid ).update(
+                    cwallet_email = cwallet_email ,
+                )
+        return redirect("settings")
+    return redirect("settings")

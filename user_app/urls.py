@@ -29,6 +29,7 @@ urlpatterns = [
     path('deposit', deposit , name='deposit'),
     path('settings', settings , name='settings'),
     path('update_faucetpay_email', update_faucetpay_email , name='update_faucetpay_email'),
+    path('update_cwallet_email', update_cwallet_email , name='update_cwallet_email'),
     path('history', history , name='history'),
     path('notifications', notifications , name='notifications'),
     path('view_notification/<uid>/', view_notification , name='view_notification'),

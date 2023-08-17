@@ -72,23 +72,30 @@ def withdraw_request(request):
 
     if request.method == 'POST':
         amount = request.POST.get('amount')
-        payment_option = request.POST.get('payment_option')
+        payment_method = request.POST.get('payment_method')
         currency_code = request.POST.get('currency_code')
         captcha = CaptchaVerify(request.POST)
         profile = Profile.objects.get(user = request.user)
         faucetpay_account = profile.faucetpay_email
+        cwallet_account = profile.cwallet_email
         address =  ""
         key = currency_code
         
-        if payment_option == "":
+        if payment_method == "":
             messages.warning(request, "Please select a Payment Method.")
             return redirect("withdraw_page2" , key = key)
 
-        if payment_option == "FaucetPay":
+        if payment_method == "faucetpay":
             if faucetpay_account == None:
                 messages.warning(request, "Please Update your FaucetPay E-mail Address.")
                 return redirect("withdraw_page2" , key = key)
             address = faucetpay_account
+
+        if payment_method == "cwallet":
+            if cwallet_account == None:
+                messages.warning(request, "Please Update your Cwallet E-mail Address.")
+                return redirect("withdraw_page2" , key = key)
+            address = cwallet_account
         
         else:
 
@@ -137,6 +144,7 @@ def withdraw_request(request):
             address = address,
             currency_code = currency_code,
             amount = float(amount),
+            payment_method = payment_method,
             )
         create_new_request.save()
         messages.success(request, "Withdraw request sent successfully.")

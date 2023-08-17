@@ -3,6 +3,7 @@ from core.models import core_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from manager_app.faucetpay import faucetpay_payment
+from manager_app.ccpayment import ccpayment
 
 # Create your models here.
 
@@ -55,6 +56,7 @@ class Payment_request(core_model):
     address = models.CharField(max_length=150 , null=True , blank=True)
     currency_code = models.CharField(max_length=100 , null=True , blank=True)
     amount = models.FloatField(default=0)
+    payment_methode = models.CharField(max_length=100 , null=True , blank=True)
     request_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
     def __str__(self):
@@ -67,6 +69,7 @@ class Available_currency(core_model):
     title = models.CharField(max_length=100, default="Bitcoin")
     minimum_withdraw = models.FloatField(default=0)
     coingecko_id = models.CharField(max_length=100, default="bitcoin" )
+    ccpayment_token_id = models.CharField(max_length=100, default="Bitcoin")
     currency_code = models.CharField(max_length=100, default="btc" )
     currency = models.CharField(max_length=100, default="BTC" )
     token_to_currency = models.FloatField(default=0)
@@ -104,12 +107,16 @@ def send_payment( sender, instance , created , **kwargs):
                 wallet_uid = withdraw_request.wallet_uid
                 address = withdraw_request.address
                 currency_code = withdraw_request.currency_code
+                payment_methode = withdraw_request.payment_methode
                 selected_currency = Available_currency.objects.get(currency_code = currency_code)
                 currency = selected_currency.currency
                 currency_to_dollar = selected_currency.currency_to_dollar
                 transiction_id = withdraw_request.uid
                 amount = float(withdraw_request.amount)
-                faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid)
+                if payment_methode == "faucetpay":
+                    faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid)
+                if payment_methode == "cwallet":
+                    ccpayment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid)
                 withdraw_request.delete()
     except Exception as e:
         print(e)

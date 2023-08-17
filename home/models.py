@@ -18,6 +18,7 @@ class Profile(core_model):
     level = models.IntegerField(default=0 , blank=True, null=True)
     exp = models.IntegerField(default=0 , blank=True, null=True)
     faucetpay_email = models.CharField( max_length=100 , null=True , blank=True )
+    cwallet_email = models.CharField( max_length=100 , null=True , blank=True )
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
     country = models.CharField( max_length=100 , null=True , blank=True )
     referral_rewards = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
