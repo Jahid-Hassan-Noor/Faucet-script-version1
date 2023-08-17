@@ -1,0 +1,120 @@
+{% extends "user/base.html" %}
+
+{% block title %}Auto-Faucet{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/auto_faucet.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block auto_faucet_active %}active{% endblock auto_faucet_active %}
+{% block page_name %}Auto-Faucet{% endblock page_name %}
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_auto_faucet.is_on %}
+
+<!-- Box of showing wallet Data -->
+<ul class="box-info">
+  <li>
+    <i class='bx bxs-coupon'></i>
+    <span class="text">
+      <h3> {{ balance }} </h3>
+      <p>Tokens</p>
+    </span>
+  </li>
+</ul>
+
+
+<p class="auto_faucet_disclaimer">
+  The auto claim feature converts your existing Tokens into any cryptocurrency you like frequently. <br>
+
+  As a first step, please select the currency you would like to claim from the list, secondly, for those who would like to keep their balance on our website, please select credit, and the amount will be credited to your website balance. In the event of choosing FaucetPay, the amount will be sent to your FaucetPay account directly. Lastly, choose the frequency and payment boost and click on the claim! <br>
+  
+  In every claim cycle, the faucet token amount will be deducted from your faucet token balance, and the coin amount will be credited/sent. <br>
+  
+  As long as you have enough Tokens in your balance, the claim will continue automatically. When you do not have sufficient Tokens in your balance, the claim will be stopped. In case of insufficient FCT tokens, by visiting shortlinks, participating in surveys and completing offers and mining, you can get free FCT tokens.
+</p>
+
+
+<!-- Form of sending data -->
+
+<form method="post" class="auto_facuet_form">
+  {% csrf_token %}
+
+<div class="form__status-check">
+  <span class="checkbox_text">Swap Coins</span>
+</div>
+
+<div class="select_auto_facuet_option">
+  <select name="currency">
+    <option value="" hidden>Select Currency</option>
+
+    {% if currencies %}
+    {% for c in currencies %}
+    <option value="{{ c.currency_code }}">{{ c.title }} - {{ c.currency_code }}</option>
+    {% endfor %}
+    {% endif %}
+
+  </select>
+</div>
+
+<div class="select_auto_facuet_option">
+  <select name="payment_method">
+    <option value="" hidden>Payment Method</option>
+
+    <option value="faucetpay">FaucetPay</option>
+    <option value="cwallet">Cwallet</option>
+
+  </select>
+</div>
+
+<div class="select_auto_facuet_option">
+  <select name="frequencies">
+    <option value="" hidden>Select Frequency</option>
+
+    {% if frequencies %}
+    {% for f in frequencies %}
+    <option value="{{ f.time }}">{{ f.time }} Seconds - {{ f.frequency_bonus }}% Bonus</option>
+    {% endfor %}
+    {% endif %}
+
+  </select>
+</div>
+
+
+<div class="select_auto_facuet_option">
+  <select name="boosts">
+    <option value="" hidden>Select Payment Boost</option>
+
+    {% if boosts %}
+    {% for b in boosts %}
+    <option value="{{ b.boost }}">{{ b.boost }}x Boost - {{ b.boost_charge }}% Charge</option>
+    {% endfor %}
+    {% endif %}
+
+  </select>
+</div>
+<input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
+<div class="ads-codes">{{ feature_short_faucet.bottom_ads }}</div>
+<div class="captcha_field">
+    {{ captcha.captcha }}
+</div>
+  <button type="submit">Start</button>
+</form>
+
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

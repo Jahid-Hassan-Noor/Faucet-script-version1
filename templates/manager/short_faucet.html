@@ -1,21 +1,21 @@
 {% extends "manager/base.html" %} 
-{% block title %}Faucet{% endblock title %}
+{% block title %}Short-Faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 {% endblock stylesheets %} 
-{% block faucet_active %}active{% endblock faucet_active %}
-{% block page_name %}Faucet{% endblock page_name %} 
+{% block short_faucet_active %}active{% endblock short_faucet_active %}
+{% block page_name %}Short-Faucet{% endblock page_name %} 
 {% block content %} 
 {% include 'includes/beautyToast.html' %}
 
 <form method="post" class="feature_form">
     {% csrf_token %}
   <div class="form__status-check">
-    <span class="checkbox_text">Faucet Status</span>
+    <span class="checkbox_text">Short-Faucet Status</span>
     <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
     <label for="okayToEmail" class="checkbox_level"> is on </label>
   </div>

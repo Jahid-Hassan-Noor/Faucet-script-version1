@@ -617,3 +617,15 @@ nav .profile .profile-link a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+
+.captcha_field{
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+
+.hide__input-display {
+  display: none;
+}

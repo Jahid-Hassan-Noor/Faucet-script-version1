@@ -6,8 +6,8 @@ from manager_app.models import Feature
 
 
 @staff_member_required(login_url='error500')
-def manager_faucet(request):
-    feature_settings = Feature.objects.get( feature_name = "faucet" )
+def manager_manual_faucet(request):
+    feature_settings = Feature.objects.get( feature_name = "manual_faucet" )
 
     context = {
         "feature_settings": feature_settings,
@@ -23,7 +23,7 @@ def manager_faucet(request):
 
         checkbox_value = feature_checkbox == "on"
 
-        Feature.objects.filter( feature_name = "faucet" ).update(  
+        Feature.objects.filter( feature_name = "manual_faucet" ).update(  
                     is_on = checkbox_value,
                     feature_title = feature_title,
                     feature_description = feature_description,
@@ -37,4 +37,4 @@ def manager_faucet(request):
         messages.success(request, "Updated Successfully.")
         return HttpResponseRedirect(request.path_info)
 
-    return render(request , "manager/faucet.html", context)
+    return render(request , "manager/manual_faucet.html", context)

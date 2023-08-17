@@ -1,16 +1,16 @@
 {% extends "user/base.html" %}
 
-{% block title %}Auto-faucet{% endblock title %}
+{% block title %}Short-faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/autofaucet.css">
+<link rel="stylesheet" href="/static/css/user/short_faucet.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
 
-{% block autofaucet_active %}active{% endblock autofaucet_active %}
-{% block page_name %}Auto-faucet{% endblock page_name %}
+{% block short_faucet_active %}active{% endblock short_faucet_active %}
+{% block page_name %}Short-faucet{% endblock page_name %}
 
 {% block content %}
 
@@ -18,13 +18,13 @@
 
 
 <!-- Check the status of the page -->
-{% if feature_autofaucet.is_on %}
+{% if feature_short_faucet.is_on %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
         <i class='bx bxs-coupon'></i>
         <span class="text">
-            <h3>{{ autofaucet_token }}</h3>
+            <h3>{{ short_faucet_token }}</h3>
             <p>Token Rewards</p>
         </span>
     </li>
@@ -38,37 +38,37 @@
     <li>
         <i class="bx bxs-bolt"></i>
         <span class="text">
-            <h3>{{ autofaucet_energy_cost }}</h3>
+            <h3>{{ short_faucet_energy_cost }}</h3>
             <p>Energy Cost</p>
         </span>
     </li>
     <li>
         <i class='bx bxs-time-five'></i>
         <span class="text">
-            <h3 class="timer_from_model" id="timer-from-model">{{ autofaucet_wait }}</h3>
-            <h3 id="autofaucet-timer"></h3>
+            <h3 class="timer_from_model" id="timer-from-model">{{ short_faucet_wait }}</h3>
+            <h3 id="short_faucet-timer"></h3>
             <p>Timer</p>
         </span>
     </li>
 </ul>
 
-<div class="ads-codes">{{ feature_autofaucet.top_ads }}</div>
+<div class="ads-codes">{{ feature_short_faucet.top_ads }}</div>
 
 
-<div class="autofaucet-container">
+<div class="short_faucet-container">
 
-    <div class="ads-codes">{{ feature_autofaucet.left_ads }}</div>
+    <div class="ads-codes">{{ feature_short_faucet.left_ads }}</div>
 
     <div class="progressbar-container">
         <div class="circular-progress">
             <div class="value-container">0%</div>
         </div>
 
-        <form method="post" class="claim__autofaucet">
+        <form method="post" class="claim__short_faucet">
             {% csrf_token %}
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
             <div class="claim__div" id="claim-button-div">
-                <div class="ads-codes">{{ feature_autofaucet.bottom_ads }}</div>
+                <div class="ads-codes">{{ feature_short_faucet.bottom_ads }}</div>
                 <div class="captcha_field">
                     {{ captcha.captcha }}
                 </div>
@@ -79,7 +79,7 @@
         </form>
     </div>
 
-    <div class="ads-codes">{{ feature_autofaucet.left_ads }}</div>
+    <div class="ads-codes">{{ feature_short_faucet.left_ads }}</div>
 
 </div>
 {% else %}
@@ -91,5 +91,5 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-<script src="/static/js/user/autofaucet.js"></script>
+<script src="/static/js/user/short_faucet.js"></script>
 {% endblock javascripts %}

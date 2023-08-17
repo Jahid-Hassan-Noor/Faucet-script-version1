@@ -1,13 +1,13 @@
-/* Faucet Container  */
+/* manual_faucet Container  */
 
-.faucet_container {
+.manual_faucet_container {
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
   grid-gap: 24px;
   margin-top: 36px;
 }
 
-.faucet {
+.manual_faucet {
   position: relative;
   justify-content: center;
   align-items: center;
@@ -22,7 +22,7 @@
   font-family: "Poppins", sans-serif;
 }
 
-.faucet .faucet_header {
+.manual_faucet .manual_faucet_header {
   display: block;
   position: relative;
   color: var(--dark);
@@ -33,30 +33,6 @@
   font-weight: 600;
 }
 
-.faucet__reward {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-}
-
-.faucet__reward p {
-  margin: 10px 10px;
-  color: #000;
-  background: #fdbd4a;
-  padding: 0.4rem 0.5rem;
-  display: flex;
-  font-size: 20px;
-  font-weight: 500;
-  border-radius: 5px;
-}
-
-.faucet__reward p:after {
-  content: " Tokens";
-  margin-left: 5px;
-  font-size: 15px;
-  font-weight: 300;
-}
-
 .captcha_field{
   display: flex;
   justify-content: center;
@@ -64,13 +40,6 @@
 }
 
 /* Post form starts from here  */
-.hide__input-display {
-  display: none;
-}
-
-.faucet_wait {
-  display: none;
-}
 
 .claim__div {
   display: flex;
@@ -118,7 +87,7 @@
 /* Media Queries */
 
 @media screen and (max-width: 576px) {
-  .faucet_container {
+  .manual_faucet_container {
     grid-template-columns: 1fr;
   }
 }

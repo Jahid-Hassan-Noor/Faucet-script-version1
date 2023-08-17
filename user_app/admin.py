@@ -1,11 +1,14 @@
 from django.contrib import admin
 from user_app.models import *
 
-class FaucetAdmin(admin.ModelAdmin):
-    readonly_fields = ('faucet_claim_time', )
+class Manual_faucetAdmin(admin.ModelAdmin):
+    readonly_fields = ('manual_faucet_claim_time', )
 
-class AutofaucetAdmin(admin.ModelAdmin):
-    readonly_fields = ('autofaucet_claim_time', )
+class Auto_faucetAdmin(admin.ModelAdmin):
+    readonly_fields = ('auto_faucet_claim_time', )
+
+class Short_faucetAdmin(admin.ModelAdmin):
+    readonly_fields = ('short_faucet_claim_time', )
 
 class ShortlinkAdmin(admin.ModelAdmin):
     readonly_fields = ('shortlink_claim_time', )
@@ -21,8 +24,9 @@ class OfferwallAdmin(admin.ModelAdmin):
 
 
 # Register your models here.
-admin.site.register(Faucet_history, FaucetAdmin),
-admin.site.register(Autofaucet_history, AutofaucetAdmin),
+admin.site.register(Manual_faucet_history, Manual_faucetAdmin),
+admin.site.register(Auto_faucet_history, Auto_faucetAdmin),
+admin.site.register(Short_faucet_history, Short_faucetAdmin),
 admin.site.register(Shortlink_history, ShortlinkAdmin),
 admin.site.register(Rps_history, RpsAdmin),
 admin.site.register(Offerwall_history, OfferwallAdmin),

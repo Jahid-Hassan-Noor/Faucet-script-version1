@@ -23,6 +23,6 @@ if (referralRewards == 0) {
   claimButtonDiv.style.display = "none";
 } else {
   claimButton.disabled = false;
-  claimButtonStyleChange.style.cursor = "pointer";
+  claimButtonDiv.style.cursor = "pointer";
   claimButtonDiv.style.display = "flex";
 }

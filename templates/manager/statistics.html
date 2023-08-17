@@ -58,8 +58,8 @@
         {% endfor %}],
         datasets: [
         {
-          label: 'Faucet Claims',
-          data: [{{ day6_ago_faucet_data }}, {{ day5_ago_faucet_data }}, {{ day4_ago_faucet_data }}, {{ day3_ago_faucet_data }}, {{ day2_ago_faucet_data }}, {{ yesterday_faucet_data }}],
+          label: 'Manual-Faucet Claims',
+          data: [{{ day6_ago_manual_faucet_data }}, {{ day5_ago_manual_faucet_data }}, {{ day4_ago_manual_faucet_data }}, {{ day3_ago_manual_faucet_data }}, {{ day2_ago_manual_faucet_data }}, {{ yesterday_manual_faucet_data }}],
           borderColor: 'rgb(240, 21, 21)',
           backgroundColor: 'rgb(240, 21, 21, 0.5)',
           pointStyle: 'circle',
@@ -69,7 +69,17 @@
         },
         {
           label: 'Auto-Faucet Claims',
-          data: [{{ day6_ago_autofaucet_data }}, {{ day5_ago_autofaucet_data }}, {{ day4_ago_autofaucet_data }}, {{ day3_ago_autofaucet_data }}, {{ day2_ago_autofaucet_data }}, {{ yesterday_autofaucet_data }}],
+          data: [{{ day6_ago_auto_faucet_data }}, {{ day5_ago_auto_faucet_data }}, {{ day4_ago_auto_faucet_data }}, {{ day3_ago_auto_faucet_data }}, {{ day2_ago_auto_faucet_data }}, {{ yesterday_auto_faucet_data }}],
+          borderColor: 'rgb(21, 221, 240)',
+          backgroundColor: 'rgb(21, 221, 240, 0.5)',
+          pointStyle: 'circle',
+          pointRadius: 7,
+          pointHoverRadius: 10,
+          tension: 0.2,
+        },
+        {
+          label: 'Short-Faucet Claims',
+          data: [{{ day6_ago_short_faucet_data }}, {{ day5_ago_short_faucet_data }}, {{ day4_ago_short_faucet_data }}, {{ day3_ago_short_faucet_data }}, {{ day2_ago_short_faucet_data }}, {{ yesterday_short_faucet_data }}],
           borderColor: 'rgb(50, 54, 255)',
           backgroundColor: 'rgb(50, 54, 255, 0.5)',
           pointStyle: 'circle',
@@ -171,11 +181,11 @@
     new Chart(ctw, {
       type: 'bar',
       data: {
-        labels: ['Faucet', 'Auto-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        labels: ['Manual-Faucet', 'Auto-Faucet', 'Short-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
         datasets: [
         {
           label: 'Last Week',
-          data: [{{ last_week_faucet_data }}, {{ last_week_autofaucet_data }}, {{ last_week_shortlink_data }}, {{ last_week_ptc_data }}, {{ last_week_rps_data }}, {{ last_week_offerwall_data }}, ],
+          data: [{{ last_week_manual_faucet_data }}, {{ last_week_auto_faucet_data }}, {{ last_week_short_faucet_data }}, {{ last_week_shortlink_data }}, {{ last_week_ptc_data }}, {{ last_week_rps_data }}, {{ last_week_offerwall_data }}, ],
           borderColor: 'rgb(240, 21, 21)',
           backgroundColor: 'rgb(240, 21, 21, 0.5)',
           borderWidth: 2,
@@ -184,7 +194,7 @@
         },
         {
           label: 'This Week',
-          data: [{{ this_week_faucet_data }}, {{ this_week_autofaucet_data }}, {{ this_week_shortlink_data }}, {{ this_week_ptc_data }}, {{ this_week_rps_data }}, {{ this_week_offerwall_data }}, ],
+          data: [{{ this_week_manual_faucet_data }}, {{ this_week_auto_faucet_data }}, {{ this_week_short_faucet_data }}, {{ this_week_shortlink_data }}, {{ this_week_ptc_data }}, {{ this_week_rps_data }}, {{ this_week_offerwall_data }}, ],
           borderColor: 'rgb(21, 221, 240)',
           backgroundColor: 'rgb(21, 221, 240, 0.5)',
           borderWidth: 2,
@@ -245,11 +255,11 @@
     new Chart(ctm, {
       type: 'bar',
       data: {
-        labels: ['Faucet', 'Auto-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        labels: ['Faucet', 'Auto-Faucet', 'Short-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
         datasets: [
         {
           label: 'Last Month',
-          data: [{{ last_month_faucet_data }}, {{ last_month_autofaucet_data }}, {{ last_month_shortlink_data }}, {{ last_month_ptc_data }}, {{ last_month_rps_data }}, {{ last_month_offerwall_data }}, ],
+          data: [{{ last_month_manual_faucet_data }}, {{ last_month_auto_faucet_data }}, {{ last_month_short_faucet_data }}, {{ last_month_shortlink_data }}, {{ last_month_ptc_data }}, {{ last_month_rps_data }}, {{ last_month_offerwall_data }}, ],
           borderColor: 'rgb(255, 50, 169)',
           backgroundColor: 'rgb(255, 50, 169, 0.5)',
           borderWidth: 2,
@@ -258,7 +268,7 @@
         },
         {
           label: 'This Month',
-          data: [{{ this_month_faucet_data }}, {{ this_month_autofaucet_data }}, {{ this_month_shortlink_data }}, {{ this_month_ptc_data }}, {{ this_month_rps_data }}, {{ this_month_offerwall_data }}, ],
+          data: [{{ this_month_manual_faucet_data }}, {{ this_month_auto_faucet_data }}, {{ this_month_short_faucet_data }}, {{ this_month_shortlink_data }}, {{ this_month_ptc_data }}, {{ this_month_rps_data }}, {{ this_month_offerwall_data }}, ],
           borderColor: 'rgb(17, 101, 226)',
           backgroundColor: 'rgb(17, 101, 226, 0.5)',
           borderWidth: 2,

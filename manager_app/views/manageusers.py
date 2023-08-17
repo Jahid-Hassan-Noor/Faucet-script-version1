@@ -69,8 +69,9 @@ def manager_user_details(request, uid):
     exp = convert_userdata_in_MK(get_user_exp)
     
     # Getting user statistics
-    faucet = len(list(Faucet_history.objects.filter( user_uid = uid )))
-    autofaucet = len(list(Autofaucet_history.objects.filter( user_uid = uid )))
+    manual_faucet = len(list(Manual_faucet_history.objects.filter( user_uid = uid )))
+    auto_faucet = len(list(Auto_faucet_history.objects.filter( user_uid = uid )))
+    short_faucet = len(list(Short_faucet_history.objects.filter( user_uid = uid )))
     shortlinks = len(list(Shortlink_history.objects.filter( user_uid = uid )))
     offerwall = len(list(Offerwall_history.objects.filter( user_uid = uid )))
     ptc = len(list(Ptc_history.objects.filter( user_uid = uid )))
@@ -86,8 +87,9 @@ def manager_user_details(request, uid):
                 'energy' : energy,
                 'level' : level,
                 'exp' : exp,
-                'faucet_claims' : faucet,
-                'autofaucet_claims' : autofaucet,
+                'manual_faucet_claims' : manual_faucet,
+                'auto_faucet_claims' : auto_faucet,
+                'short_faucet_claims' : short_faucet,
                 'shortlinks_claims' : shortlinks,
                 'offerwall_claims' : offerwall,
                 'ptc_claims' : ptc,

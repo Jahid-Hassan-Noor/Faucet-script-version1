@@ -55,19 +55,28 @@
 				</a>
 			</li>
 
-			<li class="sidebar__section-title" data-text="Earn Tokens">Earn Tokens</li> 
+			<li class="sidebar__section-title" data-text="Earn Tokens">Earn Cryptos</li> 
 
-			<li class="{% block faucet_active %}{% endblock faucet_active %}">
-				<a href="{% url 'faucet' %}">
+			<li class="{% block manual_faucet_active %}{% endblock manual_faucet_active %}">
+				<a href="{% url 'manual_faucet' %}">
 					<i class='bx bxs-gift'></i>
-					<span class="text">Faucet</span>
+					<span class="text">Manual-Faucet</span>
+				</a>
+			</li>
+			
+			<li class="{% block auto_faucet_active %}{% endblock auto_faucet_active %}">
+				<a href="{% url 'auto_faucet' %}">
+					<i class='bx bxs-timer'></i>
+					<span class="text">Auto-Faucet</span>
 				</a>
 			</li>
 
-			<li class="{% block autofaucet_active %}{% endblock autofaucet_active %}">
-				<a href="{% url 'autofaucet' %}">
-					<i class='bx bxs-timer'></i>
-					<span class="text">Auto-faucet</span>
+			<li class="sidebar__section-title" data-text="Earn Tokens">Earn Tokens</li> 
+
+			<li class="{% block short_faucet_active %}{% endblock short_faucet_active %}">
+				<a href="{% url 'short_faucet' %}">
+					<i class='bx bxs-zap'></i>
+					<span class="text">Short-Faucet</span>
 				</a>
 			</li>
 

@@ -1,0 +1,106 @@
+{% extends "user/base.html" %}
+
+{% block title %}Auto-faucet{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/auto_faucet_claim.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+
+{% block auto_faucet_active %}active{% endblock auto_faucet_active %}
+{% block page_name %}Auto-faucet{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+<!-- Check the status of the page -->
+{% if feature_auto_faucet.is_on %}
+
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-coupon'></i>
+        <span class="text">
+            <h3 id="tokens-left">{{ request.user.profile.balance }}</h3>
+            <p>Tokens left</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-gift' ></i>
+        <span class="text">
+            <h3>{{ auto_faucet_reward }}</h3>
+            <p>Reward({{ currency.currency_code }})</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-offer'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ level_bonus }}</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-coupon'></i>
+        <span class="text">
+            <h3 id="token-cost">{{ auto_faucet_token_cost }}</h3>
+            <p>Token Cost</p>
+        </span>
+    </li>
+    <li>
+        <i class="bx bxs-bolt"></i>
+        <span class="text">
+            <h3>{{ auto_faucet_energy }}</h3>
+            <p>Energy Gain</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-time-five'></i>
+        <span class="text">
+            <h3 class="timer_from_model" id="timer-from-model">{{ frequency }}</h3>
+            <h3 id="auto_faucet-timer"></h3>
+            <p>Estimated Time</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ feature_auto_faucet.top_ads }}</div>
+
+
+<div class="auto_faucet-container">
+
+    <div class="ads-codes">{{ feature_auto_faucet.left_ads }}</div>
+
+    <div class="progressbar-container">
+        <div class="circular-progress">
+            <div class="value-container">0%</div>
+        </div>
+
+        <form method="post" class="claim__auto_faucet">
+            {% csrf_token %}
+            <span class="hide__input-display" id="auto_faucet-wait">{{ request.user.profile.auto_faucet_wait }}</span>
+            <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
+            <div class="claim__div" id="claim-button-div">
+                <div class="ads-codes">{{ feature_auto_faucet.bottom_ads }}</div>
+                <button disabled type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="ads-codes">{{ feature_auto_faucet.left_ads }}</div>
+
+</div>
+
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
+{% endblock content %}
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/auto_faucet_claim.js"></script>
+{% endblock javascripts %}

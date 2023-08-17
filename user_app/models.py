@@ -96,16 +96,26 @@ class Wallet(core_model):
         return self.user.username
 
 
-class Faucet_history(core_model):
+class Manual_faucet_history(core_model):
     user_uid = models.CharField(max_length=100 , null=True , blank=True)
-    faucet_claim_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
+    manual_faucet_claim_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
+
+    def __str__(self):
+        return f"{self.uid}"
+
+class Auto_faucet_history(core_model):
+    user_uid = models.CharField(max_length=100 , null=True , blank=True)
+    token_cost = models.FloatField(default=0)
+    crypto = models.CharField(max_length=100 , null=True , blank=True)
+    reward = models.FloatField(default=0)
+    auto_faucet_claim_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
     def __str__(self):
         return f"{self.uid}"
     
-class Autofaucet_history(core_model):
+class Short_faucet_history(core_model):
     user_uid = models.CharField(max_length=100 , null=True , blank=True)
-    autofaucet_claim_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
+    short_faucet_claim_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
     def __str__(self):
         return f"{self.uid}"

@@ -126,7 +126,6 @@ def withdraw_request(request):
         updated_currency = currency_balance - amount
         updated_currency = "{:.11f}".format(updated_currency)
         update_fields = {currency_code : updated_currency}
-        currency = selected_currency.currency
         
         # Updating User Wallet
         Wallet.objects.filter( user = username ).update( **update_fields )
@@ -137,7 +136,6 @@ def withdraw_request(request):
             wallet_uid = wallet_uid,
             address = address,
             currency_code = currency_code,
-            currency = currency,
             amount = float(amount),
             )
         create_new_request.save()

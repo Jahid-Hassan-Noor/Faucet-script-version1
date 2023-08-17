@@ -40,12 +40,12 @@
     </div>
   <div class="input_fields">
     <label>
-        <input required type="text" class="input" name="faucet_token" value="{{ faucet_token }}"/>
-        <span>Faucet Token Reward</span>
+        <input required type="text" class="input" name="manual_faucet_token" value="{{ manual_faucet_token }}"/>
+        <span>Manual-Faucet Token Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="autofaucet_token" value="{{ autofaucet_token }}"/>
-        <span>Auto-Faucet Token Reward</span>
+        <input required type="text" class="input" name="short_faucet_token" value="{{ short_faucet_token }}"/>
+        <span>Short-Faucet Token Reward</span>
     </label>
     <label>
         <input required type="text" class="input" name="rps_token" value="{{ rps_token }}"/>
@@ -63,12 +63,16 @@
     </div>
   <div class="input_fields">
     <label>
-        <input required type="text" class="input" name="faucet_exp" value="{{ faucet_energy }}"/>
-        <span>Faucet Energy Reward</span>
+        <input required type="text" class="input" name="manual_faucet_exp" value="{{ manual_faucet_energy }}"/>
+        <span>Manual-Faucet Energy Reward</span>
     </label>
     <label>
-        <input required type="text" class="input" name="autofaucet_exp" value="{{ autofaucet_energy }}"/>
-        <span>Auto-Faucet Energy Cost</span>
+        <input required type="text" class="input" name="auto_faucet_exp" value="{{ auto_faucet_energy }}"/>
+        <span>Auto-Faucet Energy Reward</span>
+    </label>
+    <label>
+        <input required type="text" class="input" name="short_faucet_exp" value="{{ short_faucet_energy }}"/>
+        <span>Short-Faucet Energy Cost</span>
     </label>
     <label>
         <input required type="text" class="input" name="rps_exp" value="{{ rps_energy }}"/>
@@ -87,12 +91,12 @@
     </div>
   <div class="input_fields">
     <label>
-        <input required type="number" class="input" name="faucet_wait" value="{{ faucet_wait }}"/>
-        <span>Faucet Timer</span>
+        <input required type="number" class="input" name="manual_faucet_wait" value="{{ manual_faucet_wait }}"/>
+        <span>Manual-Faucet Timer</span>
     </label>
     <label>
-        <input required type="number" class="input" name="autofaucet_wait" value="{{ autofaucet_wait }}"/>
-        <span>Auto-Faucet Timer</span>
+        <input required type="number" class="input" name="short_faucet_wait" value="{{ short_faucet_wait }}"/>
+        <span>Short-Faucet Timer</span>
     </label>
     <label>
         <input required type="number" class="input" name="shortlink_timeout" value="{{ shortlink_timeout }}"/>
@@ -110,12 +114,16 @@
     </div>
   <div class="input_fields">
     <label>
-        <input required type="number" class="input" name="faucet_exp" value="{{ faucet_exp }}"/>
-        <span>Faucet EXP Reward</span>
+        <input required type="number" class="input" name="manual_faucet_exp" value="{{ manual_faucet_exp }}"/>
+        <span>Manual-Faucet EXP Reward</span>
     </label>
     <label>
-        <input required type="number" class="input" name="autofaucet_exp" value="{{ autofaucet_exp }}"/>
+        <input required type="number" class="input" name="auto_faucet_exp" value="{{ auto_faucet_exp }}"/>
         <span>Auto-Faucet EXP Reward</span>
+    </label>
+    <label>
+        <input required type="number" class="input" name="short_faucet_exp" value="{{ short_faucet_exp }}"/>
+        <span>Short-Faucet EXP Reward</span>
     </label>
     <label>
         <input required type="number" class="input" name="rps_exp" value="{{ rps_exp }}"/>
@@ -168,8 +176,12 @@
         <span>Referral Commission(%)</span>
     </label>
     <label>
-        <input required type="number" class="input" name="max_faucet_claims_per_day" value="{{ max_faucet_claims_per_day }}"/>
-        <span>Max Faucet Claims Per Day</span>
+        <input required type="number" class="input" name="max_manual_faucet_claims_per_day" value="{{ max_manual_faucet_claims_per_day }}"/>
+        <span>Max Manual-Faucet Claims Per Day</span>
+    </label>
+    <label>
+      <input required class="input" name="coin_swap_commission" value="{{ coin_swap_commission }}"/>
+      <span>Coin Swap Commission(%)</span>
     </label>
   </div>
     <button type="submit">Update</button>

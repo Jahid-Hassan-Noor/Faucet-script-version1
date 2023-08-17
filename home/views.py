@@ -5,11 +5,13 @@ from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout, update_session_auth_hash 
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, HttpResponse
-from home.models import *
+from home.models import Ads_code, Profile, Withdrawal, Available_country, Setting, send_password_reset_email
 from home.forms import CaptchaVerify
-from manager_app.models import *
-from user_app.views.views_common_functions import *
-from home.ip_check import *
+from manager_app.models import Feature, Available_currency, Blocked_ip
+from user_app.views.views_common_functions import get_ip_address, getting_referrer_profile_function, getting_referrer_uid_function, getting_referrer_exp_function
+from home.ip_check import ip_check
+from django.contrib.sites.models import Site
+import uuid
 
 # Create your views here.
 

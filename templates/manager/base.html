@@ -82,16 +82,22 @@
 
 			<li class="sidebar__section-title" data-text="Earn Tokens">Earning Section</li> 
 
-			<li class="{% block faucet_active %}{% endblock faucet_active %}">
-				<a href="{% url 'manager_faucet' %}">
+			<li class="{% block manual_faucet_active %}{% endblock manual_faucet_active %}">
+				<a href="{% url 'manager_manual_faucet' %}">
 					<i class='bx bxs-gift'></i>
-					<span class="text">Faucet</span>
+					<span class="text">Manual-Faucet</span>
 				</a>
 			</li>
-			<li class="{% block autofaucet_active %}{% endblock autofaucet_active %}">
-				<a href="{% url 'manager_autofaucet' %}">
+			<li class="{% block auto_faucet_active %}{% endblock auto_faucet_active %}">
+				<a href="{% url 'manager_auto_faucet' %}">
 					<i class='bx bxs-timer'></i>
-					<span class="text">Auto-faucet</span>
+					<span class="text">Auto-Faucet</span>
+				</a>
+			</li>
+			<li class="{% block short_faucet_active %}{% endblock short_faucet_active %}">
+				<a href="{% url 'manager_short_faucet' %}">
+					<i class='bx bxs-zap'></i>
+					<span class="text">Short-Faucet</span>
 				</a>
 			</li>
 			<li class="{% block shortlinks_active %}{% endblock shortlinks_active %}">

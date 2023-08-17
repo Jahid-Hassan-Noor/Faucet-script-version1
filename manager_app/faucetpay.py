@@ -5,7 +5,7 @@ from notifications.models import Notification
 
 
 
-def faucetpay_payment(address, amount, currency, currency_code, username, transiction_id, wallet_uid):
+def faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid):
 
     # api_key = 'YOUR_FAUCETPAY_API_KEY'
     api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
@@ -31,6 +31,10 @@ def faucetpay_payment(address, amount, currency, currency_code, username, transi
     update_fields = {currency_code : updated_currency}
     sender_setting = Setting.objects.get( setting_name = "website_name" )
     sender = sender_setting.setting_value
+    total_paid_setting = Setting.objects.get( setting_name = "total_paid" )
+    total_paid = float(total_paid_setting.setting_value)
+    payment_in_dollar = round((amount * currency_to_dollar), 8)
+    updated_total_paid = total_paid + payment_in_dollar
 
     if result_status == 200:
         #Create new withdrawal history
@@ -42,6 +46,10 @@ def faucetpay_payment(address, amount, currency, currency_code, username, transi
             transiction_id = transiction_id,
         )
         create_new_withdrawal.save()
+
+        Setting.objects.filter( setting_name = "total_paid" ).update(
+                setting_value = updated_total_paid
+            )
 
         #Create new Withdraw log
         create_new_notification = Notification( 

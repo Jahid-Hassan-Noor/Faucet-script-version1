@@ -14,6 +14,12 @@ class Payment_requestAdmin(admin.ModelAdmin):
 class Available_currencyAdmin(admin.ModelAdmin):
     readonly_fields = ('uid', )
 
+class Auto_faucet_frequencyAdmin(admin.ModelAdmin):
+    readonly_fields = ('uid', )
+
+class Auto_faucet_boostAdmin(admin.ModelAdmin):
+    readonly_fields = ('uid', )
+
 
 # Register your models here.
 admin.site.register(Shortlink),
@@ -22,3 +28,5 @@ admin.site.register(Feature, FeatureAdmin),
 admin.site.register(Blocked_ip, Blocked_ipAdmin),
 admin.site.register(Payment_request, Payment_requestAdmin),
 admin.site.register(Available_currency, Available_currencyAdmin),
+admin.site.register(Auto_faucet_frequency, Auto_faucet_frequencyAdmin),
+admin.site.register(Auto_faucet_boost, Auto_faucet_boostAdmin),

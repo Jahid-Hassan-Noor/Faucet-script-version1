@@ -1,0 +1,170 @@
+{% extends "manager/base.html" %} 
+{% block title %}Auto-Faucet{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+<link rel="stylesheet" href="/static/css/manager/auto_faucet.css"/>
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
+
+{% endblock stylesheets %} 
+{% block auto_faucet_active %}active{% endblock auto_faucet_active %}
+{% block page_name %}Auto-Faucet{% endblock page_name %} 
+{% block content %} 
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Auto-Faucet Frequency Option Container -->
+<div class="auto_faucet_options_body">
+  {% if auto_faucet_frequencies %}
+  {% for f in auto_faucet_frequencies %}
+  <div class="auto_faucet_option_container">
+      
+    <div class="auto_faucet_option">
+        <span class="auto_faucet_option_header"> {{ f.option_name }} Seconds </span>
+        <div class="auto_faucet_option_data">
+  
+            <p class="time"> {{ f.time }} </p>
+            <p class="frequency_bonus"> {{ f.frequency_bonus }} </p>
+  
+        </div>
+  
+        <form action="{% url 'manager_auto_faucet_frequency_delete' f.uid %}" method="post" class="auto_faucet_option_button_delete">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
+  
+  
+  
+  <!-- Form of Creating Frequency optios -->
+  <form method="post" class="feature_form" action="{% url 'manager_auto_faucet_frequency' %}">
+      {% csrf_token %}
+  
+    <div class="form__status-check">
+      <span class="checkbox_text">Create New Frequency Option</span>
+    </div>
+  
+    <div class="input_fields">
+      <label>
+        <input required type="number" value="1" class="input" name="time"/>
+        <span>Time (seconds)</span>
+      </label>
+  
+      <label>
+        <input required type="text" class="input" name="frequency_bonus"/>
+        <span>Frequency Bonus(%)
+        </span>
+      </label>
+  
+    </div>
+      <button type="submit">Add</button>
+  </form>
+
+
+
+  
+<!-- Auto-Faucet Boost Option Container -->
+<div class="auto_faucet_options_body">
+  {% if auto_faucet_boosts %}
+  {% for b in auto_faucet_boosts %}
+  <div class="auto_faucet_option_container">
+      
+    <div class="auto_faucet_option">
+        <span class="auto_faucet_option_header"> {{ b.boost }}x Boost </span>
+        <div class="auto_faucet_option_data">
+          <p class="boost"> {{ b.boost }} </p>
+          <p class="boost_charge"> {{ b.boost_charge }} </p>
+        </div>
+        <form action="{% url 'manager_auto_faucet_boost_delete' b.uid %}" method="post" class="auto_faucet_option_button_delete">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    
+  </div>
+  {% endfor %}
+  {% endif %}
+  </div>
+  
+  
+  
+  <!-- Form of Creating PTC optios -->
+  <form method="post" class="feature_form" action="{% url 'manager_auto_faucet_boost' %}">
+      {% csrf_token %}
+  
+    <div class="form__status-check">
+      <span class="checkbox_text">Create Boost Option</span>
+    </div>
+  
+    <div class="input_fields">
+  
+      <label>
+        <input required type="text" class="input" name="boost"/>
+        <span>Boost (x)</span>
+      </label>
+  
+  
+      <label>
+        <input required type="text" class="input" name="boost_charge"/>
+        <span>Boost Charge(%)</span>
+      </label>
+  
+    </div>
+      <button type="submit">Add</button>
+  </form>
+
+
+
+
+
+<!-- Form of Status and Ads codes -->
+
+<form method="post" class="feature_form">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Auto-Faucet Status</span>
+    <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
+    <label for="okayToEmail" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
+    <span>Title</span>
+  </label>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Feature Description:</label>
+      <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Top Ads:</label>
+      <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Before Captcha Ads:</label>
+      <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Left Ads:</label>
+      <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Right Ads:</label>
+      <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
+    </div>
+  </div>
+    <button type="submit">Update</button>
+</form>
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

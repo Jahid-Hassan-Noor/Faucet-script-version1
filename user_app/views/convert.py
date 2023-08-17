@@ -1,13 +1,18 @@
 from home.models import Profile
 from user_app.models import Wallet
 from manager_app.models import Available_currency
-from django.shortcuts import render , redirect
+from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from user_app.views.views_common_functions import convert_userdata_in_MK
+from manager_app.coingecko import get_crypto_price
 
 
 @login_required(login_url='login')
 def convert(request):
+    profile = Profile.objects.get(user = request.user)
+    get_user_balance = profile.balance
+    balance = convert_userdata_in_MK(get_user_balance)
     wallet = Wallet.objects.get(user = request.user)
     currencies = Available_currency.objects.filter(is_active = True).values("currency_code")
     currencies_dict = dict(enumerate(currencies))
@@ -24,12 +29,14 @@ def convert(request):
 
     context = {
         "wallet": dictionary,
+        "balance": balance,
     }
 
     if request.method == 'POST':
         amount = request.POST.get('amount')
         currency = request.POST.get('currency')
 
+        get_crypto_price()
         
         try:
             amount = float(amount)
@@ -43,7 +50,7 @@ def convert(request):
         token_balance = profile.balance
         currency_balance = getattr(wallet, currency)
         token_to_currency = selected_currency.token_to_currency
-        token_to_currency = round( token_to_currency , 10)
+        token_to_currency = round( token_to_currency , 11)
 
         if amount > token_balance:
 
@@ -60,12 +67,6 @@ def convert(request):
         updated_currency = currency_balance + crypto_amount
         updated_currency = "{:.11f}".format(updated_currency)
         update_fields = {currency : updated_currency}
-        crypto_amount = "{:.11f}".format(crypto_amount)
-        print(token_to_currency)
-        print(crypto_amount)
-        print(amount)
-        print(currency_balance)
-        print(updated_currency)
 
 
         Profile.objects.filter( user = request.user ).update(

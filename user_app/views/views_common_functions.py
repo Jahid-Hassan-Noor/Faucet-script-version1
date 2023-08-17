@@ -7,6 +7,11 @@ def bonus_percent_function(a,b):
     divided_amount = a/100
     return divided_amount * b
 
+# Function to commission amount 
+def commission_amount_function(a,b):
+    divided_amount = a/100
+    return divided_amount * b
+
 
 # Function of Converting data in Million, Kilo
 def convert_userdata_in_MK(a):

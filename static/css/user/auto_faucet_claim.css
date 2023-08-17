@@ -1,6 +1,6 @@
 /* Auto Faucet Container  */
 
-#content .autofaucet-container {
+#content .auto_faucet-container {
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
   grid-gap: 24px;
@@ -36,14 +36,6 @@
   font-family: "Poppins", sans-serif;
   font-size: 50px;
   color: #231c3d;
-}
-
-.hide__input-display {
-  display: none;
-}
-
-.autofaucet_wait {
-  display: none;
 }
 
 .claim__div {
@@ -94,7 +86,7 @@
 /* Media Queries */
 
 @media screen and (max-width: 576px) {
-  #content .autofaucet-container {
+  #content .auto_faucet-container {
     grid-template-columns: 1fr;
   }
 

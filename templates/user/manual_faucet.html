@@ -1,6 +1,6 @@
 {% extends "user/base.html" %}
 
-{% block title %}Faucet{% endblock title %}
+{% block title %}Manual-Faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
@@ -8,13 +8,16 @@
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
-{% block faucet_active %}active{% endblock faucet_active %}
-{% block page_name %}Faucet{% endblock page_name %}
+{% block manual_faucet_active %}active{% endblock manual_faucet_active %}
+{% block page_name %}Manual-Faucet{% endblock page_name %}
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
 
-<h1 class="withdraw_header">Your Wallet</h1>
+<!-- Check the status of the page -->
+{% if feature_manual_faucet.is_on %}
+
+<h1 class="withdraw_header">Claim Rewards</h1>
 
 
 <!-- Box of showing wallet Data -->
@@ -34,7 +37,7 @@
             </div>
         </div>
         <div class="withdraw__button">
-            <a href="{% url 'faucet_claim' key %}" class="button button__settings button--flex">
+            <a href="{% url 'manual_faucet_claim' key %}" class="button button__settings button--flex">
               <i class='bx bxs-gift button__settings-icon'></i>
               Claim
             </a>
@@ -45,6 +48,10 @@
 </div>
 
 
+
+{% else %}
+{% include 'includes/under_maintenance.html' %}
+{% endif %}
 {% endblock content %}
 
 

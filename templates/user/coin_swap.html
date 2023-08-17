@@ -4,7 +4,7 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/convert.css">
+<link rel="stylesheet" href="/static/css/user/coin_swap.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
@@ -17,21 +17,45 @@
 
 <!-- Convert Token to Crypto Card --> 
 <!-- Form of Creating New PTC Ads -->
-<form method="post" class="convert_token_form">
+<ul class="box-info">
+  <li>
+    <i class='bx bxs-offer'></i>
+      <span class="text">
+      <h3> {{ coin_swap_commission }}% </h3>
+      <p>Swap Tax</p>
+      </span>
+  </li>
+</ul>
+
+
+<form method="post" class="coin_swap_form">
     {% csrf_token %}
 
   <div class="form__status-check">
-    <span class="checkbox_text">Convert Token to Crypto</span>
+    <span class="checkbox_text">Swap Coins</span>
   </div>
 
   <label>
     <input required type="text" class="input amount" name="amount"/>
-    <span>Amoun to Swap</span>
+    <span>Paste the Amount to Swap</span>
   </label>
 
-  <div class="select_convert_token_option">
-    <select name="ptc_option_name">
-    <option value="" hidden>Select Currency</option>
+  <div class="select_coin_swap_option">
+    <select name="currency1">
+    <option value="" hidden>Currency to Swap</option>
+
+      {% if wallet %}
+      {% for key, value in wallet.items %}
+      <option value="{{ key }}">{{ key }}</option>
+      {% endfor %}
+      {% endif %}
+
+    </select>
+
+  </div>
+  <div class="select_coin_swap_option">
+    <select name="currency2">
+    <option value="" hidden>Currency to Recieve</option>
 
       {% if wallet %}
       {% for key, value in wallet.items %}
@@ -47,15 +71,7 @@
 
 <!-- Box of showing setting Data -->
 
-<ul class="box-info">
-    <li>
-        <i class='bx bxs-coupon'></i>
-        <span class="text">
-        <h3>{{ request.user.profile.balance }}</h3>
-        <p>Tokens</p>
-        </span>
-    </li>
-    
+<ul class="box-info"> 
     {% for key, value in wallet.items %}
     
     <li>
@@ -75,5 +91,6 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-<script src="/static/js/user/profile.js"></script>
+<!-- <script src="/static/js/user/profile.js"></script> --> 
+
 {% endblock javascripts %}

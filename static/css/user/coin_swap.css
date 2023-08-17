@@ -1,0 +1,248 @@
+.currencies_img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+/* Convert Token form starts from here  */
+
+.coin_swap_form {
+  margin: 2rem 0;
+  flex-direction: column;
+  background-color: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+}
+.coin_swap_form .form__status-check {
+  display: flex;
+  margin-top: 1rem;
+  margin-bottom: 1.25em;
+  font-size: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+.coin_swap_form .form__status-check > span {
+  color: var(--dark);
+  margin-right: 1.5rem;
+}
+
+.coin_swap_form .input_fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 24px;
+  margin-top: 36px;
+}
+
+.coin_swap_form label {
+  display: flex;
+  position: relative;
+}
+
+.coin_swap_form label .amount {
+  margin-bottom: 20px;
+}
+
+.coin_swap_form label .input {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.coin_swap_form label .input + span {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.coin_swap_form label .input:placeholder-shown + span {
+  top: 15px;
+  font-size: 0.9em;
+}
+
+.coin_swap_form label .input:focus + span,
+.coin_swap_form label .input:valid + span {
+  top: 30px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.coin_swap_form label .input:valid + span {
+  color: var(--green);
+}
+
+.coin_swap_form .input01 {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  margin: 5px 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.coin_swap_form label .input01 + span {
+  position: absolute;
+  left: 10px;
+  top: 50px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.coin_swap_form label .input01:placeholder-shown + span {
+  top: 40px;
+  font-size: 0.9em;
+}
+
+.coin_swap_form label .input01:focus + span,
+.coin_swap_form label .input01:valid + span {
+  top: 50px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+select {
+  appearance: none;
+  outline: 0;
+  border: 0;
+  box-shadow: none;
+  font-size: 20px;
+  flex: 1;
+  padding: 0 1em;
+  color: #fff;
+  background-color: #2c3e50;
+  cursor: pointer;
+}
+
+/* Remove IE arrow */
+select::-ms-expand {
+  display: none;
+}
+/* Custom Select wrapper */
+.select_coin_swap_option {
+  background-color: #2c3e50;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  border-radius: 0.25em;
+  overflow: hidden;
+  margin-top: 20px;
+}
+/* Arrow */
+.select_coin_swap_option::after {
+  content: "\25BC";
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1rem;
+  background-color: #34495e;
+  transition: 0.25s all ease;
+  pointer-events: none;
+}
+/* Transition */
+.select_coin_swap_option:hover::after {
+  color: #f39c12;
+}
+
+.coin_swap_form button {
+  margin: 1.5rem auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 17px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.coin_swap_form button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--green);
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.coin_swap_form button:hover {
+  color: #fff;
+}
+
+.coin_swap_form button:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.coin_swap_form button:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.coin_swap_form button:active:before {
+  background: var(--green);
+  transition: background 0s;
+}
+
+/* Media Queries */
+
+@media screen and (max-width: 1080px) {
+  .coin_swap_option_data {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  #content .coin_swap_options_body {
+    grid-template-columns: 1fr;
+  }
+  .coin_swap_form .input_fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .coin_swap_form .form__status-check {
+    font-size: 18px;
+  }
+  .coin_swap_form .form__status-check > span {
+    color: var(--dark);
+    margin-right: 1rem;
+  }
+  .select_coin_swap_option {
+    width: 100%;
+    height: 2rem;
+  }
+
+  .select_coin_swap_option::after {
+    padding: 0.5rem;
+  }
+
+  select {
+    font-size: 15px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .coin_swap_option_container {
+    padding: 15px;
+  }
+}

@@ -3,14 +3,14 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
 from home.models import Profile, Setting
-from user_app.models import Autofaucet_history
+from user_app.models import Short_faucet_history
 from manager_app.models import Feature
 from user_app.views.views_common_functions import bonus_percent_function, getting_referrer_profile_function, getting_referrer_referral_rewards_function, getting_referrer_uid_function
 from home.forms import CaptchaVerify
 
 
 @login_required(login_url='login')
-def autofaucet(request):
+def short_faucet(request):
     captcha_field = CaptchaVerify()
     # Getting user account access and user data
     profile = Profile.objects.get(user = request.user)
@@ -19,7 +19,7 @@ def autofaucet(request):
     user_energy = profile.energy
     user_level = profile.level
     user_exp = profile.exp
-    autofaucet_violation_checker = int(profile.autofaucet_violation_checker)
+    short_faucet_violation_checker = int(profile.short_faucet_violation_checker)
     referred_by = profile.referred_by
 
     # Getting Referrer account access
@@ -29,28 +29,28 @@ def autofaucet(request):
     
 
     # Getting Settings 
-    feature_autofaucet = Feature.objects.get( feature_name = "autofaucet" )
-    autofaucet_wait_setting = Setting.objects.get( setting_name = "autofaucet_wait" )
-    autofaucet_token_setting = Setting.objects.get( setting_name = "autofaucet_token_reward" )
-    autofaucet_exp_setting = Setting.objects.get( setting_name = "autofaucet_exp_reward" )
-    autofaucet_energy_cost_setting = Setting.objects.get( setting_name = "autofaucet_energy_cost" )
+    feature_short_faucet = Feature.objects.get( feature_name = "short_faucet" )
+    short_faucet_wait_setting = Setting.objects.get( setting_name = "short_faucet_wait" )
+    short_faucet_token_setting = Setting.objects.get( setting_name = "short_faucet_token_reward" )
+    short_faucet_exp_setting = Setting.objects.get( setting_name = "short_faucet_exp_reward" )
+    short_faucet_energy_cost_setting = Setting.objects.get( setting_name = "short_faucet_energy_cost" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
     website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
 
     # Converting Settings Value 
-    autofaucet_wait = int(autofaucet_wait_setting.setting_value)
-    autofaucet_token = float(autofaucet_token_setting.setting_value)
-    autofaucet_exp = int(autofaucet_exp_setting.setting_value)
-    level_bonus = bonus_percent_function(autofaucet_token, user_level)
-    autofaucet_energy_cost = float(autofaucet_energy_cost_setting.setting_value)
+    short_faucet_wait = int(short_faucet_wait_setting.setting_value)
+    short_faucet_token = float(short_faucet_token_setting.setting_value)
+    short_faucet_exp = int(short_faucet_exp_setting.setting_value)
+    level_bonus = bonus_percent_function(short_faucet_token, user_level)
+    short_faucet_energy_cost = float(short_faucet_energy_cost_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
     context = { 
-                'feature_autofaucet': feature_autofaucet,
-                'autofaucet_wait': autofaucet_wait,
-                'autofaucet_token' : autofaucet_token,
+                'feature_short_faucet': feature_short_faucet,
+                'short_faucet_wait': short_faucet_wait,
+                'short_faucet_token' : short_faucet_token,
                 'level_bonus' :level_bonus,
-                'autofaucet_energy_cost' : autofaucet_energy_cost,
+                'short_faucet_energy_cost' : short_faucet_energy_cost,
                 'captcha' : captcha_field,
                }
 
@@ -65,24 +65,24 @@ def autofaucet(request):
 
 
         # Updating values to send to Database 
-        commission_amount = bonus_percent_function(autofaucet_token, referral_commission)
+        commission_amount = bonus_percent_function(short_faucet_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
-        update_last_autofaucet_claim = int(current_time)
-        update_autofaucet_violation_checker = int(current_time) + autofaucet_wait
-        update_user_energy = user_energy - autofaucet_energy_cost
-        update_user_balance = user_balance + autofaucet_token + level_bonus
-        update_user_exp = user_exp + autofaucet_exp
-        updated_website_total_tokens_claimed = website_total_tokens_claimed + autofaucet_token
+        update_last_short_faucet_claim = int(current_time)
+        update_short_faucet_violation_checker = int(current_time) + short_faucet_wait
+        update_user_energy = user_energy - short_faucet_energy_cost
+        update_user_balance = user_balance + short_faucet_token + level_bonus
+        update_user_exp = user_exp + short_faucet_exp
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + short_faucet_token
         updated_total_tokens = str(updated_website_total_tokens_claimed)
 
 
-        if autofaucet_violation_checker > update_last_autofaucet_claim:
+        if short_faucet_violation_checker > update_last_short_faucet_claim:
             Profile.objects.filter( uid = user_uid ).update(
                 is_account_banned = True ,
             )
             messages.error(request, "Time Violation Detected")
 
-        elif autofaucet_energy_cost > user_energy:
+        elif short_faucet_energy_cost > user_energy:
             messages.warning(request, "Not enough energy.")
 
         else:
@@ -92,8 +92,8 @@ def autofaucet(request):
                 balance = update_user_balance,
                 energy = update_user_energy,
                 exp = update_user_exp,
-                last_autofaucet_claim = update_last_autofaucet_claim,
-                autofaucet_violation_checker = update_autofaucet_violation_checker,
+                last_short_faucet_claim = update_last_short_faucet_claim,
+                short_faucet_violation_checker = update_short_faucet_violation_checker,
             )
 
             Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
@@ -101,14 +101,14 @@ def autofaucet(request):
             )
 
             #Create the log
-            create_autofaucet_log = Autofaucet_history( user_uid = user_uid )
-            create_autofaucet_log.save()
+            create_short_faucet_log = Short_faucet_history( user_uid = user_uid )
+            create_short_faucet_log.save()
 
             if referrer_profile is not None:
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{autofaucet_token + level_bonus} tokens have been added to your balance.")
+            messages.success(request, f"{short_faucet_token + level_bonus} tokens have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
-    return render(request , "user/autofaucet.html" , context)
+    return render(request , "user/short_faucet.html" , context)

@@ -1,28 +1,28 @@
 {% extends "user/base.html" %}
 
-{% block title %}Faucet{% endblock title %}
+{% block title %}manual_faucet{% endblock title %}
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/faucet.css">
+<link rel="stylesheet" href="/static/css/user/manual_faucet.css">
 
 {% endblock stylesheets %}
-{% block faucet_active %}active{% endblock faucet_active %}
-{% block page_name %}Faucet{% endblock page_name %}
+{% block manual_faucet_active %}active{% endblock manual_faucet_active %}
+{% block page_name %}manual_faucet{% endblock page_name %}
 
 {% block content %}
 
 {% include 'includes/sweetalert.html' %}
 
 <!-- Check the status of the page -->
-{% if feature_faucet.is_on %}
+{% if feature_manual_faucet.is_on %}
 <!-- Box of showing setting Data -->
 <ul class="box-info">
     <li>
         <i class='bx bxs-coupon'></i>
         <span class="text">
-            <h3>{{ faucet_reward }}</h3>
-            <p>Token Rewards</p>
+            <h3>{{ manual_faucet_reward }}</h3>
+            <p>Rewards</p>
         </span>
     </li>
     <li>
@@ -35,47 +35,44 @@
     <li>
         <i class="bx bxs-bolt"></i>
         <span class="text">
-            <h3>{{ faucet_energy }}</h3>
+            <h3>{{ manual_faucet_energy }}</h3>
             <p>Energy Gain</p>
         </span>
     </li>
     <li>
         <i class='bx bxs-time-five'></i>
         <span class="text">
-            <h3 class="timer_from_model" id="timer-from-model">{{ faucet_wait }}</h3>
-            <h3 id="faucet-timer"></h3>
+            <h3 class="timer_from_model" id="timer-from-model">{{ manual_faucet_wait }}</h3>
+            <h3 id="manual_faucet-timer"></h3>
             <p>Timer</p>
         </span>
     </li>
     <li>
         <i class='bx bx-question-mark'></i>
         <span class="text">
-            <h3>{{ claims_left }}/{{ max_faucet_claims_per_day }}</h3>
+            <h3>{{ claims_left }}/{{ max_manual_faucet_claims_per_day }}</h3>
             <p>Claims Left</p>
         </span>
     </li>
 </ul>
 
-<div class="ads-codes">{{ feature_faucet.top_ads }}</div>
+<div class="ads-codes">{{ feature_manual_faucet.top_ads }}</div>
 
-<!-- Faucet Claim Container -->
+<!-- manual_faucet Claim Container -->
 
 
-<div class="faucet_container">
+<div class="manual_faucet_container">
 
-    <div class="ads-codes">{{ feature_faucet.left_ads }}</div>
+    <div class="ads-codes">{{ feature_manual_faucet.left_ads }}</div>
     
-    <div class="faucet">
-        <span class="faucet_header">Claim Faucet Rewards</span>
-        <div class="faucet__reward">
-            <p> {{ faucet_token_with_commission }} </p>
-        </div>
+    <div class="manual_faucet">
+        <span class="manual_faucet_header">Claim Faucet Rewards</span>
 
-        <form method="post" class="claim__faucet">
+        <form method="post" class="claim__manual_faucet">
             {% csrf_token %}
-            <span class="faucet_wait" id="faucet-wait">{{ request.user.profile.faucet_wait }}</span>
+            <span class="hide__input-display" id="manual_faucet-wait">{{ request.user.profile.manual_faucet_wait }}</span>
             <input type="text" class="hide__input-display" name="current-time" id="current-time" value="">
-            <div class="ads-codes">{{ feature_faucet.bottom_ads }}</div>
+            <div class="ads-codes">{{ feature_manual_faucet.bottom_ads }}</div>
             <div class="captcha_field">
             {{ captcha.captcha }}
             </div>
@@ -87,7 +84,7 @@
         </form>
     </div>
     
-    <div class="ads-codes">{{ feature_faucet.left_ads }}</div>
+    <div class="ads-codes">{{ feature_manual_faucet.left_ads }}</div>
 
 </div>
 
@@ -101,6 +98,6 @@
 
 <!-- Specific JS goes HERE --> 
 {% block javascripts %}
-<script src="/static/js/user/faucet.js"></script>
+<script src="/static/js/user/manual_faucet.js"></script>
 
 {% endblock javascripts %}

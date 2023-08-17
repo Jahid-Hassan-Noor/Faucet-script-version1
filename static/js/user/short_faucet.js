@@ -1,5 +1,5 @@
 const timerFromModel = document.getElementById("timer-from-model");
-const autofaucetTimer = document.getElementById("autofaucet-timer");
+const short_faucetTimer = document.getElementById("short_faucet-timer");
 const currentTime = document.getElementById("current-time");
 const claimButton = document.getElementById("claim-button");
 const claimButtonDiv = document.getElementById("claim-button-div");
@@ -8,7 +8,7 @@ const claimButtonStyleChange = document.querySelector(".claim__button");
 const timerValue = timerFromModel.textContent;
 const timerM = Math.floor((timerValue / 60) % 60);
 const timerS = Math.floor(timerValue % 60);
-autofaucetTimer.innerHTML = timerM + " : " + timerS;
+short_faucetTimer.innerHTML = timerM + " : " + timerS;
 
 
 let progressBar = document.querySelector(".circular-progress");

@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from user_app.models import Faucet_history, Wallet
+from user_app.models import Manual_faucet_history, Wallet
 from manager_app.models import Available_currency
 from home.models import Setting, Profile
 from manager_app.models import Feature
@@ -14,16 +14,14 @@ from datetime import date
 
 
 @login_required(login_url='login')
-def faucet(request):
+def manual_faucet(request):
     
     # Getting Settings 
-    faucet_token_setting = Setting.objects.get( setting_name = "faucet_token_reward" )
+    manual_faucet_token_setting = Setting.objects.get( setting_name = "manual_faucet_token_reward" )
+    feature_manual_faucet = Feature.objects.get( feature_name = "manual_faucet" )
 
     # Converting Settings Value 
-    faucet_token = float(faucet_token_setting.setting_value)
-
-
-    wallet = Wallet.objects.get(user = request.user)
+    manual_faucet_token = float(manual_faucet_token_setting.setting_value)
     currencies = Available_currency.objects.filter(is_active = True).values("currency_code")
     currencies_dict = dict(enumerate(currencies))
 
@@ -34,7 +32,7 @@ def faucet(request):
 
         selected_currency = Available_currency.objects.get(currency_code = c)
         token_to_currency = selected_currency.token_to_currency
-        reward_in_crypto = token_to_currency * faucet_token
+        reward_in_crypto = token_to_currency * manual_faucet_token
         values.append(reward_in_crypto)
 
     dictionary = {}
@@ -44,19 +42,17 @@ def faucet(request):
 
     context = {
         "reward": dictionary,
+        'feature_manual_faucet' : feature_manual_faucet,
     }
 
     
-    return render(request , "user/faucet.html" , context)
-
-
-
+    return render(request , "user/manual_faucet.html" , context)
 
 
 
 
 @login_required(login_url='login')
-def faucet_claim(request, key):
+def manual_faucet_claim(request, key):
 
     captcha_field = CaptchaVerify()
     # Getting data
@@ -82,37 +78,37 @@ def faucet_claim(request, key):
     
 
     # Getting Settings 
-    feature_faucet = Feature.objects.get( feature_name = "faucet" )
-    faucet_wait_setting = Setting.objects.get( setting_name = "faucet_wait" )
-    faucet_token_setting = Setting.objects.get( setting_name = "faucet_token_reward" )
-    faucet_exp_setting = Setting.objects.get( setting_name = "faucet_exp_reward" )
-    faucet_energy_setting = Setting.objects.get( setting_name = "faucet_energy_reward" )
+    feature_manual_faucet = Feature.objects.get( feature_name = "manual_faucet" )
+    manual_faucet_wait_setting = Setting.objects.get( setting_name = "manual_faucet_wait" )
+    manual_faucet_token_setting = Setting.objects.get( setting_name = "manual_faucet_token_reward" )
+    manual_faucet_exp_setting = Setting.objects.get( setting_name = "manual_faucet_exp_reward" )
+    manual_faucet_energy_setting = Setting.objects.get( setting_name = "manual_faucet_energy_reward" )
     referral_commission_setting = Setting.objects.get( setting_name = "referral_commission" )
     website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
-    max_faucet_claims_per_day_setting = Setting.objects.get( setting_name = "max_faucet_claims_per_day" )
-    claims_today = len(Faucet_history.objects.filter( Q(user_uid = user_uid) & Q(faucet_claim_time__date = today) ))
+    max_manual_faucet_claims_per_day_setting = Setting.objects.get( setting_name = "max_manual_faucet_claims_per_day" )
+    claims_today = len(Manual_faucet_history.objects.filter( Q(user_uid = user_uid) & Q(manual_faucet_claim_time__date = today) ))
 
     # Converting Settings Value 
-    faucet_wait = int(faucet_wait_setting.setting_value)
-    faucet_token = float(faucet_token_setting.setting_value)
-    reward_in_crypto = token_to_currency * faucet_token
-    faucet_exp = int(faucet_exp_setting.setting_value)
-    level_bonus = bonus_percent_function(reward_in_crypto, user_level)
-    faucet_energy = float(faucet_energy_setting.setting_value)
+    manual_faucet_wait = int(manual_faucet_wait_setting.setting_value)
+    manual_faucet_token = float(manual_faucet_token_setting.setting_value)
+    reward_in_crypto = round((token_to_currency * manual_faucet_token), 11)
+    manual_faucet_exp = int(manual_faucet_exp_setting.setting_value)
+    level_bonus = round((bonus_percent_function(reward_in_crypto, user_level)), 11)
+    manual_faucet_energy = float(manual_faucet_energy_setting.setting_value)
     referral_commission = float(referral_commission_setting.setting_value)
     website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
-    faucet_reward_with_commission = reward_in_crypto + level_bonus
-    max_faucet_claims_per_day = int(max_faucet_claims_per_day_setting.setting_value)
-    claims_left = max_faucet_claims_per_day - claims_today
+    manual_faucet_reward_with_commission = reward_in_crypto + level_bonus
+    max_manual_faucet_claims_per_day = int(max_manual_faucet_claims_per_day_setting.setting_value)
+    claims_left = max_manual_faucet_claims_per_day - claims_today
  
     context = { 
-                'feature_faucet' : feature_faucet,
-                'faucet_wait': faucet_wait,
-                'faucet_reward' : reward_in_crypto,
+                'feature_manual_faucet' : feature_manual_faucet,
+                'manual_faucet_wait': manual_faucet_wait,
+                'manual_faucet_reward' : reward_in_crypto,
                 'level_bonus' :level_bonus,
-                'faucet_energy' : faucet_energy,
+                'manual_faucet_energy' : manual_faucet_energy,
                 'claims_left' : claims_left,
-                'max_faucet_claims_per_day' : max_faucet_claims_per_day,
+                'max_manual_faucet_claims_per_day' : max_manual_faucet_claims_per_day,
                 'captcha' : captcha_field,
                }
 
@@ -122,7 +118,7 @@ def faucet_claim(request, key):
         captcha = CaptchaVerify(request.POST)
         
         if claims_left <= 0:
-            messages.warning(request, "Max faucet claims reached for today.")
+            messages.warning(request, "Max manual_faucet claims reached for today.")
             return HttpResponseRedirect(request.path_info)
         
         if not captcha.is_valid():
@@ -130,19 +126,19 @@ def faucet_claim(request, key):
             return HttpResponseRedirect(request.path_info)
 
         # Updating values for sending to Database
-        commission_amount = bonus_percent_function(faucet_token, referral_commission)
+        commission_amount = bonus_percent_function(manual_faucet_token, referral_commission)
         update_referral_rewards = referral_rewards + commission_amount
-        update_last_faucet_claim = int(current_time)
-        faucet_wait_from_db = int(profile.faucet_wait)
-        update_faucet_wait = int(current_time) + faucet_wait
-        update_user_balance = currency_balance + faucet_reward_with_commission
+        update_last_manual_faucet_claim = int(current_time)
+        manual_faucet_wait_from_db = int(profile.manual_faucet_wait)
+        update_manual_faucet_wait = int(current_time) + manual_faucet_wait
+        update_user_balance = currency_balance + manual_faucet_reward_with_commission
         update_fields = {currency_code : update_user_balance}
-        update_user_energy = user_energy + faucet_energy
-        update_user_exp = user_exp + faucet_exp
-        updated_website_total_tokens_claimed = website_total_tokens_claimed + faucet_token
+        update_user_energy = user_energy + manual_faucet_energy
+        update_user_exp = user_exp + manual_faucet_exp
+        updated_website_total_tokens_claimed = website_total_tokens_claimed + manual_faucet_token
         updated_total_tokens = str(updated_website_total_tokens_claimed)
 
-        if faucet_wait_from_db > update_last_faucet_claim:
+        if manual_faucet_wait_from_db > update_last_manual_faucet_claim:
             Profile.objects.filter( uid = user_uid ).update(
                 is_account_banned = True ,
             )
@@ -151,11 +147,10 @@ def faucet_claim(request, key):
             # Updating User Account
             Profile.objects.filter( uid = user_uid ).update(  
 
-                balance = update_user_balance,
                 energy = update_user_energy,
                 exp = update_user_exp,
-                last_faucet_claim = update_last_faucet_claim,
-                faucet_wait = update_faucet_wait,
+                last_manual_faucet_claim = update_last_manual_faucet_claim,
+                manual_faucet_wait = update_manual_faucet_wait,
 
             )
 
@@ -170,14 +165,14 @@ def faucet_claim(request, key):
             )
 
             #Create the log
-            create_faucet_log = Faucet_history( user_uid = user_uid )
-            create_faucet_log.save()
+            create_manual_faucet_log = Manual_faucet_history( user_uid = user_uid )
+            create_manual_faucet_log.save()
 
             if referrer_profile is not None:
                 Profile.objects.filter( uid = referrer_uid ).update(
                     referral_rewards = update_referral_rewards
                 )
-            messages.success(request, f"{faucet_reward_with_commission} tokens have been added to your balance.")
+            messages.success(request, f"{manual_faucet_reward_with_commission} tokens have been added to your balance.")
         return HttpResponseRedirect(request.path_info)
 
-    return render(request , "user/faucet_claim.html" , context)
+    return render(request , "user/manual_faucet_claim.html" , context)
