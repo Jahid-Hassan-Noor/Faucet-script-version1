@@ -52,6 +52,8 @@ def manager_settings(request):
     # APIs
     faucetpay_api_setting = Setting.objects.get( setting_name = "faucetpay_api" )
     proxycheck_api_setting = Setting.objects.get( setting_name = "proxycheck_api" )
+    ccpayment_app_secret_setting = Setting.objects.get( setting_name = "ccpayment_app_secret" )
+    ccpayment_app_id_setting = Setting.objects.get( setting_name = "ccpayment_app_id" )
 
                 
                 # Settings Value 
@@ -97,6 +99,8 @@ def manager_settings(request):
     # APIs
     faucetpay_api = faucetpay_api_setting.setting_value
     proxycheck_api = proxycheck_api_setting.setting_value
+    ccpayment_app_secret = ccpayment_app_secret_setting.setting_value
+    ccpayment_app_id = ccpayment_app_id_setting.setting_value
 
     context = {
             # Coin Rewards 
@@ -141,6 +145,8 @@ def manager_settings(request):
             # APIs 
             'faucetpay_api' : faucetpay_api,
             'proxycheck_api' : proxycheck_api,
+            'ccpayment_app_secret' : ccpayment_app_secret,
+            'ccpayment_app_id' : ccpayment_app_id,
     }
     
     return render(request , "manager/settings.html", context)
@@ -388,12 +394,20 @@ def manager_update_apis(request):
     if request.method == 'POST':
         faucetpay_api = request.POST.get('faucetpay_api')
         proxycheck_api = request.POST.get('proxycheck_api')
+        ccpayment_app_secret = request.POST.get('ccpayment_app_secret')
+        ccpayment_app_id = request.POST.get('ccpayment_app_id')
 
         Setting.objects.filter( setting_name = "faucetpay_api" ).update(  
                     setting_value = faucetpay_api,
                 )
         Setting.objects.filter( setting_name = "proxycheck_api" ).update(  
                     setting_value = proxycheck_api,
+                )
+        Setting.objects.filter( setting_name = "ccpayment_app_secret" ).update(  
+                    setting_value = ccpayment_app_secret,
+                )
+        Setting.objects.filter( setting_name = "ccpayment_app_id" ).update(  
+                    setting_value = ccpayment_app_id,
                 )
         
         messages.success(request, "Updated Successfully.")

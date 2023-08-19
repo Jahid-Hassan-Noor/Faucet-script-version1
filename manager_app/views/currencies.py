@@ -26,6 +26,7 @@ def manager_add_currencies(request):
         currency = request.POST.get('currency')
         currency_code = request.POST.get('currency_code')
         coingecko_id = request.POST.get('coingecko_id')
+        ccpayment_token_id = request.POST.get('ccpayment_token_id')
         minimum_withdraw = request.POST.get('minimum_withdraw')
 
         #Create new withdrawal history
@@ -34,6 +35,7 @@ def manager_add_currencies(request):
             currency = currency,
             currency_code = currency_code,
             coingecko_id = coingecko_id,
+            ccpayment_token_id = ccpayment_token_id,
             minimum_withdraw = minimum_withdraw
         )
         add_currency.save()

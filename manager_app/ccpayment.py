@@ -8,22 +8,27 @@ from home.models import Setting, Withdrawal
 from user_app.models import Wallet
 from notifications.models import Notification
 
-def ccpayment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid):
+def ccpayment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid, token_id):
     address = address
     amount = amount
-    appId = "your_app_id"
-    appSecret = "your_app_secret"
-    token = "your_token"
-
+    token_id = token_id
     timestamp = str(int(time.time()))
+    print(timestamp)
 
-    amountForCWallet = "{:.8f}".format(amount / 100000000)
+    # amountForCWallet = "{:.8f}".format(amount / 100000000)
+
+    ccpayment_app_id_setting = Setting.objects.get( setting_name = "ccpayment_app_id" )
+    ccpayment_app_id = ccpayment_app_id_setting.setting_value
+    appId = ccpayment_app_id
+    ccpayment_app_secret_setting = Setting.objects.get( setting_name = "ccpayment_app_secret" )
+    ccpayment_app_secret = ccpayment_app_secret_setting.setting_value
+    appSecret = ccpayment_app_secret
     
     payload = {
-        "token_id": token,
+        "token_id": token_id,
         "address": address,
         "merchant_order_id": timestamp + str(random.randint(1000, 9999)),
-        "value": amountForCWallet,
+        "value": amount,
     }
 
     json_payload = json.dumps(payload)
@@ -44,6 +49,7 @@ def ccpayment(address, amount, currency, currency_code, currency_to_dollar, user
         data=json_payload
     )
     result = response.json()
+    print(result)
     result_status = result['status']
     result_message = result['message']
     user_wallet = Wallet.objects.get(uid = wallet_uid)

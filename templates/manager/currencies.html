@@ -66,7 +66,11 @@
             <input type="text" class="input01" value="{{ p.currency_to_dollar }}" readonly/>
         </div>
         <div class="form_textarea">
-            <label>CoinGecko ID</label>
+            <label>CCPayment Token ID</label>
+            <input type="text" class="input01" name="coingecko_id" value="{{ p.ccpayment_token_id }}" readonly/>
+        </div>
+        <div class="form_textarea">
+            <label>CoinGecko Coin ID</label>
             <input type="text" class="input01" name="coingecko_id" value="{{ p.coingecko_id }}" readonly/>
         </div>
         <div class="input_fields">

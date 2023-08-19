@@ -111,12 +111,13 @@ def send_payment( sender, instance , created , **kwargs):
                 selected_currency = Available_currency.objects.get(currency_code = currency_code)
                 currency = selected_currency.currency
                 currency_to_dollar = selected_currency.currency_to_dollar
+                token_id = selected_currency.ccpayment_token_id
                 transiction_id = withdraw_request.uid
                 amount = float(withdraw_request.amount)
                 if payment_methode == "faucetpay":
                     faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid)
                 if payment_methode == "cwallet":
-                    ccpayment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid)
+                    ccpayment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid, token_id)
                 withdraw_request.delete()
     except Exception as e:
         print(e)

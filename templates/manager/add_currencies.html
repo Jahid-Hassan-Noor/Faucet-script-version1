@@ -30,6 +30,10 @@
 
 <p class="disclaimer">Note: Get CoinGecko Coin ID from "https://api.coingecko.com/api/v3/coins/list" this link.
   If you don't add Coin ID from CoinGecko correctly, the currency you added will not update automatically and your website may face errors.
+</p> <br><br><br>
+
+<p class="disclaimer">Note: Get CCPayment Token ID from "https://docs.google.com/spreadsheets/d/1Wbr11YMX8p093ucbDDehyAI0HIOxVHpzQCRnTwWgThA" this link.
+  If you don't add Token ID from CCPayment correctly, your website users cannot withdraw this currency from CWallet and your website may face errors.
 </p>
 
 <form method="post" class="feature_form">
@@ -51,8 +55,12 @@
       <span>Currency Code (lowercase)</span>
     </label>
     <label>
+      <input required type="text" class="input" name="ccpayment_token_id"/>
+      <span>CCPayment Token ID</span>
+    </label>
+    <label>
       <input required type="text" class="input" name="coingecko_id"/>
-      <span>CoinGecko ID</span>
+      <span>CoinGecko Coin ID</span>
     </label>
     <label>
       <input required type="text" class="input" name="minimum_withdraw"/>
