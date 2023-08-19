@@ -27,7 +27,7 @@ def ccpayment(address, amount, currency, currency_code, currency_to_dollar, user
     payload = {
         "token_id": token_id,
         "address": address,
-        "merchant_order_id": timestamp + str(random.randint(1000, 9999)),
+        "merchant_order_id": transiction_id,
         "value": amount,
     }
 

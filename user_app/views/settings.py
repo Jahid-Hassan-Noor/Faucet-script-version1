@@ -14,6 +14,7 @@ def settings(request):
     profile = Profile.objects.get(user = request.user)
     user_username = profile.user
     faucetpay_email = profile.faucetpay_email
+    cwallet_email = profile.cwallet_email
 
     
         # Getting Ad-Codes
@@ -30,6 +31,7 @@ def settings(request):
         # Sending user data by context  
     context = { 
                 'faucetpay_email' :faucetpay_email,
+                'cwallet_email' :cwallet_email,
                 'settings_left' : settings_left,
                 'settings_right' : settings_right,
                 'settings_before_pass_reset' : settings_before_pass_reset,

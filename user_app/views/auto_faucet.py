@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
-from user_app.models import Auto_faucet_history, Wallet
+from user_app.models import Auto_faucet_history
 from manager_app.models import Available_currency, Auto_faucet_boost, Auto_faucet_frequency
 from home.models import Setting, Profile, Withdrawal
 from manager_app.models import Feature
@@ -12,8 +12,13 @@ from django.db.models import Q
 from datetime import date
 import requests
 import uuid
+import json
+import hashlib
+import time
+import random
+import requests
+from django.http import JsonResponse
 from user_app.views.views_common_functions import convert_userdata_in_MK, bonus_percent_function, commission_amount_function
-from manager_app.faucetpay import faucetpay_payment
 
 
 @login_required(login_url='login')
@@ -113,6 +118,7 @@ def auto_faucet_claim(request, key):
     token_to_currency = selected_currency.token_to_currency
     currency_upper = selected_currency.currency
     currency_to_dollar = selected_currency.currency_to_dollar
+    token_id_from_model = selected_currency.ccpayment_token_id
 
     # Getting user account access
     profile = Profile.objects.get(user = request.user)
@@ -122,6 +128,8 @@ def auto_faucet_claim(request, key):
     user_level = profile.level
     user_exp = profile.exp
     faucetpay_account = profile.faucetpay_email
+    cwallet_account = profile.cwallet_email
+    address = ""
     
 
     # Getting Settings 
@@ -143,8 +151,8 @@ def auto_faucet_claim(request, key):
     auto_faucet_exp = int(auto_faucet_exp_setting.setting_value)
  
     context = { 
-                'currency' : selected_currency,
                 'feature_auto_faucet' : feature_auto_faucet,
+                'currency' : selected_currency,
                 'frequency': frequencys,
                 'frequency_bonus': frequency_bonus,
                 'boost': boostx,
@@ -173,6 +181,7 @@ def auto_faucet_claim(request, key):
                 is_account_banned = True,
             )
             messages.error(request, "Time Violation Detected")
+            return HttpResponseRedirect(request.path_info)
         else:
             if token_cost_after_boost > token_balance:
                 messages.error(request, f"You don't have enough tokens. Minimum {token_cost_after_boost} tokens are required.")
@@ -193,7 +202,6 @@ def auto_faucet_claim(request, key):
             create_auto_faucet_log = Auto_faucet_history( user_uid = user_uid )
             create_auto_faucet_log.save()
 
-            address = ""
             if payment_method == "faucetpay":
                 
                 if faucetpay_account == None:
@@ -303,6 +311,141 @@ def auto_faucet_claim(request, key):
                     print(e)
 
                 messages.success(request, f"{auto_faucet_reward_with_commission}{currency_code} have been paid to your FaucetPay account.")
+
+
+
+
+
+        # CCPayment starts from here
+
+
+
+            elif payment_method == "cwallet":
+                if cwallet_account == None:
+                    messages.warning(request, "Please Update your Cwallet E-mail Address.")
+                    return redirect("auto_faucet_claim" , key = key)
+                address = cwallet_account
+                try:
+                    username = profile.user
+                    address = address
+                    currency = currency_upper
+                    currency_code = currency_code
+                    transiction_id = str(uuid.uuid4())[:20]
+                    amount = float(auto_faucet_reward_with_commission)
+                    exact_amount = "{:.11f}".format(amount)
+                    amount = amount
+                    token_id = token_id_from_model
+                    timestamp = str(int(time.time()))
+                    print(timestamp)
+
+                    # amountForCWallet = "{:.8f}".format(amount / 100000000)
+
+                    ccpayment_app_id_setting = Setting.objects.get( setting_name = "ccpayment_app_id" )
+                    ccpayment_app_id = ccpayment_app_id_setting.setting_value
+                    appId = ccpayment_app_id
+                    ccpayment_app_secret_setting = Setting.objects.get( setting_name = "ccpayment_app_secret" )
+                    ccpayment_app_secret = ccpayment_app_secret_setting.setting_value
+                    appSecret = ccpayment_app_secret
+
+                    payload = {
+                        "token_id": token_id,
+                        "address": address,
+                        "merchant_order_id": transiction_id,
+                        "value": amount,
+                    }
+
+                    json_payload = json.dumps(payload)
+
+                    sign = hashlib.sha256((appId + appSecret + timestamp + json_payload).encode()).hexdigest()
+                    url = "https://admin.ccpayment.com/ccpayment/v1/withdraw"
+
+                    headers = {
+                        "Content-Type": "application/json",
+                        "Appid": appId,
+                        "Timestamp": timestamp,
+                        "Sign": sign,
+                    }
+
+                    response = requests.post(
+                        url,
+                        headers=headers,
+                        data=json_payload
+                    )
+                    result = response.json()
+                    print(result)
+                    result_status = result['code']
+                    result_message = result['msg']
+                    print(result_status)
+                    print(result_message)
+                    sender_setting = Setting.objects.get( setting_name = "website_name" )
+                    sender = sender_setting.setting_value
+                    total_paid_setting = Setting.objects.get( setting_name = "total_paid" )
+                    total_paid = float(total_paid_setting.setting_value)
+                    payment_in_dollar = round((amount * currency_to_dollar), 8)
+                    updated_total_paid = total_paid + payment_in_dollar
+
+
+                    if result_status == 200:
+                        #Create new withdrawal history
+                        create_new_withdrawal = Withdrawal( 
+                            username = username,
+                            currency = currency,
+                            currency_code = currency_code,
+                            amount = amount,
+                            transiction_id = transiction_id,
+                        )
+                        create_new_withdrawal.save()
+
+                        
+                        Setting.objects.filter( setting_name = "total_paid" ).update(
+                                setting_value = updated_total_paid
+                            )
+
+                        #Create new Withdraw log
+                        create_new_notification = Notification( 
+                            sender = sender,
+                            username = username,
+                            title = "Payment Successful.",
+                            message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{exact_amount} {currency}</strong>.</p>",
+                            )
+                        create_new_notification.save()
+                        messages.success(request, f"{exact_amount}{currency} has been paid to your FaucetPay Account.")
+                        return redirect("auto_faucet_claim" , key = key)
+
+
+                    elif result_status in [456, 301]:
+
+                        #Create new notification
+                        create_new_notification = Notification( 
+                            sender = sender,
+                            username = username,
+                            title = "Payment Failed.",
+                            message = f"<p>Your payment has <strong>Failed</strong>. Because, {result_message} Your balance has been restored.</p>",
+                            )
+                        create_new_notification.save()
+
+                    else:
+
+                        #Create new notification
+                        create_new_notification = Notification( 
+                            sender = sender,
+                            username = username,
+                            title = "Payment Failed.",
+                            message = "Your payment has been <strong>Failed</strong>. Something went wrong, contact with admin.",
+                            )
+                        create_new_notification.save()
+                        # Updating User Account
+                        Profile.objects.filter( uid = user_uid ).update(  
+                            
+                            balance = token_balance,
+
+                        )
+                        messages.warning(request, "Something went wrong, contact with admin.")
+                        return redirect("auto_faucet")
+                    return JsonResponse(response.json())
+                except Exception as e:
+                    print(e)
+    # return JsonResponse({"error": "Invalid request method"})
 
             else:
                 # Updating User Account
