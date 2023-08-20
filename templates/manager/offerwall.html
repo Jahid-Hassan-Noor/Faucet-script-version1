@@ -4,6 +4,7 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link rel="stylesheet" href="/static/css/manager/currencies.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 {% endblock stylesheets %} 
@@ -11,6 +12,85 @@
 {% block page_name %}Offerwall{% endblock page_name %} 
 {% block content %} 
 {% include 'includes/beautyToast.html' %}
+
+
+
+
+<!-- Buttons -->
+<div class="section_headers">
+  <form method="post" action="{% url 'manager_refresh_currencies' %}">
+      {% csrf_token %}
+      <button type="submit" class="section_buttons">
+          Refresh Currencies
+      </button>
+  </form>
+</div>
+
+<!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'manager_add_currencies' %}" class="section_buttons">
+      <div class="withdrawals_head">
+          Add Currency
+      </div>
+  </a>
+</div>
+
+
+<!-- Currencies Option Container -->
+<div class="currencies_body">
+  {% if currencies %}
+  {% for p in currencies %}
+  <form method="post" class="feature_form"  action="{% url 'manager_update_currencies' p.uid %}">
+      {% csrf_token %}
+      <div class="form__status-check">
+          <span class="checkbox_text">Currency Status</span>
+          <input id="okayToEmail" type="checkbox" name="currency_status" {% if p.is_active %} checked {% endif %} />
+          <label for="okayToEmail" class="checkbox_level"> is Active </label>
+      </div>
+      <label>
+          <input required type="text" class="input" name="title" value="{{ p.title }}"/>
+          <span>Title</span>
+      </label>
+      <label>
+          <input required type="text" class="input" name="minimum_withdraw" value="{{ p.minimum_withdraw }}"/>
+          <span>Minimum Withdraw</span>
+      </label>
+      <div class="form_textarea">
+          <label>Token to Currency</label>
+          <input type="text" class="input01" value="{{ p.token_to_currency }}" readonly/>
+      </div>
+      <div class="form_textarea">
+          <label>Currency to Dollar($)</label>
+          <input type="text" class="input01" value="{{ p.currency_to_dollar }}" readonly/>
+      </div>
+      <div class="form_textarea">
+          <label>CCPayment Token ID</label>
+          <input type="text" class="input01" name="coingecko_id" value="{{ p.ccpayment_token_id }}" readonly/>
+      </div>
+      <div class="form_textarea">
+          <label>CoinGecko Coin ID</label>
+          <input type="text" class="input01" name="coingecko_id" value="{{ p.coingecko_id }}" readonly/>
+      </div>
+      <div class="input_fields">
+          <div class="form_textarea">
+              <label>Currency Attribute</label>
+              <input type="text" class="input01" value="{{ p.currency }}" readonly/>
+          </div>
+          <div class="form_textarea">
+              <label>Currency Code</label>
+              <input type="text" class="input01" value="{{ p.currency_code }}" readonly/>
+          </div>
+      </div>
+      <button type="submit">Update</button>
+  </form>
+      
+  {% endfor %}
+  {% endif %}
+</div>
+
+
+
+
 
 <form method="post" class="feature_form">
     {% csrf_token %}

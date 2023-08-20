@@ -19,8 +19,6 @@ def send_notification_to_all(request):
 
         for user in all_users:
 
-            print(user.username)
-
             username = user.username
 
             # Create new notification

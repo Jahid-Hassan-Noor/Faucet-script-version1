@@ -47,13 +47,13 @@
     <div class="pagination">
         <div class="pagination_label">Page: {{ notifications.number }}/{{ notifications.paginator.num_pages }} </div>
         <div class="pagination_container">
-            {% if users.has_previous %}
+            {% if notifications.has_previous %}
                 <a href="?page=1">
                     <button class="button">
                         <i class='bx bx-chevrons-left'></i>
                     </button>
                 </a>
-                <a href="?page={{ users.previous_page_number }}">
+                <a href="?page={{ notifications.previous_page_number }}">
                     <button class="button">
                         <i class='bx bx-chevron-left'></i>
                     </button>
@@ -83,13 +83,13 @@
                 {% endfor %}
         
                 {% if notifications.has_next %}
-                <a href="?page={{ users.next_page_number }}">
+                <a href="?page={{ notifications.next_page_number }}">
                     <button class="button">
                         <i class='bx bx-chevron-right'></i>
                     </button>
                 </a>
                 
-                <a href="?page={{ users.paginator.num_pages }}">
+                <a href="?page={{ notifications.paginator.num_pages }}">
                     <button class="button">
                         <i class='bx bx-chevrons-right'></i>
                     </button>

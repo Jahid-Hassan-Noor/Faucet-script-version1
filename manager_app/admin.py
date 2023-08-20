@@ -23,6 +23,7 @@ class Auto_faucet_boostAdmin(admin.ModelAdmin):
 
 # Register your models here.
 admin.site.register(Shortlink),
+admin.site.register(Offerwall),
 admin.site.register(Ptc_option),
 admin.site.register(Feature, FeatureAdmin),
 admin.site.register(Blocked_ip, Blocked_ipAdmin),

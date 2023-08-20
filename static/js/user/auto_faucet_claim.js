@@ -35,15 +35,17 @@ let progress = setInterval(() => {
 setInterval(() => {
   const now = new Date().getTime();
   const curTime = Math.floor(now / 1000);
+  currentTime.value = curTime;
   const claimLeft = Math.floor(tokensLeftValue / tokenCostValue);
   const totalClaimTime = claimLeft * timerValue;
   const estimatedTime = faucetWaitValue + totalClaimTime - curTime;
   const timerM = Math.floor((estimatedTime / 60) % 60);
   const timerS = Math.floor(estimatedTime % 60);
   auto_faucetTimer.innerHTML = timerM + " : " + timerS;
-  const diff = faucetWaitValue - curTime;
+  const diff = faucetWaitValue - curTime + 1;
 
-  currentTime.value = curTime;
+  console.log(diff)
+
   const m = Math.floor(((faucetWaitValue - curTime) / 60) % 60);
   const s = Math.floor((faucetWaitValue - curTime) % 60);
 

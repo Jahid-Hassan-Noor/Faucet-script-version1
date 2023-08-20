@@ -77,7 +77,7 @@ def withdraw_request(request):
         captcha = CaptchaVerify(request.POST)
         profile = Profile.objects.get(user = request.user)
         faucetpay_account = profile.faucetpay_email
-        cwallet_account = profile.cwallet_email
+        cwallet_account = profile.cwallet_id
         address =  ""
         key = currency_code
         
@@ -93,7 +93,7 @@ def withdraw_request(request):
 
         if payment_method == "cwallet":
             if cwallet_account == None:
-                messages.warning(request, "Please Update your Cwallet E-mail Address.")
+                messages.warning(request, "Please Update your Cwallet ID.")
                 return redirect("withdraw_page2" , key = key)
             address = cwallet_account
         

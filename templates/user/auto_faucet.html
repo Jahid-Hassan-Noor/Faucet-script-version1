@@ -50,7 +50,7 @@
 </div>
 
 <div class="select_auto_facuet_option">
-  <select name="currency">
+  <select name="currency" required>
     <option value="" hidden>Select Currency</option>
 
     {% if currencies %}
@@ -63,7 +63,7 @@
 </div>
 
 <div class="select_auto_facuet_option">
-  <select name="payment_method">
+  <select name="payment_method" required>
     <option value="" hidden>Payment Method</option>
 
     <option value="faucetpay">FaucetPay</option>
@@ -73,7 +73,7 @@
 </div>
 
 <div class="select_auto_facuet_option">
-  <select name="frequencies">
+  <select name="frequencies" required>
     <option value="" hidden>Select Frequency</option>
 
     {% if frequencies %}
@@ -87,7 +87,7 @@
 
 
 <div class="select_auto_facuet_option">
-  <select name="boosts">
+  <select name="boosts" required>
     <option value="" hidden>Select Payment Boost</option>
 
     {% if boosts %}

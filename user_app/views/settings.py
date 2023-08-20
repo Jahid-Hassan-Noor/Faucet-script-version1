@@ -5,6 +5,9 @@ from django.http import HttpResponseRedirect
 from home.models import Ads_code, Profile, Setting
 from django.contrib.auth.models import User
 import requests
+import json
+import hashlib
+import time
 
 
 @login_required(login_url='login')
@@ -14,7 +17,7 @@ def settings(request):
     profile = Profile.objects.get(user = request.user)
     user_username = profile.user
     faucetpay_email = profile.faucetpay_email
-    cwallet_email = profile.cwallet_email
+    cwallet_id = profile.cwallet_id
 
     
         # Getting Ad-Codes
@@ -31,7 +34,7 @@ def settings(request):
         # Sending user data by context  
     context = { 
                 'faucetpay_email' :faucetpay_email,
-                'cwallet_email' :cwallet_email,
+                'cwallet_id' :cwallet_id,
                 'settings_left' : settings_left,
                 'settings_right' : settings_right,
                 'settings_before_pass_reset' : settings_before_pass_reset,
@@ -86,40 +89,54 @@ def update_faucetpay_email(request):
     return redirect("settings")
 
 @login_required(login_url='login')
-def update_cwallet_email(request):
+def update_cwallet_id(request):
     if request.method == 'POST':
-        cwallet_email = request.POST.get('cwallet_email')
+        cwallet_id = request.POST.get('cwallet_id')
 
-            # api_key = 'YOUR_FAUCETPAY_API_KEY'
-        # api_key_setting = Setting.objects.get( setting_name = "cwallet_api" )
-        # api_key = api_key_setting.setting_value
+        ccpayment_app_id_setting = Setting.objects.get( setting_name = "ccpayment_app_id" )
+        ccpayment_app_id = ccpayment_app_id_setting.setting_value
+        appId = ccpayment_app_id
+        ccpayment_app_secret_setting = Setting.objects.get( setting_name = "ccpayment_app_secret" )
+        ccpayment_app_secret = ccpayment_app_secret_setting.setting_value
+        appSecret = ccpayment_app_secret
+        timestamp = str(int(time.time()))
 
-        # payload = {
-        #     'api_key': api_key,
-        #     'address': faucetpay_email,
-        # }
-        # url = 'https://faucetpay.io/api/v1/checkaddress'
+        payload = {
+            'c_id': cwallet_id,
+        }
+        url = 'https://admin.ccpayment.com/ccpayment/v1/check/user'
 
-        # response = requests.post(url, data=payload)
-        # result = response.json()
-        # result_status = result['status']
-        # result_message = result['message']
+        json_payload = json.dumps(payload)
+        data_str = appId + appSecret + timestamp + json_payload
+        hashed_string = hashlib.sha256(data_str.encode('utf-8')).hexdigest()
+        url = "https://admin.ccpayment.com/ccpayment/v1/check/user"
 
-        # if result_status == 200:
-        #     profile = Profile.objects.get(user = request.user)
-        #     user_uid = profile.uid
-        #     Profile.objects.filter( uid = user_uid ).update(
-        #             faucetpay_email = faucetpay_email ,
-        #         )
-            
-        #     messages.success(request, "Updated Successfully.")
+        headers = {
+            "Content-Type": "application/json",
+            "Appid": appId,
+            "Timestamp": timestamp,
+            "Sign": hashed_string,
+        }
 
-        # else:
-        #     messages.warning(request, f"{result_message}")
-        profile = Profile.objects.get(user = request.user)
-        user_uid = profile.uid
-        Profile.objects.filter( uid = user_uid ).update(
-                    cwallet_email = cwallet_email ,
+        response = requests.post(
+            url,
+            headers=headers,
+            data=json_payload
+        )
+        result = response.json()
+        result_status = result['code']
+        result_message = result['msg']
+
+        if result_status == 10000:
+            profile = Profile.objects.get(user = request.user)
+            user_uid = profile.uid
+            Profile.objects.filter( uid = user_uid ).update(
+                    cwallet_id = cwallet_id ,
                 )
-        return redirect("settings")
+            
+            messages.success(request, f"Updated Successfully.")
+
+        else:
+            messages.warning(request, f"{result_message}")
+            return redirect("settings")
     return redirect("settings")

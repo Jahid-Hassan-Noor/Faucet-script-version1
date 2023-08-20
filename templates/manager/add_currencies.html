@@ -28,16 +28,9 @@
 {% block content %} 
 {% include 'includes/beautyToast.html' %}
 
-<p class="disclaimer">Note: Get CoinGecko Coin ID from "https://api.coingecko.com/api/v3/coins/list" this link.
-  If you don't add Coin ID from CoinGecko correctly, the currency you added will not update automatically and your website may face errors.
-</p> <br><br><br>
-
-<p class="disclaimer">Note: Get CCPayment Token ID from "https://docs.google.com/spreadsheets/d/1Wbr11YMX8p093ucbDDehyAI0HIOxVHpzQCRnTwWgThA" this link.
-  If you don't add Token ID from CCPayment correctly, your website users cannot withdraw this currency from CWallet and your website may face errors.
-</p>
 
 <form method="post" class="feature_form">
-    {% csrf_token %}
+  {% csrf_token %}
   <div class="form__status-check">
     <span class="checkbox_text">Add New Currency</span>
   </div>
@@ -54,20 +47,29 @@
       <input required type="text" class="input" name="currency_code"/>
       <span>Currency Code (lowercase)</span>
     </label>
-    <label>
-      <input required type="text" class="input" name="ccpayment_token_id"/>
-      <span>CCPayment Token ID</span>
-    </label>
-    <label>
-      <input required type="text" class="input" name="coingecko_id"/>
-      <span>CoinGecko Coin ID</span>
-    </label>
+  </div>
+
+  <br><p class="disclaimer">Note: Get CCPayment Token ID from "https://docs.google.com/spreadsheets/d/1Wbr11YMX8p093ucbDDehyAI0HIOxVHpzQCRnTwWgThA" this link.
+    If you don't add Token ID from CCPayment correctly, your website users cannot withdraw this currency from CWallet and your website may face errors. If the currency is not available in Cwallet please paste "Not_Available_in_Cwallet" on this field.
+  </p><br>
+
+  <label>
+    <input required type="text" class="input" name="ccpayment_token_id"/>
+    <span>CCPayment Token ID</span>
+  </label>
+
+  <br><p class="disclaimer">Note: Get CoinGecko Coin ID from "https://api.coingecko.com/api/v3/coins/list" this link.
+    If you don't add Coin ID from CoinGecko correctly, the currency you added will not update automatically and your website may face errors.
+  </p> <br>
+  <label>
+    <input required type="text" class="input" name="coingecko_id"/>
+    <span>CoinGecko Coin ID</span>
+  </label>
     <label>
       <input required type="text" class="input" name="minimum_withdraw"/>
       <span>Minimum Withdraw</span>
     </label>
     
-  </div>
     <button type="submit">Add</button>
 </form>
 {% endblock content %}

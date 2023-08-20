@@ -39,17 +39,17 @@
       {% endif %}
     </form>
     <!-- Cwallet Update Form -->
-    <form class="form_container" method="post" action="{% url 'update_cwallet_email' %}">
+    <form class="form_container" method="post" action="{% url 'update_cwallet_id' %}">
       {% csrf_token %}
       <div class="title_container">
         <p class="title">Update your Cwallet Account</p>
       </div>
       <br />
       <div class="input_container">
-        <label class="input_label" for="email_field">Cwallet E-mail</label>
+        <label class="input_label" for="email_field">Cwallet ID</label>
         <i class="bx bxs-user-pin icon"></i>
-      {% if cwallet_email == None %}
-        <input placeholder="Add your Cwallet E-mail" name="cwallet_email" type="text" class="input_field"/>
+      {% if cwallet_id == None %}
+        <input placeholder="Add your Cwallet ID" name="cwallet_id" type="text" class="input_field"/>
       </div>
       <button type="submit" class="update_btn">
         <span>Update</span>
@@ -57,7 +57,7 @@
 
       {% else %}
 
-      <input type="text" class="input_field" value="{{ cwallet_email }}" readonly/>
+      <input type="text" class="input_field" value="{{ cwallet_id }}" readonly/>
       </div>
       {% endif %}
     </form>

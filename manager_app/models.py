@@ -17,6 +17,17 @@ class Shortlink(core_model):
     def __str__(self):
         return self.shortlink_name
 
+class Offerwall(core_model):
+    offerwall_name = models.CharField(max_length=100 , default="Name the shortlink.")
+    is_on = models.BooleanField(default=True)
+    offerwall_api_key = models.CharField(max_length=100 , default="https://fc.lc/api?api={api_token}&url={long_url}")
+    offerwall_secrete_key = models.CharField(max_length=150 , default="Shortlink API key.")
+    token_reward = models.FloatField(default=10)
+    energy_reward = models.FloatField(default=10)
+
+    def __str__(self):
+        return self.offerwall_name
+
 class Ptc_option(core_model):
     option_name = models.CharField(max_length=100, unique=True,)
     your_commission = models.IntegerField(default=10)
@@ -56,7 +67,7 @@ class Payment_request(core_model):
     address = models.CharField(max_length=150 , null=True , blank=True)
     currency_code = models.CharField(max_length=100 , null=True , blank=True)
     amount = models.FloatField(default=0)
-    payment_methode = models.CharField(max_length=100 , null=True , blank=True)
+    payment_method = models.CharField(max_length=100 , null=True , blank=True)
     request_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
     def __str__(self):
@@ -69,7 +80,7 @@ class Available_currency(core_model):
     title = models.CharField(max_length=100, default="Bitcoin")
     minimum_withdraw = models.FloatField(default=0)
     coingecko_id = models.CharField(max_length=100, default="bitcoin" )
-    ccpayment_token_id = models.CharField(max_length=100, default="Bitcoin")
+    ccpayment_token_id = models.CharField(max_length=100, default="Not_Available_in_Cwallet")
     currency_code = models.CharField(max_length=100, default="btc" )
     currency = models.CharField(max_length=100, default="BTC" )
     token_to_currency = models.FloatField(default=0)
@@ -107,16 +118,16 @@ def send_payment( sender, instance , created , **kwargs):
                 wallet_uid = withdraw_request.wallet_uid
                 address = withdraw_request.address
                 currency_code = withdraw_request.currency_code
-                payment_methode = withdraw_request.payment_methode
+                payment_method = withdraw_request.payment_method
                 selected_currency = Available_currency.objects.get(currency_code = currency_code)
                 currency = selected_currency.currency
                 currency_to_dollar = selected_currency.currency_to_dollar
                 token_id = selected_currency.ccpayment_token_id
-                transiction_id = withdraw_request.uid
+                transiction_id = str(withdraw_request.uid)
                 amount = float(withdraw_request.amount)
-                if payment_methode == "faucetpay":
+                if payment_method == "faucetpay":
                     faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid)
-                if payment_methode == "cwallet":
+                if payment_method == "cwallet":
                     ccpayment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid, token_id)
                 withdraw_request.delete()
     except Exception as e:

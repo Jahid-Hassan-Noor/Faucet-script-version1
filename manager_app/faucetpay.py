@@ -11,6 +11,7 @@ def faucetpay_payment(address, amount, currency, currency_code, currency_to_doll
     api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
     api_key = api_key_setting.setting_value
     satoshi_amount = float(amount * 100000000)
+    exact_amount = "{:.11f}".format(amount)
 
     payload = {
         'api_key': api_key,
@@ -56,7 +57,7 @@ def faucetpay_payment(address, amount, currency, currency_code, currency_to_doll
             sender = sender,
             username = username,
             title = "Payment Successful.",
-            message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{amount} {currency}</strong>.</p>",
+            message = f"<p>Your payment has been <strong>Successful</strong>. Transiction ID - <strong>{transiction_id}</strong>, Amount - <strong>{exact_amount} {currency}</strong>.</p>",
             )
         create_new_notification.save()
 

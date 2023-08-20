@@ -106,7 +106,7 @@ class Manual_faucet_history(core_model):
 class Auto_faucet_history(core_model):
     user_uid = models.CharField(max_length=100 , null=True , blank=True)
     token_cost = models.FloatField(default=0)
-    crypto = models.CharField(max_length=100 , null=True , blank=True)
+    currency = models.CharField(max_length=100 , null=True , blank=True)
     reward = models.FloatField(default=0)
     auto_faucet_claim_time = models.DateTimeField(auto_now_add=True, null=True, blank=True )
 
