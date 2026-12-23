@@ -3,8 +3,11 @@ from django.contrib import messages
 import requests
 from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
+from django.db import transaction
+from django.db.models import F
+from django.db.models.functions import Coalesce
 from home.models import Profile, Setting
-from manager_app.models import Deposit_history
+from manager_app.models import Deposit_history, Deposit_transaction
 from django.contrib.auth.models import User
 from django.contrib.sites.models import Site
 from user_app.views.views_common_functions import convert_userdata_in_MK
@@ -72,38 +75,32 @@ def deposit_callback(request):
             currency1 = validate['currency1']
             transaction_id = validate['transaction_id']
 
-
-            # Getting User data from database
-            profile = Profile.objects.get(uid = custom)
-            user = User.objects.get(username = profile)
-            username = user.username
-            total_deposit = profile.total_deposit
-            user_advertiser_balance = profile.advertiser_balance
-
             faucetpay_merchant_username_setting = Setting.objects.get( setting_name = "faucetpay_merchant_username" )
             token_to_dollar_setting = Setting.objects.get( setting_name = "token_to_dollar" ) 
             faucetpay_merchant_username = faucetpay_merchant_username_setting.setting_value
             token_to_dollar = token_to_dollar_setting.setting_value
             dollar_to_tokens = int(1/float(token_to_dollar))
             token_amount = dollar_to_tokens*amountx
-            updated_advertiser_balance = int(token_amount + int(user_advertiser_balance))
-            updated_total_deposit = int(amountx + total_deposit)
 
 
-            if valid and (merchant_username == faucetpay_merchant_username):
-                depo = Deposit_history( 
-                        user = username,
-                        currency = currency1,
-                        amount = float(amount1),
-                        token_amount = token_amount,
+            if valid and (merchant_username == faucetpay_merchant_username) and transaction_id:
+                profile = Profile.objects.get(uid = custom)
+                with transaction.atomic():
+                    _, created = Deposit_transaction.objects.get_or_create(
                         transaction_id = transaction_id,
                     )
-                depo.save()
-                Profile.objects.filter( uid = custom ).update(  
-
-                    advertiser_balance = updated_advertiser_balance,
-                    total_deposit = updated_total_deposit,
-                )
+                    if created:
+                        Deposit_history.objects.create(
+                            user = profile.user.username,
+                            currency = currency1,
+                            amount = float(amount1),
+                            token_amount = token_amount,
+                            transaction_id = transaction_id,
+                        )
+                        Profile.objects.filter(uid = custom).update(
+                            advertiser_balance = F('advertiser_balance') + token_amount,
+                            total_deposit = Coalesce(F('total_deposit'), 0) + amountx,
+                        )
 
     return JsonResponse({'status': 'success'})
 

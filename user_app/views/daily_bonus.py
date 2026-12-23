@@ -4,6 +4,9 @@ from django.contrib.auth.decorators import login_required
 from home.models import Profile, Setting
 from manager_app.models import Feature
 from datetime import datetime, timedelta
+from django.db import transaction
+from django.db.models import F, Value
+from django.db.models.functions import Coalesce
 
 
 @login_required(login_url='login')
@@ -80,37 +83,37 @@ def convert_coupons(request):
     if request.method == 'POST':
 
         reward = request.POST.get('reward')
-        amount = request.POST.get('amount')
+        try:
+            x = int(request.POST.get('amount'))
+        except (TypeError, ValueError):
+            messages.warning(request, "Enter a valid positive coupon amount.")
+            return redirect("daily_bonus")
+
+        if x <= 0:
+            messages.warning(request, "Enter a valid positive coupon amount.")
+            return redirect("daily_bonus")
+        if reward not in ("energy", "exp", "token"):
+            messages.warning(request, "Select a valid coupon reward.")
+            return redirect("daily_bonus")
 
         profile = Profile.objects.get(user = request.user)
-        balance = profile.balance
-        exp = profile.exp
-        energy = profile.energy
-        coupon = profile.coupon
-        user_uid = profile.uid
-
-        x = int(amount)
-        updated_coupon = int(coupon - x)
-
-        if x > coupon:
+        if x > (profile.coupon or 0):
             messages.warning(request, "Insufficient Coupons !!! Please get coupons first.")
             return redirect("daily_bonus")
-        
+
+        updates = {}
         if reward == "energy":
             coupon_to_energy_setting = Setting.objects.get( setting_name = "coupon_to_energy" )
             coupon_to_energy = int(coupon_to_energy_setting.setting_value)
             total_reward = x * coupon_to_energy
-            updated_energy = energy + total_reward
-
-            Profile.objects.filter( uid = user_uid ).update(  
-
-                energy = updated_energy,
-                coupon = updated_coupon,
-            )
+            updates["energy"] = Coalesce(F('energy'), Value(0.0)) + float(total_reward)
         
         elif reward == "exp":
             exp_to_coupon_setting = Setting.objects.get( setting_name = "exp_to_coupon" )
             exp_to_coupon = int(exp_to_coupon_setting.setting_value)
+            if exp_to_coupon <= 0:
+                messages.warning(request, "Coupon-to-EXP conversion is currently unavailable.")
+                return redirect("daily_bonus")
 
             eg_amount = 2 * exp_to_coupon
 
@@ -119,26 +122,26 @@ def convert_coupons(request):
                 return redirect("daily_bonus")
 
             total_reward = int(x / exp_to_coupon)
-            updated_exp = exp + total_reward
-
-            Profile.objects.filter( uid = user_uid ).update(  
-
-                exp = updated_exp,
-                coupon = updated_coupon,
-            )
+            updates["exp"] = Coalesce(F('exp'), Value(0)) + total_reward
         
-        else:
-
+        elif reward == "token":
             coupon_to_token_setting = Setting.objects.get( setting_name = "coupon_to_token" )
             coupon_to_token = int(coupon_to_token_setting.setting_value)
             total_reward = x * coupon_to_token
-            updated_balance = balance + total_reward
+            updates["balance"] = F('balance') + total_reward
 
-            Profile.objects.filter( uid = user_uid ).update(  
-
-                balance = updated_balance,
-                coupon = updated_coupon,
+        with transaction.atomic():
+            updated = Profile.objects.filter(
+                uid = profile.uid,
+                coupon__gte = x,
+            ).update(
+                coupon = F('coupon') - x,
+                **updates,
             )
+
+        if not updated:
+            messages.warning(request, "Insufficient Coupons !!! Please get coupons first.")
+            return redirect("daily_bonus")
 
         messages.success(request, f"You got {total_reward} {reward}.")
         return redirect("daily_bonus")

@@ -8,6 +8,10 @@ from notifications.models import *
 from hashlib import md5, sha256
 from django.db.models import Q
 from django.views.decorators.csrf import csrf_exempt
+from django.db import transaction
+from django.db.models import F, FloatField
+from django.db.models.functions import Cast
+from decimal import Decimal, InvalidOperation
 
 
 
@@ -82,13 +86,21 @@ def offerwall_points_to_tokens(request):
     if request.method == 'POST':
         amount = request.POST.get('offerwall_points_amount')
 
+        try:
+            amount_points = Decimal(amount)
+        except (InvalidOperation, TypeError, ValueError):
+            messages.warning(request, "Enter a valid positive whole number of offerwall points.")
+            return HttpResponseRedirect(request.path_info)
 
-            # Getting user account access and user data
+        if not amount_points.is_finite() or amount_points <= 0 or amount_points != amount_points.to_integral_value():
+            messages.warning(request, "Enter a valid positive whole number of offerwall points.")
+            return HttpResponseRedirect(request.path_info)
+
+        amount_int = int(amount_points)
         profile = Profile.objects.get(user = request.user)
-        user_uid = profile.uid
-        user_balance = profile.balance
-        user_offerwall_points = profile.offerwall_points
-
+        if amount_int > (profile.offerwall_points or 0):
+            messages.warning(request, "You don't have enough offerwall points.")
+            return HttpResponseRedirect(request.path_info)
 
             # Getting Settings 
         offerwall_points_to_tokens_setting = Setting.objects.get( setting_name = "offerwall_points_to_tokens" )
@@ -96,33 +108,26 @@ def offerwall_points_to_tokens(request):
 
             # Converting Settings Value 
         offerwall_points_to_tokens = float(offerwall_points_to_tokens_setting.setting_value)
-        website_total_tokens_claimed = float(website_total_tokens_claimed_setting.setting_value)
+        amount_of_tokens = amount_int * offerwall_points_to_tokens
 
-
-        try:
-            amount_int = float(amount)
-            amount_of_tokens = amount_int * offerwall_points_to_tokens
-            if user_offerwall_points >= amount_int:
-                update_user_offerwall_points = user_offerwall_points - amount_int
-                update_user_balance = user_balance + amount_of_tokens
-                updated_total_tokens = website_total_tokens_claimed + amount_of_tokens
-
-                Profile.objects.filter( uid = user_uid ).update(  
-
-                    offerwall_points = update_user_offerwall_points,
-                    balance = update_user_balance,
+        with transaction.atomic():
+            updated = Profile.objects.filter(
+                uid = profile.uid,
+                offerwall_points__gte = amount_int,
+            ).update(
+                offerwall_points = F('offerwall_points') - amount_int,
+                balance = F('balance') + amount_of_tokens,
+            )
+            if updated:
+                Setting.objects.filter(setting_name = "website_total_tokens_claimed").update(
+                    setting_value = Cast(F('setting_value'), FloatField()) + amount_of_tokens
                 )
-                Setting.objects.filter( setting_name = "website_total_tokens_claimed" ).update(
-                    setting_value = updated_total_tokens
-                )
-                messages.success(request, f"{amount_of_tokens} tokens have been added to your  balance.")
-            else:
-                messages.warning(request, "You don't have enough tokens.")
-            return HttpResponseRedirect(request.path_info)
 
-        except Exception as e:
-            messages.warning(request, "Enter a valid number, Not any letter.")
-            return HttpResponseRedirect(request.path_info)
+        if updated:
+            messages.success(request, f"{amount_of_tokens} tokens have been added to your balance.")
+        else:
+            messages.warning(request, "You don't have enough offerwall points.")
+        return HttpResponseRedirect(request.path_info)
 
     return redirect("offerwall")
 

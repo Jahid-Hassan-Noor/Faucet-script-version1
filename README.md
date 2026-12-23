@@ -138,6 +138,7 @@ Custom error handlers:
 - **`Payment_request`** (`core_model`): Pending withdrawal queue.
   - **`post_save` signal:** When `Feature("instant_withdraw").is_on` and `amount <= Setting("instant_withdraw_limit")`, automatically dispatches payout via `faucetpay_payment(...)` or `ccpayment(...)` and deletes the `Payment_request`.
 - **`Deposit_history`** (`core_model`): Confirmed FaucetPay Merchant deposits.
+- **`Deposit_transaction`**: Unique transaction-ID ledger used to make deposit callbacks idempotent.
 - **`Pending_offerwall`** (`core_model`): Pending offerwall credits.
   - **`post_save` signal:** When `reward < Setting("offerwall_points_instant_payment")`, automatically credits the user via `offerwall_payment(...)` and deletes the `Pending_offerwall`.
 
@@ -229,14 +230,9 @@ Comments at the bottom of `core/settings.py` document a standard VPS deployment 
 
 | Severity | Area | Details |
 |---|---|---|
-| **Critical** | `core/settings.py` | Hardcoded `SECRET_KEY`, `DEBUG = True`, `ALLOWED_HOSTS = ['*']`, Gmail credentials (`EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD`), and reCAPTCHA keys committed in source code. Move to environment variables and rotate credentials. |
+| **Critical** | `core/settings.py` | `DEBUG = True` and `ALLOWED_HOSTS = ['*']` remain unsafe for production; configure production-safe values before deployment. |
 | **Critical** | `user_app/views/rps.py` | Trusts `rps_result` sent by the client in `request.POST`; anything other than `"Draw"` or `"Lose"` credits a win. Game outcome must be computed server-side. |
-| **High** | `user_app/views/deposit.py` | `deposit_callback` does not check whether `transaction_id` already exists in `Deposit_history`, allowing replay attacks to double-credit `advertiser_balance`. |
-| **High** | Balance updates (multiple views) | All balance credits/debits use non-atomic read-modify-write patterns instead of `transaction.atomic()` + `select_for_update()` / `F()` expressions, making them vulnerable to race conditions. |
-| **High** | `user_app/views/offerwall.py` | `offerwall_points_to_tokens` does not reject negative numbers (`amount_int <= 0`). |
-| **High** | `user_app/views/revenue_share.py` | `buy_shares` does not reject negative `shares` (`shares <= 0`). |
-| **High** | `user_app/views/daily_bonus.py` | `convert_coupons` does not reject negative `amount` (`x <= 0`). |
-| **High** | `user_app/views/lottery.py` | `lottery_tickets` does not reject negative ticket counts (`x <= 0`). |
+| **High** | Balance update coverage | Deposit callbacks, offerwall point conversion, revenue-share purchases and claims, coupon conversion, and lottery ticket purchases now use atomic, conditional database updates. Other balance-changing workflows still require an atomicity review. |
 | **Medium** | `user_app/views/offerwall.py` (Timewall) | On non-`"credit"` callbacks (line 277), `amount_number` is referenced before assignment (line 281), raising `UnboundLocalError`. |
 | **Medium** | `user_app/views/revenue_share.py` | Line 28 hardcodes `20` (`(share_price/100)*20`) instead of using the `share_profit` setting loaded on line 26. |
 | **Medium** | `user_app/views/faucet.py` | Line 138 computes `last_claim = last_faucet_claim - time_now` (negative for past claims), so `last_claim_seconds > faucet_wait` does not enforce cooldown properly. Should be `(time_now - last_faucet_claim).total_seconds() < faucet_wait`. |

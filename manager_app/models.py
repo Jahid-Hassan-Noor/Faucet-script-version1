@@ -176,6 +176,13 @@ class Deposit_history(core_model):
         return f"{self.uid}"
     
 
+class Deposit_transaction(models.Model):
+    transaction_id = models.CharField(max_length=200, unique=True)
+
+    def __str__(self):
+        return self.transaction_id
+
+
 class Pending_offerwall(core_model):
     username = models.CharField(max_length=100)
     offerwall_name = models.CharField(max_length=100)

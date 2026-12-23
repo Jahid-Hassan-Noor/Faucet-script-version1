@@ -5,6 +5,8 @@ from home.models import Profile, Setting
 from user_app.models import Lottery_history, Lottery_ticket
 from manager_app.models import Feature
 from django.http import HttpResponseRedirect
+from django.db import transaction
+from django.db.models import F
 
 
 @login_required(login_url='login')
@@ -47,7 +49,6 @@ def lottery(request):
 @login_required(login_url='login')
 def lottery_tickets(request):
     profile = Profile.objects.get(user = request.user)
-    balance = profile.balance
     user_uid = profile.uid
     username = request.user.username
 
@@ -60,45 +61,43 @@ def lottery_tickets(request):
 
     if request.method == 'POST':
 
-        tickets = request.POST.get('tickets')
-
-        x = int(tickets)
+        try:
+            x = int(request.POST.get('tickets'))
+        except (TypeError, ValueError):
+            messages.warning(request, "Enter a valid positive number of tickets.")
+            return HttpResponseRedirect(request.path_info)
+        if x <= 0 or lottery_ticket_price <= 0:
+            messages.warning(request, "Enter a valid positive number of tickets.")
+            return HttpResponseRedirect(request.path_info)
 
         total_price = x * lottery_ticket_price
-
-        if total_price > balance:
+        if total_price > profile.balance:
             messages.warning(request, "Insufficient Balance !!! Please earn tokens first.")
             return HttpResponseRedirect(request.path_info)
 
-        updated_balance = balance - total_price
+        with transaction.atomic():
+            debited = Profile.objects.filter(
+                uid = user_uid,
+                balance__gte = total_price,
+            ).update(
+                balance = F('balance') - total_price,
+            )
+            if debited:
+                last_ticket = Lottery_ticket.objects.order_by('-lucky_number').first()
+                lucky_number = last_ticket.lucky_number if last_ticket else 99999999
+                Lottery_ticket.objects.bulk_create([
+                    Lottery_ticket(
+                        username = username,
+                        lucky_number = lucky_number + offset,
+                    )
+                    for offset in range(1, x + 1)
+                ])
 
-        total_tickets = Lottery_ticket.objects.all()
-        tickets_count = len(total_tickets)
-        if tickets_count == 0 :
-            lucky_number = 100000000
+        if not debited:
+            messages.warning(request, "Insufficient Balance !!! Please earn tokens first.")
+            return HttpResponseRedirect(request.path_info)
 
-        else:
-            last_ticket = Lottery_ticket.objects.last()
-            last_ticket_number = last_ticket.lucky_number
-            lucky_number = last_ticket_number
-            
-        for i in range(1, x+1):
-            lucky_number = lucky_number + 1
-
-                #buying tickets
-            new_ticket = Lottery_ticket( 
-                username = username,
-                lucky_number = lucky_number,
-                )
-            new_ticket.save()
-
-        Profile.objects.filter( uid = user_uid ).update(  
-
-            balance = updated_balance,
-        )
-
-
-        messages.success(request, f"You got {tickets} lottery tickets.")
+        messages.success(request, f"You got {x} lottery tickets.")
         return HttpResponseRedirect(request.path_info)
 
 
