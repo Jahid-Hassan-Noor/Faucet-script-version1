@@ -126,7 +126,7 @@ class Available_currency(core_model):
 
 
 @receiver( post_save, sender = Payment_request)
-def send_payment( sender, instance , created , **kwargs):
+def send_payment_request( sender, instance , created , **kwargs):
     try:
         if created:
             instant_withdraw_status_setting = Feature.objects.get( feature_name = "instant_withdraw" )
@@ -197,7 +197,7 @@ class Pending_offerwall(core_model):
     
 
 @receiver( post_save, sender = Pending_offerwall)
-def send_payment( sender, instance , created , **kwargs):
+def process_pending_offerwall( sender, instance , created , **kwargs):
     try:
         if created:
             offerwall_points_instant_payment_setting = Setting.objects.get( setting_name = "offerwall_points_instant_payment" )

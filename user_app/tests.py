@@ -7,6 +7,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from home.models import Ads_code, Profile, Setting
+from notifications.models import Notification
 from manager_app.models import (
     Deposit_history,
     Deposit_transaction,
@@ -318,3 +319,73 @@ class HighImpactBalanceFlowTests(TestCase):
         self.assertEqual(self.profile.balance, 90)
         self.assertEqual(self.profile.advertiser_balance, 15)
         self.assertEqual(other_profile.balance, 50)
+
+    def test_password_reset_token_is_consumed_after_successful_reset(self):
+        reset_token = "one-time-reset-token"
+        self.profile.password_reset_token = reset_token
+        self.profile.save(update_fields=["password_reset_token"])
+        new_password = "Z7!nQ4@tS9#pW2"
+
+        response = self.client.post(
+            reverse("reset_your_password", args=[reset_token]),
+            {"new_password1": new_password, "new_password2": new_password},
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, "/")
+        self.profile.refresh_from_db()
+        self.user.refresh_from_db()
+        self.assertIsNone(self.profile.password_reset_token)
+        self.assertTrue(self.user.check_password(new_password))
+
+        replay_response = self.client.get(reverse("reset_your_password", args=[reset_token]))
+        self.assertRedirects(
+            replay_response,
+            reverse("password_reset"),
+            fetch_redirect_response=False,
+        )
+
+    def test_password_reset_handles_invalid_tokens_and_preserves_token_on_invalid_password(self):
+        invalid_response = self.client.get(reverse("reset_your_password", args=["missing-token"]))
+        self.assertRedirects(
+            invalid_response,
+            reverse("password_reset"),
+            fetch_redirect_response=False,
+        )
+
+        self.configure_template_context()
+        reset_token = "valid-reset-token"
+        self.profile.password_reset_token = reset_token
+        self.profile.save(update_fields=["password_reset_token"])
+        response = self.client.post(
+            reverse("reset_your_password", args=[reset_token]),
+            {"new_password1": "short", "new_password2": "different"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.password_reset_token, reset_token)
+
+    def test_external_callbacks_do_not_create_debug_notifications(self):
+        settings = {
+            "bitcotasks_ptcapi": "api-token",
+            "bitcotasks_api_key": "secret",
+            "offerwallme_secret_key": "secret",
+            "extraptc_currency_rate": "1",
+            "extraptc_exp": "1",
+            "website_total_tokens_claimed": "0",
+        }
+        for name, value in settings.items():
+            self.set_setting(name, value)
+
+        callback_data = {
+            "subId": self.user.username,
+            "transId": "callback-transaction",
+            "reward": "5",
+            "status": "1",
+            "signature": "invalid-signature",
+        }
+        self.client.get(reverse("bitcotasks_callback"), callback_data)
+        self.client.get(reverse("exofferwallme"), callback_data)
+
+        self.assertFalse(Notification.objects.filter(username="Soul").exists())

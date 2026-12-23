@@ -233,7 +233,3 @@ Comments at the bottom of `core/settings.py` document a standard VPS deployment 
 | **Critical** | `core/settings.py` | `DEBUG = True` and `ALLOWED_HOSTS = ['*']` remain unsafe for production; configure production-safe values before deployment. |
 | **Critical** | `user_app/views/rps.py` | Trusts `rps_result` sent by the client in `request.POST`; anything other than `"Draw"` or `"Lose"` credits a win. Game outcome must be computed server-side. |
 | **High** | Balance update coverage | Deposit callbacks, offerwall point conversion, revenue-share purchases and claims, coupon conversion, and lottery ticket purchases now use atomic, conditional database updates. Other balance-changing workflows still require an atomicity review. |
-| **Low** | `home/context_processors.py` | Loads full querysets into Python lists (`len(list(...))`) on every request instead of using `.count()`. |
-| **Low** | `manager_app/models.py` | Two signal receiver functions are both named `send_payment` (both execute via decorator registration, but the second shadows the first at module scope). |
-| **Low** | `user_app/views/extraptc.py` | Sends debug notifications on every Bitcotasks/Offerwall.me callback to hardcoded username `"Soul"`. |
-| **Low** | `core/emails.py` / `home/views.py` | Password reset tokens are not cleared after use, and `reset_your_password` does not handle invalid/missing tokens gracefully. |

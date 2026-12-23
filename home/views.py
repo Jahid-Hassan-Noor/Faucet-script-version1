@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.forms import SetPasswordForm
 from django.contrib.auth import authenticate, login as auth_login, logout as auth_logout, update_session_auth_hash 
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.http import HttpResponseRedirect, HttpResponse
 from home.models import Ads_code, Profile, Withdrawal, Available_country, Setting, send_password_reset_email
 from home.forms import CaptchaVerify
@@ -383,13 +384,25 @@ def password_reset(request):
     return render(request , "home/password_reset.html")
 
 def reset_your_password(request, password_reset_token):
-    userprofile = Profile.objects.get(password_reset_token = password_reset_token)
-    user = User.objects.get(username = userprofile)
+    userprofile = Profile.objects.filter(password_reset_token=password_reset_token).first()
+    if userprofile is None:
+        messages.error(request, "This password reset link is invalid or has already been used.")
+        return redirect('password_reset')
+
+    user = userprofile.user
     fm = SetPasswordForm( user = user)
     if request.method == 'POST':
         fm = SetPasswordForm(user = user , data = request.POST)
         if fm.is_valid():
-            fm.save()
+            with transaction.atomic():
+                token_consumed = Profile.objects.filter(
+                    pk=userprofile.pk,
+                    password_reset_token=password_reset_token,
+                ).update(password_reset_token=None)
+                if not token_consumed:
+                    messages.error(request, "This password reset link is invalid or has already been used.")
+                    return redirect('password_reset')
+                fm.save()
             update_session_auth_hash(request, fm.user)
             messages.success(request, "Your Password was reset successfully.")
             return redirect('/')

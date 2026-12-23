@@ -7,21 +7,19 @@ from django.db.models import Q
 
 def website_details(request):
 
-    users = Profile.objects.all()
-    total_users = len(list(users))
-    manual_faucet_claimed = Faucet_history.objects.all()
-    total_manual_faucet_claimed = len(list(manual_faucet_claimed))
+    total_users = Profile.objects.count()
+    total_manual_faucet_claimed = Faucet_history.objects.count()
     total_faucet_claimed = total_manual_faucet_claimed
-    withdrawals = Withdrawal.objects.all()
-    total_withdrawals = len(list(withdrawals))
+    total_withdrawals = Withdrawal.objects.count()
     notifications = 0
     manager_notifications = 0
 
     try:
         profile = Profile.objects.get(user = request.user)
         username = profile.user
-        notifications_list = Notification.objects.filter( Q(username = username) & Q(is_seen = False) )
-        notifications = len(list(notifications_list))
+        notifications = Notification.objects.filter(
+            Q(username=username) & Q(is_seen=False)
+        ).count()
         if notifications > 9:
             notifications = "9+"
 
@@ -29,8 +27,7 @@ def website_details(request):
         pass
 
     try:
-        manager_notifications_list = Payment_request.objects.all()
-        manager_notifications = len(list(manager_notifications_list))
+        manager_notifications = Payment_request.objects.count()
         if manager_notifications > 9:
             manager_notifications = "9+"
 

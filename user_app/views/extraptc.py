@@ -86,15 +86,6 @@ def extraptc(request):
             response = request_with_bearer(url, bitcotasks_ptcapi)
             print(f"Bitcotasks API Response: {response}")
 
-            #                             #Create new notification
-            # create_new_notification = Notification( 
-            #     sender = "Admin",
-            #     username = "Soul",
-            #     title = "Offerwall.me API Response",
-            #     message = response,
-            #     )
-            # create_new_notification.save()
-
             if response and response.get("status") == 200:
                 data = response["data"]
                 ad_count += len(data)
@@ -126,18 +117,7 @@ def bitcotasks_callback(request):
     transaction_id = request.GET.get('transId') or request.POST.get('transId')
     reward = request.GET.get('reward') or request.POST.get('reward')
     action = request.GET.get('status') or request.POST.get('status')
-    user_ip = request.GET.get('userIp') or request.POST.get('userIp', '0.0.0.0')
     signature = request.GET.get('signature') or request.POST.get('signature')
-
-
-                            #Create new notification
-    create_new_notification = Notification( 
-        sender = "Admin",
-        username = "Soul",
-        title = "Bitcotaks API Response",
-        message = f"Username: {username}, Transaction ID: {transaction_id}, Reward: {reward}, Action: {action}, User IP: {user_ip}, Signature: {signature}",
-        )
-    create_new_notification.save()
 
     user = User.objects.get(username = username)
     profile = Profile.objects.get(user = user)
@@ -264,17 +244,7 @@ def exofferwallme(request):
     transaction_id = request.GET.get('transId') or request.POST.get('transId')
     reward = request.GET.get('reward') or request.POST.get('reward')
     action = request.GET.get('status') or request.POST.get('status')
-    user_ip = request.GET.get('userIp') or request.POST.get('userIp', '0.0.0.0')
     signature = request.GET.get('signature') or request.POST.get('signature')
-
-                            #Create new notification
-    create_new_notification = Notification( 
-        sender = "Admin",
-        username = "Soul",
-        title = "Offerwall.me API Response",
-        message = f"Username: {username}, Transaction ID: {transaction_id}, Reward: {reward}, Action: {action}, User IP: {user_ip}, Signature: {signature}",
-        )
-    create_new_notification.save()
 
     user = User.objects.get(username = username)
     profile = Profile.objects.get(user = user)
