@@ -12,6 +12,7 @@ from django.db import transaction
 from django.db.models import F, FloatField
 from django.db.models.functions import Cast
 from decimal import Decimal, InvalidOperation
+import math
 
 
 
@@ -273,17 +274,21 @@ def offerwall_timewall(request):
 
 
     if hash == signature:
+        try:
+            reward_amount = abs(float(reward))
+        except (TypeError, ValueError):
+            return HttpResponse("Invalid reward", status=400)
+        if not math.isfinite(reward_amount) or reward_amount == 0:
+            return HttpResponse("Invalid reward", status=400)
+
+        amount_number = reward_amount if type == "credit" else -reward_amount
 
         if type == "credit":
             title = "Congratulations !!!"
-            message = f"Offerwall claimed successfully(Timewall). {reward} Offerwall Points have been added to your account."
-            
+            message = f"Offerwall claimed successfully(Timewall). {reward_amount} Offerwall Points have been added to your account."
         else:
-            reward = int(0 - amount_number)
             title = "Rejected !!!"
-            message = f"Offerwall claim unsuccessful(Timewall). {reward} Offerwall Points have been deducted from your account."
-        
-        amount_number = float(reward)
+            message = f"Offerwall claim unsuccessful(Timewall). {reward_amount} Offerwall Points have been deducted from your account."
 
                         #Create new Offerwall History
         create_new_pending_offerwall = Pending_offerwall( 
@@ -292,7 +297,7 @@ def offerwall_timewall(request):
             title = title,
             message = message,
             offerwall_name = "Timewall",
-            other_details = f"Offerwall - Timewall, User Reward - {reward}, Amount in USD - {revenue}$, Transaction ID - {transactionid}, User IP Address - {userip}.",
+            other_details = f"Offerwall - Timewall, User Reward - {reward_amount}, Amount in USD - {revenue}$, Transaction ID - {transactionid}, User IP Address - {userip}.",
             )
         create_new_pending_offerwall.save()
 

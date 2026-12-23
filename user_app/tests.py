@@ -1,13 +1,21 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from hashlib import sha256
 from unittest.mock import Mock, patch
 
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
-from home.models import Profile, Setting
-from manager_app.models import Deposit_history, Deposit_transaction, Feature
-from user_app.models import Lottery_ticket, Share
+from home.models import Ads_code, Profile, Setting
+from manager_app.models import (
+    Deposit_history,
+    Deposit_transaction,
+    Feature,
+    Offerwall,
+    Pending_offerwall,
+    Shortlink,
+)
+from user_app.models import Lottery_ticket, Share, Shortlink_hash
 
 
 class HighImpactBalanceFlowTests(TestCase):
@@ -19,6 +27,19 @@ class HighImpactBalanceFlowTests(TestCase):
 
     def set_setting(self, name, value):
         Setting.objects.create(setting_name=name, setting_value=str(value))
+
+    def configure_template_context(self):
+        for name, value in {
+            "website_name": "Test site",
+            "website_description": "Test description",
+            "anti_adblocker": "off",
+            "website_status": "on",
+            "website_total_tokens_claimed": "0",
+            "total_paid": "0",
+        }.items():
+            self.set_setting(name, value)
+        for code_tag in ("website_top", "website_footer"):
+            Ads_code.objects.get_or_create(code_tag=code_tag, defaults={"ads_code": ""})
 
     def test_deposit_callback_credits_transaction_only_once(self):
         self.profile.advertiser_balance = 10
@@ -162,3 +183,138 @@ class HighImpactBalanceFlowTests(TestCase):
         self.assertEqual(self.profile.balance, 10)
         self.assertEqual(tickets.count(), 2)
         self.assertEqual(list(tickets.values_list("lucky_number", flat=True)), [100000000, 100000001])
+
+    def test_timewall_chargeback_records_negative_reward(self):
+        secret = "timewall-test-secret"
+        Offerwall.objects.create(offerwall_name="timewall", offerwall_secret_key=secret)
+        self.set_setting("offerwall_points_instant_payment", "0.1")
+        signature = sha256(
+            f"{self.user.username}1.0{secret}".encode(),
+        ).hexdigest()
+
+        with patch("manager_app.models.offerwall_payment") as offerwall_payment:
+            response = self.client.get(reverse("offerwall_timewall"), {
+                "userid": self.user.username,
+                "type": "chargeback",
+                "transactionid": "timewall-transaction",
+                "reward": "5",
+                "revenue": "1.0",
+                "hash": signature,
+                "userip": "127.0.0.1",
+            })
+
+        self.assertEqual(response.status_code, 200)
+        offerwall_payment.assert_called_once()
+        self.assertEqual(offerwall_payment.call_args.args[1], -5)
+        self.assertFalse(Pending_offerwall.objects.exists())
+
+    def test_revenue_share_uses_configured_profit_percentage(self):
+        self.configure_template_context()
+        Feature.objects.create(feature_name="revenue_share")
+        self.set_setting("share_price", "100")
+        self.set_setting("total_share_days", "10")
+        self.set_setting("share_profit", "50")
+
+        response = self.client.get(reverse("revenue_share"))
+
+        self.assertEqual(response.context["tokens_per_day"], 15)
+
+    def configure_faucet(self, last_claim):
+        Feature.objects.create(feature_name="faucet")
+        self.profile.last_faucet_claim = last_claim
+        self.profile.profile_lock_until = datetime.now() - timedelta(hours=1)
+        self.profile.save(update_fields=["last_faucet_claim", "profile_lock_until"])
+        for name, value in {
+            "faucet_wait": "60",
+            "faucet_token": "5",
+            "faucet_exp": "1",
+            "referral_commission": "5",
+            "website_total_tokens_claimed": "0",
+            "max_faucet_claims_per_day": "3",
+            "max_invalid_faucet_claims": "5",
+            "faucet_extra_captcha": "off",
+            "lock_profile_faucet": "1",
+        }.items():
+            self.set_setting(name, value)
+
+    def test_faucet_cooldown_bans_claims_before_wait_elapsed(self):
+        self.configure_faucet(datetime.now() - timedelta(seconds=10))
+
+        with patch("user_app.views.faucet.CaptchaVerify.is_valid", return_value=True):
+            self.client.post(reverse("faucet"))
+
+        self.profile.refresh_from_db()
+        self.assertTrue(self.profile.is_account_banned)
+        self.assertEqual(self.profile.balance, 0)
+
+    def test_faucet_cooldown_allows_claim_after_wait_elapsed(self):
+        self.configure_faucet(datetime.now() - timedelta(seconds=120))
+
+        with patch("user_app.views.faucet.CaptchaVerify.is_valid", return_value=True):
+            self.client.post(reverse("faucet"))
+
+        self.profile.refresh_from_db()
+        self.assertFalse(self.profile.is_account_banned)
+        self.assertEqual(self.profile.balance, 5)
+
+    def test_shortlink_claim_uses_authenticated_profile_uid(self):
+        self.configure_template_context()
+        other_user = User.objects.create_user(username="otheruser", password="test-password")
+        shortlink = Shortlink.objects.create(shortlink_name="test-shortlink")
+        api_response = Mock()
+        api_response.json.return_value = {
+            "status": "success",
+            "shortenedUrl": "https://short.example/test",
+        }
+
+        with patch("user_app.views.shortlinks.requests.get", return_value=api_response):
+            response = self.client.post(reverse("shortlink_claim_page"), {
+                "user-uid": str(other_user.profile.uid),
+                "shortlink-uid": str(shortlink.uid),
+            })
+
+        self.assertEqual(response.status_code, 200)
+        shortlink_hash = Shortlink_hash.objects.get(shortlink_uid=str(shortlink.uid))
+        self.assertEqual(shortlink_hash.user_uid, str(self.profile.uid))
+
+    def test_shortlink_end_page_requires_login_and_hash_ownership(self):
+        other_user = User.objects.create_user(username="otheruser", password="test-password")
+        shortlink = Shortlink.objects.create(shortlink_name="test-shortlink")
+        shortlink_hash = Shortlink_hash.objects.create(
+            user_uid=str(other_user.profile.uid),
+            shortlink_uid=str(shortlink.uid),
+            hash="other-users-shortlink-hash",
+        )
+        url = reverse("shortlink_end_page", args=[shortlink_hash.hash])
+
+        self.client.logout()
+        anonymous_response = self.client.get(url)
+        self.assertEqual(anonymous_response.status_code, 302)
+
+        self.client.force_login(self.user)
+        other_user_response = self.client.get(url)
+        self.assertEqual(other_user_response.status_code, 302)
+        self.assertEqual(other_user_response.url, reverse("shortlinks"))
+
+    def test_transfer_ignores_submitted_user_uid(self):
+        other_user = User.objects.create_user(username="otheruser", password="test-password")
+        other_profile = Profile.objects.get(user=other_user)
+        self.profile.balance = 100
+        self.profile.advertiser_balance = 5
+        self.profile.save(update_fields=["balance", "advertiser_balance"])
+        other_profile.balance = 50
+        other_profile.save(update_fields=["balance"])
+        Ads_code.objects.create(code_tag="deposit_left", ads_code="")
+        Ads_code.objects.create(code_tag="deposit_right", ads_code="")
+
+        response = self.client.post(reverse("transfer"), {
+            "user-uid": str(other_profile.uid),
+            "transfer-token-amount": "10",
+        })
+
+        self.assertEqual(response.status_code, 302)
+        self.profile.refresh_from_db()
+        other_profile.refresh_from_db()
+        self.assertEqual(self.profile.balance, 90)
+        self.assertEqual(self.profile.advertiser_balance, 15)
+        self.assertEqual(other_profile.balance, 50)

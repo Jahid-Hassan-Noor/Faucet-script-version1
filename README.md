@@ -233,11 +233,6 @@ Comments at the bottom of `core/settings.py` document a standard VPS deployment 
 | **Critical** | `core/settings.py` | `DEBUG = True` and `ALLOWED_HOSTS = ['*']` remain unsafe for production; configure production-safe values before deployment. |
 | **Critical** | `user_app/views/rps.py` | Trusts `rps_result` sent by the client in `request.POST`; anything other than `"Draw"` or `"Lose"` credits a win. Game outcome must be computed server-side. |
 | **High** | Balance update coverage | Deposit callbacks, offerwall point conversion, revenue-share purchases and claims, coupon conversion, and lottery ticket purchases now use atomic, conditional database updates. Other balance-changing workflows still require an atomicity review. |
-| **Medium** | `user_app/views/offerwall.py` (Timewall) | On non-`"credit"` callbacks (line 277), `amount_number` is referenced before assignment (line 281), raising `UnboundLocalError`. |
-| **Medium** | `user_app/views/revenue_share.py` | Line 28 hardcodes `20` (`(share_price/100)*20`) instead of using the `share_profit` setting loaded on line 26. |
-| **Medium** | `user_app/views/faucet.py` | Line 138 computes `last_claim = last_faucet_claim - time_now` (negative for past claims), so `last_claim_seconds > faucet_wait` does not enforce cooldown properly. Should be `(time_now - last_faucet_claim).total_seconds() < faucet_wait`. |
-| **Medium** | `user_app/views/shortlinks.py` | `shortlink_end_page` lacks `@login_required`; `shortlink_claim_page` reads `user-uid` from `request.POST` instead of `request.user.profile.uid`. |
-| **Medium** | `user_app/views/transfer.py` | Reads `user-uid` from `request.POST` instead of `request.user.profile.uid`, allowing a crafted POST to target another user's UID when updating balances. |
 | **Low** | `home/context_processors.py` | Loads full querysets into Python lists (`len(list(...))`) on every request instead of using `.count()`. |
 | **Low** | `manager_app/models.py` | Two signal receiver functions are both named `send_payment` (both execute via decorator registration, but the second shadows the first at module scope). |
 | **Low** | `user_app/views/extraptc.py` | Sends debug notifications on every Bitcotasks/Offerwall.me callback to hardcoded username `"Soul"`. |

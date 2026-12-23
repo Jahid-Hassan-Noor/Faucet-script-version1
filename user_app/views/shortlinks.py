@@ -67,7 +67,7 @@ def shortlinks(request):
 @login_required(login_url='login')
 def shortlink_claim_page(request):
     if request.method == 'POST':
-        user_uid = request.POST.get('user-uid')
+        user_uid = str(request.user.profile.uid)
         shortlink_uid = request.POST.get('shortlink-uid')
 
 
@@ -108,17 +108,17 @@ def shortlink_claim_page(request):
 
 
     # Shortlink Destination Page 
+@login_required(login_url='login')
 def shortlink_end_page(request, uid):
-
+    user_uid = str(request.user.profile.uid)
     try:
-        shortlink_hash = Shortlink_hash.objects.get(hash = uid)
-    except:
+        shortlink_hash = Shortlink_hash.objects.get(hash = uid, user_uid = user_uid)
+    except Shortlink_hash.DoesNotExist:
         messages.error(request, "Something went wrong. Please try again.")
         return redirect("shortlinks")
     
 
     currently_claiming_shortlink = shortlink_hash.shortlink_uid
-    user_uid = shortlink_hash.user_uid
     feature_shortlinks = Feature.objects.get( feature_name = "shortlinks" )
 
     context = { 
@@ -130,18 +130,13 @@ def shortlink_end_page(request, uid):
     
     if request.method == 'POST':
         # Getting user account access
-        profile = Profile.objects.get(uid = user_uid)
+        profile = request.user.profile
         user_balance = profile.balance
         user_energy = profile.energy
         user_level = profile.level
         user_exp = profile.exp
         referred_by = profile.referred_by
 
-        try:
-            shortlink_hash = Shortlink_hash.objects.get(hash = uid)
-        except:
-            messages.error(request, "Something went wrong. Please try again.")
-            return redirect("shortlinks")
         shortlink_uid = shortlink_hash.shortlink_uid
         shortlink_start_time = shortlink_hash.shortlink_start_time
 

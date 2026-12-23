@@ -65,7 +65,6 @@
         <form action="{% url 'shortlink_claim_page' %}" method="post" class="claim__shortlink">
             {% csrf_token %}
             <input type="text" class="hide__input-display current-time" name="current-time" id="current-time" value="">
-            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
             <input type="text" class="hide__input-display" name="shortlink-uid" id="shortlink-uid" value="{{ s.uid }}">
             <div class="claim__div">
                 <button type="submit" class="claim__button " id= "claim-button" >

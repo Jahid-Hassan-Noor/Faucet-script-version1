@@ -135,9 +135,8 @@ def faucet(request):
         update_user_exp = user_exp + faucet_exp
         updated_total_tokens = str(website_total_tokens_claimed + faucet_token)
 
-        last_claim = last_faucet_claim - time_now
-        last_claim_seconds = last_claim.total_seconds()
-        if last_claim_seconds > faucet_wait:
+        last_claim_seconds = (time_now - last_faucet_claim).total_seconds()
+        if last_claim_seconds < faucet_wait:
             Profile.objects.filter( uid = user_uid ).update(
                 is_account_banned = True ,
             )

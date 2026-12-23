@@ -27,7 +27,7 @@ def revenue_share(request):
     total_share_days = int(total_share_days_setting.setting_value)
     share_profit = int(share_profit_setting.setting_value)
 
-    total_token = share_price + ((share_price/100)*20)
+    total_token = share_price + ((share_price/100)*share_profit)
     tokens_per_day = int(total_token/total_share_days)
 
         # Defining dates
