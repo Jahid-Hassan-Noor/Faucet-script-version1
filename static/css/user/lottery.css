@@ -1,0 +1,251 @@
+/* Section buttons  */
+
+.section_headers {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.section_buttons {
+  display: inline-block;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+  border: 3px solid rgb(252, 70, 100);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  background-color: var(--light);
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  font-family: inherit;
+}
+
+.section_buttons.active {
+  color: #fff;
+  background-color: rgb(252, 70, 100);
+}
+
+.section_buttons::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(252, 70, 100);
+  transform: translateX(-100%);
+  transition: all 0.3s;
+  z-index: -1;
+}
+
+.section_buttons:hover::before {
+  color: #fff;
+  transform: translateX(0);
+}
+
+
+
+/* Lottery Container  */
+
+.lottery_timer_container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+  box-shadow: 2px 2px 10px #aaaaaa;
+  border-radius: 10px;
+  background-color: var(--light);  
+  padding: 20px;
+}
+.lottery_left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: azure;
+  border-radius: 5px;
+}
+.lottery_timer_icon {
+  font-size: 200px;
+  padding: 30px;
+  color: #06dbca;
+}
+#lottery_timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.lottery_counter{
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+.lottery_box{
+  background-color: #06dbca;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 5px;
+}
+.lottery_box span{
+  font-size: 30px;
+}
+.lottery_box p{
+  font-size: 15px;
+}
+
+
+
+
+/* table */
+
+.pp__table {
+  height: 65vh;
+  margin-top: 1rem;
+  background-color: var(--table-background-color);
+  box-shadow: 0 0.4rem 0.8rem #0005;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+
+.table__header {
+  width: 100%;
+  background-color: rgba(142, 97, 237, 0.669);
+  color: var(--dark);
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.table__body {
+  width: 95%;
+  color: var(--dark);
+  max-height: calc(89% - 1.6rem);
+  background-color: var(--table-background-color);
+  margin: 0.8rem auto;
+  border-radius: 0.6rem;
+  overflow: auto;
+  overflow: overlay;
+}
+
+.table__body::-webkit-scrollbar {
+  width: 0.5rem;
+  height: 0.5rem;
+  visibility: hidden;
+}
+
+.table__body::-webkit-scrollbar-thumb {
+  border-radius: 0.5rem;
+  background-color: var(--scroll-thumb-color);
+  visibility: hidden;
+}
+
+.table__body:hover::-webkit-scrollbar {
+  visibility: visible;
+}
+.table__body:hover::-webkit-scrollbar-thumb {
+  visibility: visible;
+}
+
+table {
+  width: 100%;
+}
+
+table,
+th,
+td {
+  border-collapse: collapse;
+  padding: 1rem;
+  text-align: left;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  left: 0;
+  color: #fff;
+  background-color: var(--table-hr-color);
+  text-transform: capitalize;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #0000001b;
+}
+
+tbody tr {
+  --delay: 0.1s;
+  transition: 0.5s ease-in-out var(--delay), background-color 0s;
+}
+
+tbody tr.hide {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+tbody tr:hover {
+  background-color: var(--table-hover-color);
+}
+
+tbody tr.hide td,
+tbody tr.hide td p {
+  padding: 0;
+  font: 0 / 0 sans-serif;
+  transition: 0.2s ease-in-out 0.5s;
+}
+
+
+/* Disclaimer  */
+
+.disclaimer {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+  padding: 15px;
+  color: var(--red);
+  border-radius: 10px;
+  font-size: 18px;
+  background-color: var(--light);
+}
+
+
+
+
+/* Media Querries  */
+
+@media screen and (max-width: 900px) {
+  
+  .lottery_timer_container {
+    grid-template-columns: 1fr;
+  }
+  
+}
+
+@media screen and (max-width: 576px) {
+
+  .lottery_timer_icon {
+    font-size: 110px;
+    padding: 10px;
+    color: #06dbca;
+  }
+  
+  .lottery_counter{
+    gap: 5px;
+  }
+  
+  .lottery_box span{
+    font-size: 20px;
+  }
+  .lottery_box p{
+    font-size: 10px;
+  }
+}

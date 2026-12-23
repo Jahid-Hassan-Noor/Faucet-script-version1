@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="ccpayment-site-verification" content="91a8651859745d25095a46fdda893cfa"/>
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
     
@@ -18,6 +19,10 @@
     {% block stylesheets %}{% endblock stylesheets %}
 	
 </head>
+
+{% if anti_adblocker == "on" %}
+{% include 'includes/anti_adblocker.html' %}
+{% endif %}
 <body>
 	
 	<!-- SIDEBAR -->
@@ -35,48 +40,46 @@
 			</li>
 			
 			<li class="{% block withdraw_active %}{% endblock withdraw_active %}">
-				<a href="{% url 'withdraw_page1' %}">
+				<a href="{% url 'withdraw' %}">
 					<i class='bx bxs-wallet-alt'></i>
 					<span class="text">Withdraw</span>
 				</a>
 			</li>
 			
-			<li class="{% block convert_active %}{% endblock convert_active %}">
-				<a href="{% url 'convert' %}">
-					<i class='bx bx-transfer-alt'></i>
-					<span class="text">Convert Tokens</span>
+			<li class="{% block deposit_active %}{% endblock deposit_active %}">
+				<a href="{% url 'deposit' %}">
+					<i class='bx bxs-credit-card'></i>
+					<span class="text">Deposit</span>
 				</a>
 			</li>
 			
-			<li class="{% block coin_swap_active %}{% endblock coin_swap_active %}">
-				<a href="{% url 'coin_swap' %}">
-					<i class='bx bx-transfer-alt'></i>
-					<span class="text">Coin Swap</span>
-				</a>
-			</li>
-
-			<li class="sidebar__section-title" data-text="Earn Tokens">Earn Cryptos</li> 
-
-			<li class="{% block manual_faucet_active %}{% endblock manual_faucet_active %}">
-				<a href="{% url 'manual_faucet' %}">
-					<i class='bx bxs-gift'></i>
-					<span class="text">Manual-Faucet</span>
+			<li class="{% block referrals_active %}{% endblock referrals_active %}">
+				<a href="{% url 'referrals' %}">
+					<i class='bx bxs-share-alt'></i>
+					<span class="text">Referrals</span>
 				</a>
 			</li>
 			
-			<li class="{% block auto_faucet_active %}{% endblock auto_faucet_active %}">
-				<a href="{% url 'auto_faucet' %}">
-					<i class='bx bxs-timer'></i>
-					<span class="text">Auto-Faucet</span>
+			<li class="{% block revenue_share_active %}{% endblock revenue_share_active %}">
+				<a href="{% url 'revenue_share' %}">
+					<i class='bx bxs-offer'></i>
+					<span class="text">Revenue Share</span>
+				</a>
+			</li>
+			
+			<li class="{% block daily_bonus_active %}{% endblock daily_bonus_active %}">
+				<a href="{% url 'daily_bonus' %}">
+					<i class='bx bxs-calendar-check'></i>
+					<span class="text">Daily Bonus</span>
 				</a>
 			</li>
 
-			<li class="sidebar__section-title" data-text="Earn Tokens">Earn Tokens</li> 
+			<li class="sidebar__section-title" data-text="Earn">Earn</li> 
 
-			<li class="{% block short_faucet_active %}{% endblock short_faucet_active %}">
-				<a href="{% url 'short_faucet' %}">
+			<li class="{% block faucet_active %}{% endblock faucet_active %}">
+				<a href="{% url 'faucet' %}">
 					<i class='bx bxs-zap'></i>
-					<span class="text">Short-Faucet</span>
+					<span class="text">Faucet</span>
 				</a>
 			</li>
 
@@ -101,10 +104,38 @@
 				</a>
 			</li>
 
-			<li class="{% block ptc_active %}{% endblock ptc_active %}">
-				<a href="{% url 'ptc' %}">
+			<li class="{% block ptc_iframe_active %}{% endblock ptc_iframe_active %}">
+				<a href="{% url 'ptc_iframe' %}">
 					<i class='bx bx-show-alt'></i>
-					<span class="text">PTC</span>
+					<span class="text">iFrame ADs</span>
+				</a>
+			</li>
+
+			<li class="{% block ptc_window_active %}{% endblock ptc_window_active %}">
+				<a href="{% url 'ptc_window' %}">
+					<i class='bx bx-window-alt'></i>
+					<span class="text">Window ADs</span>
+				</a>
+			</li>
+
+			<li class="{% block extraptc_active %}{% endblock extraptc_active %}">
+				<a href="{% url 'extraptc' %}">
+					<i class='bx bxs-layer-plus'></i>
+					<span class="text">Extra PTC</span>
+				</a>
+			</li>
+
+			<li class="{% block micro_tasks_active %}{% endblock micro_tasks_active %}">
+				<a href="{% url 'micro_tasks' %}">
+					<i class='bx bx-task'></i>
+					<span class="text">Micro Tasks</span>
+				</a>
+			</li>
+
+			<li class="{% block lottery_active %}{% endblock lottery_active %}">
+				<a href="{% url 'lottery' %}">
+					<i class='bx bxs-dice-3'></i>
+					<span class="text">Lottery</span>
 				</a>
 			</li>
 
@@ -117,14 +148,21 @@
 				</a>
 			</li>
 
-			<li class="{% block manageads_active %}{% endblock manageads_active %}">
-				<a href="{% url 'manageads' %}">
-					<i class='bx bx-edit'></i>
-					<span class="text">Manage Ads</span>
+			<li class="{% block createtasks_active %}{% endblock createtasks_active %}">
+				<a href="{% url 'create_tasks' %}">
+					<i class='bx bx-task'></i>
+					<span class="text">Create Tasks</span>
 				</a>
 			</li>
-
+			
 			<li class="sidebar__section-title" data-text="Earn Tokens">Others</li>
+
+			<li class="{% block settings_active %}{% endblock settings_active %}">
+				<a href="{% url 'settings' %}">
+					<i class='bx bxs-cog'></i>
+					<span class="text">Settings</span>
+				</a>
+			</li>
 			
 			<li>
 				<a href="{% url 'logout' %}"class="logout">
@@ -183,6 +221,7 @@
 				<ul class="profile-link">
 					<li><a href="{% url 'profile' %}"><i class='bx bxs-user-circle icon'></i>Profile</a></li>
 					<li><a href="{% url 'deposit' %}"><i class='bx bxs-credit-card'></i>Deposit</a></li>
+					<li><a href="{% url 'transfer' %}"><i class='bx bx-transfer-alt'></i>Transfer</a></li>
 					<li><a href="{% url 'settings' %}"><i class='bx bxs-cog'></i>Settings</a></li>
 					<li><a href="{% url 'history' %}"><i class='bx bx-history'></i>History</a></li>
 					<li><a href="{% url 'logout' %}"><i class='bx bx-log-out'></i>Log out</a></li>
@@ -199,25 +238,16 @@
 					<span>{% block page_name %}{% endblock page_name %}</span>
 				</div>
 			</div>
-			
+			{% if website_status != "on" %}
+			{% include 'includes/under_maintenance.html' %}
+			{% else %}
 			{% block content %}{% endblock content %}
+			{% endif %}
 
 			<!-- ======= Footer ======= -->
 			<footer class="footer">
 				<div class="footer__bg">
 					<div class="ads-codes"> {{ website_footer_ad }} </div>
-					<div class="footer__container container grid">
-						<div>
-							<h1 class="footer__title"> {{ website_name }} </h1>
-							<span class="footer__subtitle"> {{ website_description }} </span>
-						</div>
-				
-						<div class="footer__socials">
-							<a href="#telegram" target="_blank" class="footer__social">
-								<i class='bx bxl-telegram'></i>
-							</a>
-						</div>
-					</div>
 				
 					<p class="footer__copyright">
 				
@@ -225,7 +255,6 @@
 						&#169; <span id="currentYear"></span> {{ website_name }}. All rights reserved.
 					
 					</p>
-					</div>
 				</div>
 			</footer>
 		</main>

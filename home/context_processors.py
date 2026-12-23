@@ -1,7 +1,7 @@
 from home.models import Withdrawal, Ads_code, Setting, Profile
 from notifications.models import Notification
 from manager_app.models import Payment_request
-from user_app.models import Manual_faucet_history, Auto_faucet_history
+from user_app.models import Faucet_history
 from user_app.views.views_common_functions import convert_userdata_in_MK
 from django.db.models import Q
 
@@ -9,11 +9,9 @@ def website_details(request):
 
     users = Profile.objects.all()
     total_users = len(list(users))
-    manual_faucet_claimed = Manual_faucet_history.objects.all()
+    manual_faucet_claimed = Faucet_history.objects.all()
     total_manual_faucet_claimed = len(list(manual_faucet_claimed))
-    auto_faucet_claimed = Auto_faucet_history.objects.all()
-    total_auto_faucet_claimed = len(list(auto_faucet_claimed))
-    total_faucet_claimed = total_manual_faucet_claimed + total_auto_faucet_claimed
+    total_faucet_claimed = total_manual_faucet_claimed
     withdrawals = Withdrawal.objects.all()
     total_withdrawals = len(list(withdrawals))
     notifications = 0
@@ -43,6 +41,8 @@ def website_details(request):
     # Getting Settings 
     website_name_setting = Setting.objects.get( setting_name = "website_name" )
     website_description_setting = Setting.objects.get( setting_name = "website_description" )
+    anti_adblocker_setting = Setting.objects.get( setting_name = "anti_adblocker" )
+    website_status_setting = Setting.objects.get( setting_name = "website_status" )
     website_total_tokens_claimed_setting = Setting.objects.get( setting_name = "website_total_tokens_claimed" )
     total_paid_setting = Setting.objects.get( setting_name = "total_paid" )
 
@@ -54,6 +54,8 @@ def website_details(request):
     # Converting Settings Value 
     website_name = website_name_setting.setting_value
     website_description = website_description_setting.setting_value
+    anti_adblocker = anti_adblocker_setting.setting_value
+    website_status = website_status_setting.setting_value
     total_paid = float(total_paid_setting.setting_value)
     total_paid_amount = convert_userdata_in_MK(total_paid)
     website_total_withdrawals = convert_userdata_in_MK(total_withdrawals)
@@ -68,6 +70,8 @@ def website_details(request):
     return { 
             'website_name' : website_name,
             'website_description' : website_description,
+            'anti_adblocker' :anti_adblocker,
+            'website_status' :website_status,
             'website_total_users': website_total_users,
             'total_withdrawals': website_total_withdrawals,
             'total_paid_amount': total_paid_amount,

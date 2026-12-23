@@ -1,11 +1,11 @@
 import requests
 from home.models import Setting, Withdrawal
-from user_app.models import Wallet
 from notifications.models import Notification
+from home.models import Profile
 
 
 
-def faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, wallet_uid):
+def faucetpay_payment(address, amount, currency, currency_code, currency_to_dollar, username, transiction_id, token_amount, user_uid):
 
     # api_key = 'YOUR_FAUCETPAY_API_KEY'
     api_key_setting = Setting.objects.get( setting_name = "faucetpay_api" )
@@ -25,11 +25,10 @@ def faucetpay_payment(address, amount, currency, currency_code, currency_to_doll
     result = response.json()
     result_status = result['status']
     result_message = result['message']
-    user_wallet = Wallet.objects.get(uid = wallet_uid)
-    currency_balance = getattr(user_wallet, currency_code)
-    restored_balance = float(currency_balance) + amount
-    updated_currency = "{:.11f}".format(restored_balance)
-    update_fields = {currency_code : updated_currency}
+
+    profile = Profile.objects.get(uid = user_uid)
+    balance = profile.balance
+    restored_balance = balance + token_amount
     sender_setting = Setting.objects.get( setting_name = "website_name" )
     sender = sender_setting.setting_value
     total_paid_setting = Setting.objects.get( setting_name = "total_paid" )
@@ -64,9 +63,9 @@ def faucetpay_payment(address, amount, currency, currency_code, currency_to_doll
 
     elif result_status in [456, 301]:
         # Updating User Account
-        Wallet.objects.filter( uid = wallet_uid ).update(
-            **update_fields
-        )
+        Profile.objects.filter( uid = user_uid ).update(
+                    balance = restored_balance
+                )
 
         #Create new notification
         create_new_notification = Notification( 
@@ -79,9 +78,10 @@ def faucetpay_payment(address, amount, currency, currency_code, currency_to_doll
 
     else:
         # Updating User Account
-        Wallet.objects.filter( uid = wallet_uid ).update(
-            **update_fields
-        )
+        Profile.objects.filter( uid = user_uid ).update(
+                    balance = restored_balance
+                )
+
 
         #Create new notification
         create_new_notification = Notification( 

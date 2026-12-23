@@ -52,7 +52,7 @@
 }
 
 .shortlinks__rewards .token_reward:after {
-  content: " Coins";
+  content: " Tokens";
   margin-left: 5px;
   font-size: 15px;
   font-weight: 300;
@@ -60,6 +60,20 @@
 
 .shortlinks__rewards .energy_gain:after {
   content: " energy";
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.shortlinks__rewards .seconds:after {
+  content: " sesonds";
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.shortlinks__rewards .claim_left:after {
+  content: " Claims left";
   margin-left: 5px;
   font-size: 15px;
   font-weight: 300;

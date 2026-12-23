@@ -4,7 +4,7 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
-<link rel="stylesheet" href="/static/css/manager/manageads.css">
+<link rel="stylesheet" href="/static/css/manager/shortlinks.css">
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 {% endblock stylesheets %} 
@@ -24,7 +24,7 @@
   </label>
   <div class="form_textarea">
     <label>Shortlink Website Link</label>
-    <textarea required rows="6"  type="text"  placeholder="Paste here the website with /api. For example: 'https://fc.lc/api'"  class="input01" name="shortlink_website_with_api_link">Paste here the website with /api. For example: "https://fc.lc/api"</textarea>
+    <textarea required rows="6"  type="text"  placeholder="Paste here the website with /api. For example: 'https://fc.lc'"  class="input01" name="shortlink_website">Paste here the website domain. For example: "https://fc.lc"</textarea>
   </div>
   <div class="form_textarea">
     <label>Top Ads:</label>
@@ -37,6 +37,10 @@
   <label>
     <input required type="text" class="input" name="energy_reward"/>
     <span>Energy Reward</span>
+  </label>
+  <label>
+    <input required type="text" class="input" name="max_claim_per_day"/>
+    <span>Max Claim per Day</span>
   </label>
 
     <button type="submit">Create</button>
@@ -55,6 +59,14 @@
     <span>Title</span>
   </label>
   <div class="input_fields">
+    <label>
+      <input required type="number" class="input" name="shortlink_timeout" value="{{ shortlink_timeout }}"/>
+      <span>Shortlink Timeout</span>
+    </label>
+    <label>
+      <input required type="number" class="input" name="shortlinks_exp" value="{{ shortlinks_exp }}"/>
+      <span>Shortlinks EXP Reward</span>
+    </label>
     <div class="form_textarea">
       <label>Feature Description:</label>
       <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
@@ -85,20 +97,21 @@
 
 <!-- shortlinks_list -->
 <div class="shortlinks_list">
+  <div class="shortlinks_list_head">
+    <h3>All Shortlinks</h3>
+  </div>
   <!-- Shortlinks -->
   <div class="list_element_container">
-      <div class="shortlinks_list_head">
-        <h3>All Shortlinks</h3>
-      </div>
       {% if all_shortlinks %}
       {% for i in all_shortlinks %}
       
       <div class="list_element">
           <h2>{{i.shortlink_name}} </h2>
           <h5>{{i.shortlink_api}} </h5>
-          <span> {{i.shortlink_website_with_api_link}} </span>
+          <span> {{i.shortlink_website}} </span>
           <h2> {{i.token_reward}} Tokens</h2>
           <h2> {{i.energy_reward}} Energy </h2>
+          <h2> {{ i.max_claim_per_day }} Max Claim per Day </h2>
           <a href="{% url 'manager_delete_shortlink' i.uid %}" class="section_buttons">
               <div class="shortlinks_list_head">
                   Delete

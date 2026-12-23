@@ -4,15 +4,12 @@ import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-gyrpyk1lwev2%$o7%u_f6)*cf)#1(@*78^9v)4(npmouo3_$^v'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'django-insecure-local-development-only')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+# DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 # ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
@@ -28,17 +25,22 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sites',
+    'django_cleanup.apps.CleanupConfig',
 ]
 
-SITE_ID = 1
+SITE_ID = 2
+# SITE_ID = 3
+# SITE_ID = 1
 
 EXTERNAL_APPS = [
     'tinymce',
+    'django_recaptcha',
     'captcha',
     'home',
     'user_app',
     'manager_app',
     'notifications',
+    'django_extensions',
 
 ]
 
@@ -76,6 +78,7 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'core.wsgi.application'
+# ASGI_APPLICATION = "core.asgi.application"
 
 
 # Database
@@ -124,11 +127,13 @@ USE_TZ = False
 # https://docs.djangoproject.com/en/4.1/howto/static-files/
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [
-    # BASE_DIR / "static",
-    os.path.join(BASE_DIR, 'static'),
-]
-# STATIC_ROOT = '/home/bitcdztx/public_html/static'
+MEDIA_URL = '/media/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static'),]
+MEDIAFILES_DIRS = [os.path.join(BASE_DIR, 'media'),]
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+# MEDIA_ROOT = BASE_DIR / "media"
+# STATIC_ROOT = "/var/www/soul/static/"
+# MEDIA_ROOT = "/var/www/soul/media/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
@@ -136,16 +141,122 @@ STATICFILES_DIRS = [
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-
+# SMTP Gmail
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_USE_TLS = True
 EMAIL_PORT = 587
-EMAIL_HOST_USER = 'soulfaucet88@gmail.com'
-EMAIL_HOST_PASSWORD = 'gzwvjhrnprasfbzd'
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 
 
 # Google Rcaptcha 
+# Local Server
+RECAPTCHA_PUBLIC_KEY = os.getenv('RECAPTCHA_PUBLIC_KEY', '')
+RECAPTCHA_PRIVATE_KEY = os.getenv('RECAPTCHA_PRIVATE_KEY', '')
 
-RECAPTCHA_PUBLIC_KEY = '6LdnsBgnAAAAABXkkrm8oM18yziqH7idMH37_E0G'
-RECAPTCHA_PRIVATE_KEY = '6LdnsBgnAAAAAIQRNPc5jVm3r5nQXWRhr29Yc2OM'
+# litebits.online Domain
+# RECAPTCHA_PUBLIC_KEY = '6LdNntEpAAAAALZKwEPLAUrVkcLgNNPvQYuHEJsw'
+# RECAPTCHA_PRIVATE_KEY = '6LdNntEpAAAAAF4uSk0TyB3TMfZmaUevLr1-xEZq'
+
+# claimcrypto.cc Domain
+# RECAPTCHA_PUBLIC_KEY = '6LcSGjMqAAAAAPlB29L2pa23iXNULquwvQKJhRll'
+# RECAPTCHA_PRIVATE_KEY = '6LcSGjMqAAAAAOfaPnOz4LsZBFNbxGmMdXV7ivA_'
+
+
+
+# coindoog.com Domain
+# RECAPTCHA_PUBLIC_KEY = '6LexziArAAAAAFuW-2mJjwwBMug_-fK24rAWHtQt'
+# RECAPTCHA_PRIVATE_KEY = '6LexziArAAAAADMENkU1w6LiIqGrBgGKmXbgejaz'
+
+
+
+
+
+
+
+
+
+
+
+
+# sudo nano /etc/systemd/system/coindoog.com.gunicorn.socket
+
+# [Unit]
+# Description=coindoog.com.gunicorn socket
+
+# [Socket]
+# ListenStream=/run/coindoog.com.gunicorn.sock
+
+# [Install]
+# WantedBy=sockets.target
+
+# sudo nano /etc/systemd/system/coindoog.com.gunicorn.service
+
+
+# [Unit]
+# Description=coindoog.com.gunicorn daemon
+# Requires=coindoog.com.gunicorn.socket
+# After=network.target
+
+# [Service]
+# User=noor
+# Group=sudo
+# WorkingDirectory=/home/noor/soul
+# ExecStart=/home/noor/soul/env/bin/gunicorn \
+#           --access-logfile - \
+#           --workers 3 \
+#           --bind unix:/run/coindoog.com.gunicorn.sock \
+#           core.wsgi:application
+
+# [Install]
+# WantedBy=multi-user.target
+
+
+# systemctl start coindoog.com.gunicorn.socket
+# systemctl start coindoog.com.gunicorn.service
+
+# systemctl enable coindoog.com.gunicorn.socket
+# systemctl enable coindoog.com.gunicorn.service
+
+# systemctl status coindoog.com.gunicorn.socket
+# systemctl status coindoog.com.gunicorn.service
+
+# systemctl daemon-reload
+# systemctl restart coindoog.com.gunicorn
+# service nginx restart
+
+
+# nano /etc/nginx/sites-available/coindoog.com
+
+# server{
+#     listen 80;
+#     listen [::]:80;
+
+#     server_name coindoog.com www.coindoog.com;
+
+#     location = /favicon.ico { access_log off; log_not_found off; }
+
+#     location / {
+#         proxy_set_header Host $http_host;
+#         proxy_set_header X-Real-IP $remote_addr;
+#         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+#         proxy_set_header X-Forwarded-Proto $scheme;
+#         proxy_pass http://unix:/run/coindoog.com.gunicorn.sock;
+#     }
+
+#     location  /static/ {
+#         root /var/www/soul;
+#     }
+
+#     location  /media/ {
+#         root /var/www/soul;
+#     }
+# }
+
+# ln -s /etc/nginx/sites-available/coindoog.com /etc/nginx/sites-enabled/coindoog.com
+
+
+# certbot --nginx -d coindoog.com -d www.coindoog.com
+
+# scp settings.py noor@djangonoor.vps.webdock.cloud:~/soul/core

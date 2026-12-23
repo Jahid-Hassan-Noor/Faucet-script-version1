@@ -4,6 +4,20 @@
   object-fit: cover;
 }
 
+
+.auto_faucet_disclaimer {
+  background-color: var(--light);
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 10px auto;
+}
+
+
 /* Convert Token form starts from here  */
 
 .convert_token_form {

@@ -11,33 +11,32 @@
     <link rel="stylesheet" href="/static/css/user/shortlink_end_page.css">
 </head>
 <body>
-    <script src="/static/vendor/JQuery/JQuery.min.js"></script>
-    {% include 'includes/sweetalert.html' %}
+    {% comment %} {% include 'includes/sweetalert.html' %} {% endcomment %}
     <div class="shortlink_end_page_container">
         <div class="ads-codes">{{ feature_shortlinks.left_ads }}</div>
         <div class="shortlink_ads_container">
             <div class="shortlink_header">shortlink Ads</div>
-                <form method="post" class="claim__shortlink" id="shortlink-claim-form">
-                    {% csrf_token %}
-                    <span class="hide__display" id="shortlink-wait">{{ updated_shortlink_wait }}</span>
-                    <input type="text" class="hide__display" name="current-time" id="current-time" value="">
-                    <button disabled type="submit" id="claim-button">Collect</button>
-                    <a href='{% url "dashboard" %}' class="dashboard_btn" id="go-dashboard">Go Dashboard</a>
-                </form>
+            <form method="post" class="claim__shortlink" id="shortlink-claim-form">
+                {% csrf_token %}
+                <span class="hide__display" id="shortlink-wait">{{ updated_shortlink_wait }}</span>
+                <button disabled type="submit" id="claim-button">Collect</button>
+                <a href='{% url "dashboard" %}' class="dashboard_btn" id="go-dashboard">Go Dashboard</a>
+            </form>
         </div>
         <div class="ads-codes">{{ feature_shortlinks.right_ads }}</div>
     </div>
+    <script src="/static/vendor/JQuery/JQuery.min.js"></script>
     <script src="/static/js/user/shortlink_end_page.js"></script>
+    <script src="/static/vendor/sweetalert/sweetalert2.min.js"></script>
     <script type="text/javascript">
 
     $(document).on('submit','#shortlink-claim-form',function(e){
         e.preventDefault();
         $.ajax({
             type:'POST',
-            url:'{% url "shortlink_end_page" request.user.profile.current_shortlink_secrete_token %}',
+            url:'{% url "shortlink_end_page" current_shortlink_secrete_token %}',
             data:
             {
-                current_time:$("#current-time").val(),
                 csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
             },
                 success: function(message){

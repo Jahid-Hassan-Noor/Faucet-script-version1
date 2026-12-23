@@ -35,8 +35,8 @@
     {% for i in requests %}
     
     <div class="list_element">
-        <a href="{% url 'manager_user_details' i.user_uid %}" class="user_link"><span> {{forloop.counter}}. {{i.username}} </span> </a>
-        <span class="block_reason"> {{i.amount}} {{i.currency}} </span>
+        <a href="{% url 'manager_user_details' i.username %}" class="user_link"><span> {{forloop.counter}}. {{i.username}} </span> </a>
+        <span class="block_reason"> {{i.amount}} {{i.currency_code}} </span>
         <form method="post" action="{% url 'manager_confirm_payment' i.uid %}">
             {% csrf_token %}
             <button type="submit" class="ip_list_element__btn">Confirm</button>
@@ -48,13 +48,13 @@
     <div class="pagination">
         <div class="pagination_label">Page: {{ requests.number }}/{{ requests.paginator.num_pages }} </div>
         <div class="pagination_container">
-            {% if users.has_previous %}
+            {% if requests.has_previous %}
                 <a href="?page=1">
                     <button class="button">
                         <i class='bx bx-chevrons-left'></i>
                     </button>
                 </a>
-                <a href="?page={{ users.previous_page_number }}">
+                <a href="?page={{ requests.previous_page_number }}">
                     <button class="button">
                         <i class='bx bx-chevron-left'></i>
                     </button>
@@ -84,13 +84,13 @@
                 {% endfor %}
         
                 {% if requests.has_next %}
-                <a href="?page={{ users.next_page_number }}">
+                <a href="?page={{ requests.next_page_number }}">
                     <button class="button">
                         <i class='bx bx-chevron-right'></i>
                     </button>
                 </a>
                 
-                <a href="?page={{ users.paginator.num_pages }}">
+                <a href="?page={{ requests.paginator.num_pages }}">
                     <button class="button">
                         <i class='bx bx-chevrons-right'></i>
                     </button>

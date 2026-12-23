@@ -4,7 +4,8 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
-<link rel="stylesheet" href="/static/css/manager/currencies.css">
+<link rel="stylesheet" href="/static/css/manager/offerwall.css">
+<link rel="stylesheet" href="/static/css/manager/users.css"/>
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 {% endblock stylesheets %} 
@@ -14,84 +15,23 @@
 {% include 'includes/beautyToast.html' %}
 
 
-
-
-<!-- Buttons -->
-<div class="section_headers">
-  <form method="post" action="{% url 'manager_refresh_currencies' %}">
-      {% csrf_token %}
-      <button type="submit" class="section_buttons">
-          Refresh Currencies
-      </button>
-  </form>
+<div class="settings_head_container">
+  <!-- Buttons -->
+  <div class="section_headers">
+    <a href="#" class="section_buttons active">
+        <div class="withdrawals_head">
+            Offerwall Details
+        </div>
+    </a>
+    <a href="{% url 'manager_manage_offerwalls' %}" class="section_buttons">
+        <div class="withdrawals_head">
+            Manage Offerwalls
+        </div>
+    </a>
+</div>
 </div>
 
-<!-- Buttons -->
-<div class="section_headers">
-  <a href="{% url 'manager_add_currencies' %}" class="section_buttons">
-      <div class="withdrawals_head">
-          Add Currency
-      </div>
-  </a>
-</div>
-
-
-<!-- Currencies Option Container -->
-<div class="currencies_body">
-  {% if currencies %}
-  {% for p in currencies %}
-  <form method="post" class="feature_form"  action="{% url 'manager_update_currencies' p.uid %}">
-      {% csrf_token %}
-      <div class="form__status-check">
-          <span class="checkbox_text">Currency Status</span>
-          <input id="okayToEmail" type="checkbox" name="currency_status" {% if p.is_active %} checked {% endif %} />
-          <label for="okayToEmail" class="checkbox_level"> is Active </label>
-      </div>
-      <label>
-          <input required type="text" class="input" name="title" value="{{ p.title }}"/>
-          <span>Title</span>
-      </label>
-      <label>
-          <input required type="text" class="input" name="minimum_withdraw" value="{{ p.minimum_withdraw }}"/>
-          <span>Minimum Withdraw</span>
-      </label>
-      <div class="form_textarea">
-          <label>Token to Currency</label>
-          <input type="text" class="input01" value="{{ p.token_to_currency }}" readonly/>
-      </div>
-      <div class="form_textarea">
-          <label>Currency to Dollar($)</label>
-          <input type="text" class="input01" value="{{ p.currency_to_dollar }}" readonly/>
-      </div>
-      <div class="form_textarea">
-          <label>CCPayment Token ID</label>
-          <input type="text" class="input01" name="coingecko_id" value="{{ p.ccpayment_token_id }}" readonly/>
-      </div>
-      <div class="form_textarea">
-          <label>CoinGecko Coin ID</label>
-          <input type="text" class="input01" name="coingecko_id" value="{{ p.coingecko_id }}" readonly/>
-      </div>
-      <div class="input_fields">
-          <div class="form_textarea">
-              <label>Currency Attribute</label>
-              <input type="text" class="input01" value="{{ p.currency }}" readonly/>
-          </div>
-          <div class="form_textarea">
-              <label>Currency Code</label>
-              <input type="text" class="input01" value="{{ p.currency_code }}" readonly/>
-          </div>
-      </div>
-      <button type="submit">Update</button>
-  </form>
-      
-  {% endfor %}
-  {% endif %}
-</div>
-
-
-
-
-
+<!-- Manage Offerwall Ads -->
 <form method="post" class="feature_form">
     {% csrf_token %}
   <div class="form__status-check">
@@ -102,6 +42,10 @@
   <label>
     <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
     <span>Title</span>
+  </label>
+  <label>
+    <input required type="number" class="input" name="offerwall_exp" value="{{ offerwall_exp }}"/>
+    <span>Offerwall EXP Reward</span>
   </label>
   <div class="input_fields">
     <div class="form_textarea">
@@ -131,6 +75,117 @@
   </div>
     <button type="submit">Update</button>
 </form>
+
+<!-- Pending Offerwalls Table --> 
+<div class="table-data">
+  <div class="users">
+    <div class="head">
+        <h3>Pending Offerwalls</h3>
+    </div>
+    <table>
+      <thead>
+          <tr>
+              <th> Sr. No. </th>
+              <th>User</th>
+              <th>Offerwall Points</th>
+              <th>Offerwall</th>
+              <th>View</th>
+          </tr>
+      </thead>
+      {% if pending_offerwalls %}
+      <tbody>
+        {% for u in pending_offerwalls %}
+        <tr>
+          <td> {{forloop.counter}} </td>
+          <td>
+            <a href="{% url 'manager_user_details' u.username %}" class="user_link"> <p> {{ u.username }} </p> </a>
+          </td>
+          <td> {{ u.username }} </td>
+          <td> {{ u.offerwall_points }} </td>
+          <td><a href="{% url 'manager_pending_offerwall_details' u.uid %}" class="user_link"><span class="status not_banned">check</span></td></a>
+        </tr>
+        {% endfor %}
+      
+      </tbody>
+      {% endif %}
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <div class="pagination_label">Page: {{ pending_offerwalls.number }}/{{ pending_offerwalls.paginator.num_pages }} </div>
+      <div class="pagination_container">
+      {% if pending_offerwalls.has_previous %}
+        <a href="?page=1">
+          <button class="button">
+            <i class='bx bx-chevrons-left'></i>
+          </button>
+        </a>
+        <a href="?page={{ pending_offerwalls.previous_page_number }}">
+          <button class="button">
+            <i class='bx bx-chevron-left'></i>
+          </button>
+        </a>
+        {% else %}
+        
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevrons-left'></i>
+          </button>
+        </a>
+
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevron-left'></i>
+          </button>
+        </a>
+        
+        {% endif %}
+
+        {% for num_page in pending_offerwalls.paginator.page_range %}
+        {% if pending_offerwalls.number == num_page %}
+        <div class="links">
+          <a href="#" class="link active"> {{ num_page }} </a>
+        </div>
+        {% endif %}
+        {% endfor %}
+
+        {% if pending_offerwalls.has_next %}
+        <a href="?page={{ pending_offerwalls.next_page_number }}">
+          <button class="button">
+            <i class='bx bx-chevron-right'></i>
+          </button>
+        </a>
+        
+        <a href="?page={{ pending_offerwalls.paginator.num_pages }}">
+          <button class="button">
+            <i class='bx bx-chevrons-right'></i>
+          </button>
+        </a>
+
+        {% else %}
+        
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevron-right'></i>
+          </button>
+        </a>
+
+        <a href="#">
+          <button class="button" disabled>
+            <i class='bx bx-chevrons-right'></i>
+          </button>
+        </a>
+
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
 {% endblock content %}
 
 <!-- Specific JS goes HERE -->

@@ -15,3 +15,12 @@ class Notification(core_model):
         return f"{self.uid}"
 
 
+
+
+class Error_notification(core_model):
+    subject = models.CharField(max_length=200, default="Error Subject")
+    error_message = models.TextField(default="Error Message")
+    error_time = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)
+    def __str__(self):
+        return self.subject

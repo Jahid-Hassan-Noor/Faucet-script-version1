@@ -12,6 +12,29 @@
 {% block content %} 
 {% include 'includes/beautyToast.html' %}
 
+<!-- Update RPS Settings form -->
+<form method="post" class="feature_form" action="{% url 'manager_rps_settings' %}">
+  {% csrf_token %}
+  <div class="form__status-check">
+      <span class="checkbox_text">Update RPS Settings</span>
+  </div>
+<div class="input_fields">
+  <label>
+      <input required type="text" class="input" name="rps_token" value="{{ rps_token }}"/>
+      <span>RPS Token Reward</span>
+  </label>
+  <label>
+    <input required type="text" class="input" name="rps_energy" value="{{ rps_energy }}"/>
+    <span>RPS Energy Cost</span>
+  </label>
+  <label>
+    <input required type="number" class="input" name="rps_exp" value="{{ rps_exp }}"/>
+    <span>RPS EXP Reward</span>
+  </label>
+</div>
+  <button type="submit">Update</button>
+</form>
+
 <form method="post" class="feature_form">
     {% csrf_token %}
   <div class="form__status-check">

@@ -1,5 +1,4 @@
 // Get  to DOM elements
-const currentTime = document.getElementById("current-time");
 const rpsResult = document.getElementById("rps-result");
 const claimButton = document.getElementById("claim-button");
 const gameContainer = document.querySelector(".rps_container"),
@@ -8,15 +7,6 @@ cpuResult = document.querySelector(".cpu_result img"),
 result = document.querySelector(".result"),
 optionImages = document.querySelectorAll(".option_image");
 
-// Sending live time to backend
-setInterval(() => {
-  
-    const now = new Date().getTime();
-    const curTime = Math.floor(now / 1000);
-  
-    currentTime.value = curTime;
-
-  }, 1000);
 
 // Loop through each option image element
 optionImages.forEach((image, index) => {

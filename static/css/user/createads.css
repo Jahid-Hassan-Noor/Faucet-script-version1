@@ -1,3 +1,52 @@
+/* Page Headers  */
+.section_headers {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.section_buttons {
+  display: inline-block;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dark);
+  border: 3px solid rgb(252, 70, 100);
+  border-radius: 10px;
+  cursor: pointer;
+  position: relative;
+  background-color: var(--light);
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  font-family: inherit;
+}
+
+.section_buttons.active {
+  color: #fff;
+  background-color: rgb(252, 70, 100);
+}
+
+.section_buttons::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(252, 70, 100);
+  transform: translateX(-100%);
+  transition: all 0.3s;
+  z-index: -1;
+}
+
+.section_buttons:hover::before {
+  color: #fff;
+  transform: translateX(0);
+}
+
 #content .createads_header {
   margin-top: 36px;
   color: var(--dark);
@@ -6,6 +55,7 @@
   text-align: center;
   padding: 5px;
 }
+
 /* createads_option Container  */
 #content .createads_options_body {
   display: grid;
@@ -71,7 +121,14 @@
 }
 
 .createads_option_data .token_cost:after {
-  content: "tokens per view";
+  content: "tokens/view";
+  margin-left: 5px;
+  font-size: 12px;
+  font-weight: 300;
+}
+
+.createads_option_data .extra_token_cost:after {
+  content: "extra tokens/step";
   margin-left: 5px;
   font-size: 12px;
   font-weight: 300;
@@ -105,6 +162,17 @@
 .createads_form .form__status-check > span {
   color: var(--dark);
   margin-right: 1.5rem;
+}
+
+.createads_form .form__status-check > label {
+  color: var(--dark);
+}
+
+.createads_form .checkbox,
+input[type="checkbox"] {
+  height: 20px;
+  width: 20px;
+  accent-color: var(--green);
 }
 
 .createads_form .input_fields {

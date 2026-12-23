@@ -1,0 +1,200 @@
+{% extends "manager/base.html" %} 
+{% block title %}Lottery{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+<link rel="stylesheet" href="/static/css/manager/lottery.css"/>
+
+{% endblock stylesheets %} 
+{% block lottery_active %}active{% endblock lottery_active %}
+{% block page_name %}Lottery{% endblock page_name %} 
+{% block content %} 
+
+{% include 'includes/sweetalert.html' %}
+
+
+<!-- Lottery Timer Container -->
+
+
+{% if lottery_status == "running" %}
+
+<!-- Lottery timer Container -->
+<div class="lottery_timer_container">
+  <div class="lottery_left">
+    <i class='bx bxs-stopwatch lottery_timer_icon'></i>
+  </div>
+  <div id="lottery_timer">
+    <h3 class="timer_from_model" id="timer-from-model">{{ lottery_set_draw_time }}</h3>
+    <strong>Time left to Lottery Draw</strong>
+    <div class="lottery_counter">
+      <div class="lottery_box">
+        <span id="days"></span>
+        <p>Days</p>
+      </div>
+      <div class="lottery_box">
+        <span id="hours"></span>
+        <p>Hours</p>
+      </div>
+      <div class="lottery_box">
+        <span id="minutes"></span>
+        <p>Minutes</p>
+      </div>
+      <div class="lottery_box">
+        <span id="seconds"></span>
+        <p>Seconds</p>
+      </div>
+    </div>
+    <P id="waiting_to_draw">The scheduled time for the Lottery Draw has exceeded. Please draw the lottery.</P>
+    <form action="{% url 'manager_draw_lottery' %}" method="post" class="draw_button">
+      {% csrf_token %}
+      <button type="submit">Draw Now!</button>
+    </form>
+  </div>
+</div>
+
+
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+  <li>
+    <i class='bx bxs-gift'></i>
+    <span class="text">
+      <h3 class="timer_from_model" id="timer-from-model">{{ lottery_set_draw_time }}</h3>
+      <h3>{{ lottery_winner1_reward }}</h3>
+      <p>1st Prize</p>
+    </span>
+  </li>
+
+  {% if lottery_winners > 1 %}
+  <li>
+    <i class='bx bxs-gift'></i>
+    <span class="text">
+      <h3>{{ lottery_winner2_reward }}</h3>
+      <p>2nd Prize</p>
+    </span>
+  </li>
+  {% endif %}
+  
+  {% if lottery_winners > 2 %}
+  <li>
+    <i class='bx bxs-gift'></i>
+    <span class="text">
+      <h3>{{ lottery_winner3_reward }}</h3>
+      <p>3rd Prize</p>
+    </span>
+  </li>
+  {% endif %}
+  <li>
+    <i class='bx bx-money'></i>
+    <span class="text">
+      <h3>{{ sold_tickets }}</h3>
+      <p>Tickets sold</p>
+    </span>
+  </li>
+
+</ul>
+{% else %}
+
+<!-- Form of Creating New Lottery -->
+<form method="post" class="feature_form" action="{% url 'manager_start_lottery' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Start New Lottery</span>
+  </div>
+  
+  <label>
+    <input required type="number" class="input" min="1" max="3" name="lottery_winners" value="{{ lottery_winners }}"/>
+    <span>Number of Winners(Maximum 3)</span>
+  </label>
+
+  <div class="input_fields">
+
+    <label>
+      <input required type="number" class="input" name="days" value="0"/>
+      <span>Days</span>
+    </label>
+
+    <label>
+      <input required type="number" class="input" name="hours" value="3"/>
+      <span>Hours</span>
+    </label>
+
+    <label>
+      <input required type="number" class="input" name="lottery_ticket_price" value="{{ lottery_ticket_price }}"/>
+      <span>Ticket Price</span>
+    </label>
+
+    <label>
+      <input required type="number" class="input" name="lottery_winner1_reward" value="{{ lottery_winner1_reward }}"/>
+      <span>1st Prize</span>
+    </label>
+
+    <label>
+      <input required type="number" class="input" name="lottery_winner2_reward" value="{{ lottery_winner2_reward }}"/>
+      <span>2nd Prize</span>
+    </label>
+
+    <label>
+      <input required type="number" class="input" name="lottery_winner3_reward" value="{{ lottery_winner3_reward }}"/>
+      <span>3rd Prize</span>
+    </label>
+
+    <input type="text" class="hide__input-display" name="current_time" id="current-time" value=""/>
+    
+  </div>
+    <button type="submit">Start</button>
+</form>
+
+{% endif %}
+  
+
+
+
+<!-- Form of Status and Ads codes -->
+
+<form method="post" class="feature_form">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Lottery Status</span>
+    <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
+    <label for="okayToEmail" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
+    <span>Title</span>
+  </label>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Feature Description:</label>
+      <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Top Ads:</label>
+      <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Before Captcha Ads:</label>
+      <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Left Ads:</label>
+      <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Right Ads:</label>
+      <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
+    </div>
+  </div>
+    <button type="submit">Update</button>
+</form>
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %}
+<script src="/static/js/manager/lottery.js"></script>
+{% endblock javascripts %}

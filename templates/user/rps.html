@@ -89,7 +89,7 @@
 </form>
 
 {% else %}
-{% include 'includes/under_maintenance.html' %}
+{% include 'includes/under_construction.html' %}
 {% endif %}
 {% endblock content %}
 
@@ -109,7 +109,6 @@ $(document).on('submit','#rps-form',function(e){
         url:'{% url "rps" %}',
         data:
         {
-            current_time:$("#current-time").val(),
             rps_result:$("#rps-result").val(),
             csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
         },

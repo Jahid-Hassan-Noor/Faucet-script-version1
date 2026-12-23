@@ -49,13 +49,19 @@
             <input id="okayToEmail" type="checkbox" name="currency_status" {% if p.is_active %} checked {% endif %} />
             <label for="okayToEmail" class="checkbox_level"> is Active </label>
         </div>
+        <div class="form__status-check">
+            <span class="checkbox_text">FaycetPay</span>
+            <input id="okayToEmail" type="checkbox" name="faucetpay" {% if p.faucetpay %} checked {% endif %} />
+            <label for="okayToEmail" class="checkbox_level"> is Active </label>
+        </div>
+        <div class="form__status-check">
+            <span class="checkbox_text">Cwallet</span>
+            <input id="okayToEmail" type="checkbox" name="cwallet" {% if p.cwallet %} checked {% endif %} />
+            <label for="okayToEmail" class="checkbox_level"> is Active </label>
+        </div>
         <label>
             <input required type="text" class="input" name="title" value="{{ p.title }}"/>
             <span>Title</span>
-        </label>
-        <label>
-            <input required type="text" class="input" name="minimum_withdraw" value="{{ p.minimum_withdraw }}"/>
-            <span>Minimum Withdraw</span>
         </label>
         <div class="form_textarea">
             <label>Token to Currency</label>

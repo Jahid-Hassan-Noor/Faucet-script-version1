@@ -7,6 +7,7 @@
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
 
 {% endblock stylesheets %}
+{% block settings_active %}active{% endblock settings_active %}
 {% block page_name %}Settings{% endblock page_name %}
 
 {% block content %}
@@ -97,6 +98,12 @@
       <i class="bx bxs-lock"></i>
       <span>Change Password</span>
     </a>
+    {% if not is_email_verified %}
+    <a href="{% url 'verify_email' %}" class="change_pass">
+      <i class="bx bxs-lock"></i>
+      <span>Verify Email</span>
+    </a>
+    {% endif %}
   </div>
   <div class="ads-codes">{{ settings_right }}</div>
 </div>

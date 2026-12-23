@@ -1,0 +1,87 @@
+{% extends "user/base.html" %}
+
+{% block title %}Submission Details{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/submission_details.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block createtasks_active %}active{% endblock createtasks_active %}
+{% block page_name %}Submission Details{% endblock page_name %}
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+<!-- Submission Details Card -->
+<div class="user__profile-details" id="containerId">
+    
+    <div id="imageID">
+        <img src="{{ image_proof }}" onclick="FullView(this.src)" alt="Profile Image">
+    </div>
+    <div id="FullImageView">
+        <img id="FullImage"/>
+        <span id="CloseButton" onclick="CloseFullView()">&times;</span>
+    </div>
+
+    <div class="user__profile-text" id="textDetails">
+        <span class="user__username">User: {{ username }} </span>
+        <div class="information">
+            <div class="info-box">
+                <i class='bx bxs-flag-alt'></i>
+                <span>Country: {{ country }}</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bx-send'></i>
+                <h3>Text Proof: {{ text_proof }}</h3>
+            </div>
+            <div class="info-box">
+                <i class='bx bx-send'></i>
+                <span>Views left: {{ views_left }}/{{ total_views }} </span>
+            </div>
+            <div class="info-box">
+                <i class='bx bx-send'></i>
+                <span>Note: If you didn't set image proof is required, users are not forced to submit any image. If you want image proof then go and edit the task and set image proof required.</span>
+            </div>
+            <div class="info-box">
+                <i class='bx bx-send'></i>
+                <span class="warnig_note">Warnig Note: If you reject submissions even if users submit proper proof, your task will be deleted and you may face deduction in your Balance.</span>
+            </div>
+        </div>
+        <div class="user_card__wrapper">
+            <form method="post" action="{% url 'approve_submission' user_uid sb_uid %}">
+                {% csrf_token %}
+                <button type="submit" class="user_card__btn">Approve</button>
+            </form>
+            <form method="post" action="{% url 'reject_submission' user_uid sb_uid %}">
+                {% csrf_token %}
+                <button type="submit" class="user_card__btn user_card__btn-solid">Reject</button>
+            </form>
+        </div>   
+    </div>
+</div>
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script type="text/javascript">
+    function FullView(ImgLink) {
+    document.getElementById("FullImage").src = ImgLink;
+    document.getElementById("FullImageView").style.display = "block";
+    document.getElementById("textDetails").style.display = "none";
+    document.getElementById("containerId").style.display = "flex";
+    document.getElementById("imageID").style.display = "none";
+}
+function CloseFullView() {
+    document.getElementById("FullImageView").style.display = "none" ;
+    document.getElementById("textDetails").style.display = "grid" ;
+    document.getElementById("containerId").style.display = "grid";
+    document.getElementById("imageID").style.display = "flex";
+    }
+</script>
+{% endblock javascripts %}

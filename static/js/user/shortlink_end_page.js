@@ -20,7 +20,6 @@ setInterval(() => {
 
   const m = Math.floor((shortlinkWaitUnix / 60 - curTime / 60) % 60);
   const s = Math.floor((shortlinkWaitUnix - curTime) % 60);
-  currentTime.value = curTime;
 
   if (diff > 0) {
     claimButton.disabled = true;

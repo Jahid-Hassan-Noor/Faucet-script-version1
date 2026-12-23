@@ -622,10 +622,17 @@ nav .profile .profile-link a:hover {
 .captcha_field{
   display: flex;
   justify-content: center;
+  flex-direction: column;
   margin-top: 10px;
+  height: 100px;
+  width: 200px;
 }
 
 
 .hide__input-display {
+  display: none;
+}
+
+.must_fill {
   display: none;
 }

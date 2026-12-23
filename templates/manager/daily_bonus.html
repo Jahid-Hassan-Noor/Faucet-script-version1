@@ -1,0 +1,94 @@
+{% extends "manager/base.html" %} 
+{% block title %}Daily Bonus{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css"/>
+
+{% endblock stylesheets %} 
+{% block daily_bonus_active %}active{% endblock daily_bonus_active %}
+{% block page_name %}Daily Bonus{% endblock page_name %} 
+{% block content %} 
+
+{% include 'includes/sweetalert.html' %}
+
+
+<!-- Form of Updating Daily Bonus Settings -->
+<form method="post" class="feature_form" action="{% url 'manager_daily_bouns_settings' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Update Daily Bonus Settings</span>
+  </div>
+  
+  <label>
+    <input required type="number" class="input" name="daily_coupon_reward" value="{{ daily_coupon_reward }}"/>
+    <span>Daily Coupon Rewards</span>
+  </label>
+
+  <label>
+    <input required type="number" class="input" name="coupon_to_token" value="{{ coupon_to_token }}"/>
+    <span>1 Coupon = ? Tokens</span>
+  </label>
+
+  <label>
+    <input required type="number" class="input" name="coupon_to_energy" value="{{ coupon_to_energy }}"/>
+    <span>1 Coupon = ? Energy</span>
+  </label>
+
+  <label>
+    <input required type="number" class="input" name="exp_to_coupon" value="{{ exp_to_coupon }}"/>
+    <span>1 EXP = ? Coupon</span>
+  </label>
+
+  <button type="submit">Update</button>
+</form>
+
+
+
+<!-- Form of Status and Ads codes -->
+
+<form method="post" class="feature_form">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Daily Bonus Status</span>
+    <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
+    <label for="okayToEmail" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
+    <span>Title</span>
+  </label>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Feature Description:</label>
+      <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Top Ads:</label>
+      <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Before Captcha Ads:</label>
+      <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Left Ads:</label>
+      <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Right Ads:</label>
+      <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
+    </div>
+  </div>
+    <button type="submit">Update</button>
+</form>
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %}
+{% endblock javascripts %}

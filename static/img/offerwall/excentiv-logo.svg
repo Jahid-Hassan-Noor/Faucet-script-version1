@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="241.814" height="56" viewBox="0 0 241.814 56">
+  <g id="Dashboard_Green" transform="translate(-289.6 115)">
+    <text id="excentiv" transform="translate(356.414 -73)" fill="#0fc357" font-size="40" font-family="Poppins-Bold, Poppins" font-weight="700"><tspan x="0" y="0">Excentiv</tspan></text>
+    <g id="app-logo" transform="translate(286.944 -117.656)">
+      <path id="Path_6" data-name="Path 6" d="M23.523,17.814a18.933,18.933,0,0,1,2.195,14.508,14.885,14.885,0,1,0-9.51-27.486A14.761,14.761,0,0,0,11.63,9.224a18.935,18.935,0,0,1,11.893,8.593Z" transform="translate(9.856 0)" fill="#1da8bb"/>
+      <path id="Path_7" data-name="Path 7" d="M17.814,22.754a18.929,18.929,0,0,1,14.51-2.195,14.891,14.891,0,1,0-23.1,14.09,18.929,18.929,0,0,1,8.591-11.9Z" transform="translate(0 5.237)" fill="#f09116"/>
+      <path id="Path_8" data-name="Path 8" d="M30.054,42.692a14.814,14.814,0,0,0,4.579-4.39,18.943,18.943,0,0,1-14.088-23.1,14.885,14.885,0,1,0,9.508,27.486Z" transform="translate(5.218 13.784)" fill="#0fc357"/>
+      <path id="Path_9" data-name="Path 9" d="M29.714,23.54a18.933,18.933,0,0,1-14.508,2.195A14.89,14.89,0,1,0,38.3,11.647,18.935,18.935,0,0,1,29.712,23.54Z" transform="translate(13.784 9.875)" fill="#12ceb7"/>
+    </g>
+  </g>
+</svg>

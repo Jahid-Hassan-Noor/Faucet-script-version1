@@ -12,6 +12,7 @@ from user_app.views.views_common_functions import get_ip_address, getting_referr
 from home.ip_check import ip_check
 from django.contrib.sites.models import Site
 import uuid
+from home.browser_check import browser_check
 
 # Create your views here.
 
@@ -22,7 +23,7 @@ def home(request, *args, **kwargs):
     referral_code = str(kwargs.get('referral_code'))
 
     # Getting Features for Home Page
-    features = Feature.objects.filter( is_on = True )
+    features = Feature.objects.filter( is_on = True ).order_by('feature_name')
     withdrawals = Withdrawal.objects.all().order_by('withdraw_time')[:15:-1]
     available_currencies = Available_currency.objects.filter( is_active = True )
     home_before_stats_setting = Ads_code.objects.get( code_tag = "home_before_stats" )
@@ -40,10 +41,10 @@ def home(request, *args, **kwargs):
     try:
         profile = Profile.objects.get(referral_code = referral_code)
         request.session['ref_profile'] = str(profile.uid)
-        print('id', profile.uid)
 
     except Exception as e:
         pass
+        
     return render(request , "home/index.html", context)
 
 
@@ -59,13 +60,16 @@ def error500(request):
 def error403(request, exception):
     return render(request , "home/error_pages/error403.html")
 
+def antiadblock_page(request):
+    return render(request , "home/error_pages/antiadblock.html")
+
 
 
                         #    Register View 
 
 def register(request):    # sourcery skip: extract-method, low-code-quality
 
-    profile_id = request.session.get('ref_profile')
+    referrer_uid = request.session.get('ref_profile')
     captcha_field = CaptchaVerify()
     register_before_captcha_setting = Ads_code.objects.get( code_tag = "register_before_captcha" )
     register_before_captcha = register_before_captcha_setting.ads_code
@@ -90,7 +94,14 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
         pass2 = request.POST.get('pass2')
         ip_address = get_ip_address(request)
         captcha = CaptchaVerify(request.POST)
+
+        # Checking whether  browser is blocked 
+        blocked_browser = browser_check(request)
+        if blocked_browser != False:
+            messages.error(request, f"The Browser you are using, {blocked_browser}, is Blocked in this Website for some reason. Please use any other browser.")
+            return redirect("home")
         
+        # Verifing Captcha 
         if not captcha.is_valid():
             messages.error(request, "Captcha Failed.")
             return HttpResponseRedirect(request.path_info)
@@ -100,13 +111,20 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
         email_check = User.objects.filter( email = email )
         ip_address_check = Profile.objects.filter( ip_address = ip_address )
 
+        # Checking maintenance mode
+        website_status_setting = Setting.objects.get( setting_name = "website_status" )
+        website_status = website_status_setting.setting_value
+
         #Check for errorneous inputs
         if pass1 != pass2 :
             messages.error(request, "Passwords don't match")
             return HttpResponseRedirect(request.path_info)
         
+        elif website_status != "on":
+            messages.info(request, f"This website is under maintenance. Please try again later, once the maintenance phase is over.")
+            return redirect("home")
+        
         else:
-
             if len(pass1) < 8 :
                 messages.error(request, "Password must contains at least 8 characters.")
                 return HttpResponseRedirect(request.path_info)
@@ -133,8 +151,7 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
             
             # IP protection 
             data = ip_check(ip_address)
-            
-
+          
             if data['status'] == 'error':
                 messages.error(request, "Something went wrong. Please try again later.")
                 return HttpResponseRedirect(request.path_info)
@@ -161,12 +178,10 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                     return HttpResponseRedirect(request.path_info)
                 #Create the User
             newuser = User.objects.create_user(
-
                 first_name = first_name,
                 last_name = last_name,
                 username = username,
                 email = email,
-
                 )
             newuser.set_password(pass1)
             newuser.save()
@@ -177,8 +192,8 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                 country = country,
             )
 
+            # If the user is from a country that doesn't exist in the database
             country_check = Available_country.objects.filter( name = country )
-
             if not country_check.exists():
                 
                 new_country = Available_country( 
@@ -187,15 +202,26 @@ def register(request):    # sourcery skip: extract-method, low-code-quality
                 new_country.save()
 
                 # Referral system 
-            if profile_id is not None:
-                referred_by_profile = Profile.objects.get(uid = profile_id)
+            if referrer_uid is not None:
+                referred_by_profile = Profile.objects.get(uid = referrer_uid)
                 registered_user = User.objects.get(username = username)
                 registered_profile = Profile.objects.get(user = registered_user)
                 registered_profile.referred_by = referred_by_profile.user
+                registered_profile.referrer_uid = referred_by_profile.uid
                 registered_profile.save()
-            messages.success(request, "Your account has been created. Please go to your email inbox and activate your account.")
-            return redirect('home')
+                    
+            email_verification_setting = Setting.objects.get( setting_name = "email_verification" )
+            email_verification = email_verification_setting.setting_value
 
+            if email_verification == "on":
+                messages.success(request, "Your account has been created. Please go to your email inbox and activate your account.")
+                return redirect('home')
+                
+            else:
+                messages.success(request, "Your account has been created.")
+                log_user = authenticate(request, username = username, password = pass1)
+                auth_login(request, log_user)
+                return redirect('dashboard')
     else:
     
         return render(request , "home/register.html", context)
@@ -214,7 +240,7 @@ def login(request):
 
     context = { 
                 'captcha' : captcha_field,
-                'login_before_captcha' : login_before_captcha,
+                'login_before_captcha' : login_before_captcha
                }
 
     if request.user.is_authenticated:
@@ -228,21 +254,40 @@ def login(request):
         password = request.POST.get('password')
         captcha = CaptchaVerify(request.POST)
 
+        # Checking whether  browser is blocked 
+        blocked_browser = browser_check(request)
+        if blocked_browser != False:
+            messages.error(request, f"The Browser you are using, {blocked_browser}, is Blocked in this Website for some reason. Please use any other browser.")
+            return redirect("home")
+        
+        # Verifing Captcha 
         if not captcha.is_valid():
             messages.error(request, "Captcha Failed.")
             return HttpResponseRedirect(request.path_info)
+        
+        # Checking maintenance mode
+        website_status_setting = Setting.objects.get( setting_name = "website_status" )
+        website_status = website_status_setting.setting_value
 
         log_user = User.objects.filter(username = username)
 
         # Check for errorneous inputs
-
         if not log_user.exists():
             messages.error(request, "Account not Found.")
             return HttpResponseRedirect(request.path_info)
 
-        if not log_user[0].profile.is_email_verified:
-            messages.warning(request, "Your account is not verified.")
-            return HttpResponseRedirect(request.path_info)
+
+        email_verification_setting = Setting.objects.get( setting_name = "email_verification" )
+        email_verification = email_verification_setting.setting_value
+        
+        if website_status != "on":
+            messages.info(request, f"This website is under maintenance. Please try again later, once the maintenance phase is over.")
+            return redirect("home")
+    
+        if email_verification == "on":
+            if not log_user[0].profile.is_email_verified:
+                messages.warning(request, "Your Email is not verified.")
+                return HttpResponseRedirect(request.path_info)
 
         log_user = authenticate(request, username = username, password = password)
 

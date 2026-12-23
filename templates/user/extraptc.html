@@ -1,0 +1,78 @@
+{% extends "user/base.html" %}
+
+{% block title %}Extra PTC{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/shortlinks.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block extraptc_active %}active{% endblock extraptc_active %}
+{% block page_name %}Extra PTC{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Check the status of the page -->
+{% if feature.is_on %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-star'></i>
+        <span class="text">
+            <h3>{{ total_ptcs }}</h3>
+            <p>Available Ads</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-coupon'></i>
+        <span class="text">
+            <h3>{{ total_reward }}</h3>
+            <p>Total Rewards</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ feature.top_ads }}</div>
+
+<!-- Extra PTCs Container -->
+
+<div class="shortlinks_container">
+
+    {% if ptc_ads %}
+    {% for s in ptc_ads %}
+    
+    <div class="shortlinks">
+        <span class="shortlinks_header"> {{ s.description }} </span>
+        <div class="shortlinks__rewards">
+
+            <p class="token_reward"> {{ s.reward }} </p>
+            <p class="seconds"> {{ s.duration }} </p>
+
+        </div>
+        <div class="claim__div">
+            <a href="{{ s.url }}" class="claim__button " id= "claim-button" target="_blank">
+                <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

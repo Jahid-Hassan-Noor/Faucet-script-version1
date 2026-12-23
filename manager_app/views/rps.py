@@ -1,16 +1,30 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from django.http import HttpResponseRedirect
 from manager_app.models import Feature
+from home.models import Setting
 
 
 @staff_member_required(login_url='error500')
 def manager_rps(request):
     feature_settings = Feature.objects.get( feature_name = "rps" )
 
+    # RPS Settings 
+    rps_token_setting = Setting.objects.get( setting_name = "rps_token_reward" )
+    rps_energy_setting = Setting.objects.get( setting_name = "rps_energy_cost" )
+    rps_exp_setting = Setting.objects.get( setting_name = "rps_exp_reward" )
+
+    rps_token = rps_token_setting.setting_value
+    rps_energy = rps_energy_setting.setting_value
+    rps_exp = rps_exp_setting.setting_value
+
+
     context = {
         "feature_settings": feature_settings,
+        'rps_token' : rps_token,
+        'rps_energy' : rps_energy,
+        'rps_exp' : rps_exp,
     }
     if request.method == 'POST':
         feature_checkbox = request.POST.get('feature_checkbox')
@@ -38,3 +52,40 @@ def manager_rps(request):
         return HttpResponseRedirect(request.path_info)
 
     return render(request , "manager/rps.html", context)
+
+
+# Update RPS Settings
+
+
+@staff_member_required(login_url='error500')
+def manager_rps_settings(request):
+    if request.method == 'POST':
+        rps_token = request.POST.get('rps_token')
+        rps_energy = request.POST.get('rps_energy')
+        rps_exp = request.POST.get('rps_exp')
+
+        try:
+            rps_token = float(rps_token)
+            rps_energy = float(rps_energy)
+            rps_exp = int(rps_exp)
+        except Exception:
+            messages.warning(request, "Please enter a valid amount.")
+            return redirect("manager_rps")
+        
+
+        
+        Setting.objects.filter( setting_name = "rps_token_reward" ).update(  
+                    setting_value = rps_token,
+                )
+        Setting.objects.filter( setting_name = "rps_energy_cost" ).update(  
+                    setting_value = rps_energy,
+                )
+        Setting.objects.filter( setting_name = "rps_exp_reward" ).update(  
+                    setting_value = rps_exp,
+                )
+        
+        messages.success(request, "Updated Successfully.")
+        return redirect("manager_rps")
+
+    return redirect("manager_rps")
+

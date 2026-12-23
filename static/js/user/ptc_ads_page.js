@@ -1,30 +1,22 @@
 const ptcWait = document.getElementById("ptc-wait");
-const ptcTimer = document.getElementById("ptc-timer");
-const currentTime = document.getElementById("current-time");
 const claimButton = document.getElementById("claim-button");
 const homeButton = document.getElementById("go-dashboard");
 
 homeButton.style.display = "none";
+let ptcWaitInt = parseInt(ptcWait.textContent);
 
-setInterval(() => {
-  const ptcWaitUnix = Math.floor(ptcWait.textContent);
+let progress = setInterval(() => {
+  ptcWaitInt--;
 
-  const now = new Date().getTime();
-  const curTime = Math.floor(now / 1000);
+  const m = Math.floor((ptcWaitInt / 60 ) % 60);
+  const s = Math.floor(ptcWaitInt % 60);
 
-  const diff = ptcWaitUnix - curTime;
-
-  const m = Math.floor((ptcWaitUnix / 60 - curTime / 60) % 60);
-  const s = Math.floor((ptcWaitUnix - curTime) % 60);
-  currentTime.value = curTime;
-
-  if (diff > 0) {
+  if (ptcWaitInt > 0) {
     claimButton.disabled = true;
-    // claimButton.disabled = false ;
     claimButton.innerHTML = m + " : " + s;
-  } else if (diff == 0) {
-    claimButton.innerHTML = "Collect";
   } else {
+    clearInterval(progress);
+    claimButton.innerHTML = "Collect";
     claimButton.disabled = false;
     claimButton.style.cursor = "pointer";
   }

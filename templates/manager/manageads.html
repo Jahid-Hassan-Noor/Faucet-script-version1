@@ -20,7 +20,7 @@
 <div class="manageads">
     <!-- Buttons -->
     <div class="section_headers">
-        <a href="{% url 'manager_manage_ads' %}" class="section_buttons active">
+        <a href="#" class="section_buttons active">
             <div class="manageads_head">
                 PTC Ads
             </div>
@@ -36,6 +36,7 @@
         {% for i in approved_ads %}
         
         <div class="list_element">
+            <h2>AD Type: {{i.ad_type}} </h2>
             <h2>{{i.ptc_title}} </h2>
             <h3>{{i.ptc_link}} </h3>
             <span> {{i.ptc_description}} </span>

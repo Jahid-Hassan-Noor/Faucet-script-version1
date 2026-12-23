@@ -5,7 +5,10 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/security.css">
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+<!-- Fontawsome icons -->
+<link href="/static/vendor/fontawesome/css/all.css" rel="stylesheet">
 
 {% endblock stylesheets %}
 {% block security_active %}active{% endblock security_active %}
@@ -15,12 +18,100 @@
 
 {% include 'includes/beautyToast.html' %}
 
+
+
+<!-- Faucet Settings Form Starts HERE --> 
+
+<form method="post" class="feature_form">
+  {% csrf_token %}
+
+<div class="form__status-check">
+  <span class="checkbox_text">Email Verification</span>
+  <input id="email_verification" type="checkbox" name="email_verification" {% if email_verification == "on" %} checked {% endif %} />
+  <label for="email_verification" class="checkbox_level"> is on </label>
+</div>
+
+
+<button type="submit">Update</button>
+</form>
+
+
+
+<form method="post" action="{% url 'manager_block_browsers' %}" class="browser_container">
+    {% csrf_token %}
+    <h2>Block Browsers</h2>
+    <div class="list">
+      <div class="form-element">
+        <input type="checkbox" name="Brave" id="Brave" {% if brave.is_blocked %} checked {% endif %}>
+        <label for="Brave">
+          <div class="icon">
+            <i class="fa-brands fa-brave"></i>
+          </div>
+          <div class="title">
+            Brave
+          </div>
+        </label>
+      </div>
+      <div class="form-element">
+        <input type="checkbox" name="Google Chrome" id="Google Chrome" {% if chrome.is_blocked %} checked {% endif %}>
+        <label for="Google Chrome">
+          <div class="icon">
+            <i class="fa-brands fa-chrome"></i>
+          </div>
+          <div class="title">
+            Chrome
+          </div>
+        </label>
+      </div>
+      <div class="form-element">
+        <input type="checkbox" name="Firefox" id="Firefox" {% if firefox.is_blocked %} checked {% endif %}>
+        <label for="Firefox">
+          <div class="icon">
+            <i class="fa-brands fa-firefox-browser"></i>
+          </div>
+          <div class="title">
+           Firefox
+          </div>
+        </label>
+      </div>
+      <div class="form-element">
+        <input type="checkbox" name="Safari" id="Safari" {% if safari.is_blocked %} checked {% endif %}>
+        <label for="Safari">
+          <div class="icon">
+            <i class="fa-brands fa-safari"></i>
+          </div>
+          <div class="title">
+            Safari
+          </div>
+        </label>
+      </div>
+      <div class="form-element">
+        <input type="checkbox" name="Microsoft Edge" id="Microsoft Edge" {% if edge.is_blocked %} checked {% endif %}>
+        <label for="Microsoft Edge">
+          <div class="icon">
+            <i class="fa-brands fa-edge"></i>
+          </div>
+          <div class="title">
+            Microsoft Edge
+          </div>
+        </label>
+      </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="submit">Submit</button>
+    </div>
+</form>
+
+
+
+<!-- Search IP Addressess section starts here --> 
+
 <div class="search_card">
     <div class="content">
       <span class="title">Block IP Address</span>
     </div>
 
-    <form method="post" class="claim__faucet" action="{% url 'manager_block_ip' %}">
+    <form method="post" action="{% url 'manager_block_ip' %}" class="claim__faucet">
         {% csrf_token %}
         <div class="input-field">
             <input type="text" id="ip" name="ip" placeholder="Enter IP Address" required>
@@ -56,13 +147,13 @@
     <div class="pagination">
         <div class="pagination_label">Page: {{ ips.number }}/{{ ips.paginator.num_pages }} </div>
         <div class="pagination_container">
-            {% if users.has_previous %}
+            {% if ips.has_previous %}
                 <a href="?page=1">
                     <button class="button">
                         <i class='bx bx-chevrons-left'></i>
                     </button>
                 </a>
-                <a href="?page={{ users.previous_page_number }}">
+                <a href="?page={{ ips.previous_page_number }}">
                     <button class="button">
                         <i class='bx bx-chevron-left'></i>
                     </button>
@@ -92,13 +183,13 @@
                 {% endfor %}
         
                 {% if ips.has_next %}
-                <a href="?page={{ users.next_page_number }}">
+                <a href="?page={{ ips.next_page_number }}">
                     <button class="button">
                         <i class='bx bx-chevron-right'></i>
                     </button>
                 </a>
                 
-                <a href="?page={{ users.paginator.num_pages }}">
+                <a href="?page={{ ips.paginator.num_pages }}">
                     <button class="button">
                         <i class='bx bx-chevrons-right'></i>
                     </button>
@@ -141,7 +232,7 @@
           </div>
           <div class="actions">
               <button type="submit" class="search">Search</button>
-            </div>
+          </div>
       </form>
     </div>
   </div>

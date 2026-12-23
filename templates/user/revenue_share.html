@@ -1,0 +1,92 @@
+{% extends "user/base.html" %}
+
+{% block title %} Revenue Share {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/daily_bonus.css" />
+{% endblock stylesheets %}
+{% block revenue_share_active %}active{% endblock revenue_share_active %}
+{% block page_name %}Revenue Share{% endblock page_name %} 
+
+{% block content %} 
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_revenue_share.is_on %}
+
+
+<!-- Revenue Share timer Container -->
+
+<!-- Revenue Share timer Container -->
+<div class="daily_bonus_timer_container">
+  <div class="daily_bonus_left">
+    <i class='bx bxs-offer daily_bonus_timer_icon'></i>
+  </div>
+  <div id="daily_bonus_timer">
+    <h3 class="timer_from_model" id="timer-from-model">{{ last_daily_bonus_claim }}</h3>
+    <strong>Claim your Revenue Shares</strong>
+    <h3 id="share_tokens">{{ claimable_tokens }}</h3>
+    <h2 id="share_available"> {{ claimable_tokens }} Tokens</h2>
+    <h2 id="share_not_available"> Claimed Already, Come Back Tomorrow.</h2>
+    <h2 id="dont_have_share"> You don't have any Shares, Buy Now.</h2>
+    <form action="{% url 'revenue_share' %}" method="post" id="claim_button" class="claim_button">
+      {% csrf_token %}
+      <button type="submit">Claim Now!</button>
+    </form>
+    <P><i class='bx bx-send'></i>1 Share = {{ share_price }} Tokens.</P>
+    <P id="share_price">{{ share_price }}</P>
+    <P><i class='bx bx-send'></i>You will get {{ share_profit }}% profit per Share.</P>
+    <P><i class='bx bx-send'></i>You will get {{ tokens_per_day }} Tokens per day(for per Share) for {{ total_share_days }} days.</P>
+    <P><i class='bx bx-send'></i>If you forget to collect Tokens anyday it will continue to accumulate here and you can claim all Tokens together.</P>
+  </div>
+</div>
+
+
+
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+  <li>
+    <i class='bx bxs-extension'></i>
+    <span class="text">
+      <h3 id="shares_count">{{ shares_count }}</h3>
+      <p>Your Shares</p>
+    </span>
+  </li>
+</ul>
+
+<div class="ads-codes">{{ feature_revenue_share.top_ads }}</div>
+
+<!-- Form of Converting coupos -->
+<form action="{% url 'buy_shares' %}" method="post" class="convert_form">
+  {% csrf_token %}
+
+<div class="form__status-check">
+  <span class="checkbox_text">Buy Shares</span>
+</div>
+
+<label>
+  <input required type="number" value="1" id="share_amount" class="input amount" name="shares"/>
+  <span>Share</span>
+</label>
+<label>
+  <input required type="number" value="" class="input amount" id="calculated_share_price" name="amount"/>
+  <span>Tokens</span>
+</label>
+
+
+<button type="submit">Buy</button>
+</form>
+
+<div class="ads-codes">{{ feature_revenue_share.bottom_ads }}</div>
+  
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} 
+<script src="/static/js/user/revenue_share.js"></script>
+{% endblock javascripts %}

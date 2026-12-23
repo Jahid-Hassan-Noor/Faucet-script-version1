@@ -1,0 +1,63 @@
+{% extends "user/base.html" %}
+
+{% block title %}Offerwall{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/offerwall_iframe_page.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block offerwall_active %}active{% endblock offerwall_active %}
+{% block page_name %}Offerwall{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Check the status of the page -->
+{% if feature_offerwall.is_on %}
+  <div class="ads-codes">{{ feature_offerwall.top_ads }}</div>
+
+    <!-- Check offerwall -->
+    {% if offerwall_name == "timewall" %}
+
+      <div class="offerwall-container">
+
+        <div class="inner_container">
+          <div class="offerwall_header">{{ offerwall.offerwall_name }}</div>
+          <a href='{% url "dashboard" %}' class="dashboard_btn">Go Dashboard</a>
+        </div>
+      <div class="iframe">
+          <iframe src="{{ offerwall.offerwall_iframe_link }}/login?oid={{ offerwall.offerwall_public_key }}&uid={{ username }}" frameborder="0" class="iframe_display"></iframe>
+      </div>
+
+    {% else %}
+
+      <div class="offerwall-container">
+
+        <div class="inner_container">
+          <div class="offerwall_header">{{ offerwall.offerwall_name }}</div>
+          <a href='{% url "dashboard" %}' class="dashboard_btn">Go Dashboard</a>
+        </div>
+      <div class="iframe">
+          <iframe src="{{ offerwall.offerwall_iframe_link }}/?userid={{ username }}&key={{ offerwall.offerwall_public_key }}" frameborder="0" class="iframe_display"></iframe>
+      </div>
+
+    {% endif %}
+  </div>
+  
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

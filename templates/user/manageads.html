@@ -8,14 +8,28 @@
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
-{% block manageads_active %}active{% endblock manageads_active %}
+{% block createads_active %}active{% endblock createads_active %}
 {% block page_name %}Manage Ads{% endblock page_name %}
-
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
 <!-- Check the status of the page -->
 {% if manageads_status %}
+
+<!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'createads' %}" class="section_buttons">
+      <div class="withdrawals_head">
+        Create Ads
+      </div>
+  </a>
+  <a href="{% url 'manageads' %}" class="section_buttons active">
+      <div class="withdrawals_head">
+        Manage Ads
+      </div>
+  </a>
+</div>
+  
 
 <!-- manageads Approved Ads Container -->
 <h1 class="manageads_header">All Approved Ads</h1>
@@ -78,11 +92,8 @@
     {% endif %}
 </div>
 
-
-
-
 {% else %}
-{% include 'includes/under_maintenance.html' %}
+{% include 'includes/under_construction.html' %}
 {% endif %}
 
 

@@ -1,0 +1,160 @@
+{% extends "user/base.html" %}
+
+{% block title %} Lottery {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/lottery.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+{% endblock stylesheets %}
+{% block lottery_active %}active{% endblock lottery_active %}
+{% block page_name %}Lottery{% endblock page_name %} 
+
+{% block content %} 
+
+{% include 'includes/beautyToast.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_lottery.is_on %}
+
+
+<!-- Buttons -->
+<div class="section_headers">
+  <a href="#" class="section_buttons active">
+      <div>
+          Lottery
+      </div>
+  </a>
+  <a href="{% url 'lottery_tickets' %}" class="section_buttons">
+      <div>
+          Lottery Tickets
+      </div>
+  </a>
+</div>
+
+
+
+{% if lottery_status == "running" %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+  <li>
+    <i class='bx bxs-gift'></i>
+    <span class="text">
+      <h3 class="timer_from_model" id="timer-from-model">{{ lottery_set_draw_time }}</h3>
+      <h3>{{ lottery_winner1_reward }}</h3>
+      <p>1st Prize</p>
+    </span>
+  </li>
+
+  {% if lottery_winners > 1 %}
+  <li>
+    <i class='bx bxs-gift'></i>
+    <span class="text">
+      <h3>{{ lottery_winner2_reward }}</h3>
+      <p>2nd Prize</p>
+    </span>
+  </li>
+  {% endif %}
+
+  {% if lottery_winners > 2 %}
+  <li>
+    <i class='bx bxs-gift'></i>
+    <span class="text">
+      <h3>{{ lottery_winner3_reward }}</h3>
+      <p>3rd Prize</p>
+    </span>
+  </li>
+  {% endif %}
+
+</ul>
+
+<div class="ads-codes">{{ feature_lottery.top_ads }}</div>
+
+
+<!-- Lottery timer Container -->
+
+<div class="lottery_timer_container">
+  <div class="lottery_left">
+    <i class='bx bxs-stopwatch lottery_timer_icon'></i>
+  </div>
+  <div id="lottery_timer">
+    <strong>Time left to Lottery Draw</strong>
+    <div class="lottery_counter">
+      <div class="lottery_box">
+        <span id="days"></span>
+        <p>Days</p>
+      </div>
+      <div class="lottery_box">
+        <span id="hours"></span>
+        <p>Hours</p>
+      </div>
+      <div class="lottery_box">
+        <span id="minutes"></span>
+        <p>Minutes</p>
+      </div>
+      <div class="lottery_box">
+        <span id="seconds"></span>
+        <p>Seconds</p>
+      </div>
+    </div>
+  <P id="waiting_to_draw">Waiting for the Admin to draw the lottery...</P>
+  </div>
+</div>
+
+<div class="ads-codes">{{ feature_lottery.bottom_ads }}</div>
+{% else %}
+<div class="ads-codes">{{ feature_lottery.bottom_ads }}</div>
+
+<div class="disclaimer">
+  No Lottery program running right now. But greater rewards coming soon...
+</div>
+{% endif %}
+  
+  <!--  Recent Lottery Winners -->
+
+<div class="pp__table container">   
+  <div class="table__header">
+    <h1>Recent Lottery Winners</h1>
+  </div>
+  <div class="table__body">
+    <table>
+      <thead>
+        <tr>
+          <th> Sr. No. </th>
+          <th> UserID </th>
+          <th> Lucky Number </th>
+          <th> Reward </th>
+          <th> Position </th>
+        </tr>
+      </thead>
+      {% if recent_winners %}
+      <tbody>
+        
+        {% for p in recent_winners %}
+        
+        <tr>
+          <td> {{forloop.counter}} </td>
+          <td> {{p.winner_username}} </td>
+          <td> {{p.winning_number}} </td>
+          <td> <strong> {{p.winner_reward}} Tokens</strong></td>                        
+          <td> <strong> {{p.position}} </strong></td>                        
+        </tr>
+        
+        {% endfor %}
+        
+      </tbody>
+      {% endif %}
+    </table>
+  </div>
+</div> 
+  
+  
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} 
+<script src="/static/js/user/lottery.js"></script>
+{% endblock javascripts %}

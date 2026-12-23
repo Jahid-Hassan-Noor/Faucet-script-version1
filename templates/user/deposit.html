@@ -4,12 +4,12 @@
 
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
-<link rel="stylesheet" href="/static/css/user/deposit.css">
+<link href="/static/css/user/convert.css" rel="stylesheet" >
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
-
 {% endblock stylesheets %}
 
-{% block page_name %}Deposit or Transfer{% endblock page_name %}
+{% block deposit_active %}active{% endblock deposit_active %}
+{% block page_name %}Deposit{% endblock page_name %}
 
 {% block content %}
 
@@ -34,34 +34,45 @@
     </li>
 </ul>
 
-<!-- Transfer Balance Card --> 
-<div class="transfer_card_container">
 
-    <div class="ads-codes">{{ deposit_left }}</div>
+<p class="auto_faucet_disclaimer">
+    1 USD = {{ dollar_to_tokens }} Tokens. <br>
+    Minimum deposit amount {{ minimum_deposit }} USD. <br>
+    Currently the only deposit option is FaucetPay. <br>
+</p>
 
-    <div class="transfer_card">
-        <div class="icon"><i class='bx bx-transfer-alt'></i></div>
-        <div class="content">
-            <span class="title">Transfer Balance</span>
-            <p class="message">Once you transfer the balance to advertiser balance, you won't be able to retrieve it. The process is irreversible.</p>
-        </div>
+<!-- Form of Deposit -->
+<form method="post" class="convert_token_form" action='https://faucetpay.io/merchant/webscr'>
+    {% csrf_token %}
 
-        <form method="post" class="claim__faucet">
-            {% csrf_token %}
-            <div class="input-field">
-                <input type="text" id="transfer-token-amount" name="transfer-token-amount" placeholder="Enter token amount" required>
-                <i class='bx bxs-dollar-circle' ></i>
-            </div>
-            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
-            <div class="actions">
-                <button type="submit" class="transfer">Transfer</button>
-            </div>
-        </form>
-    </div>
+  <div class="form__status-check">
+    <span class="checkbox_text">Deposit to get Advertiser Balance</span>
+  </div>
 
-    <div class="ads-codes">{{ deposit_right }}</div>
+  <label>
+    <input required type="number" class="input amount" name="amount1" value="1"/>
+    <span>USD</span>
+  </label>
 
-</div>
+  <input type="text" class="hide__input-display" name="merchant_username" value="{{ faucetpay_merchant_username }}">
+  <input type="text" class="hide__input-display" name="item_description" value="Deposit to {{ username }}">
+  <input type="text" class="hide__input-display" name="currency1" value="USD">
+  <input type="text" class="hide__input-display" name="custom" value="{{ user_uid }}">
+  <input type="text" class="hide__input-display" name="callback_url" value="{{ current_site }}/user/deposit_callback">
+  <input type="text" class="hide__input-display" name="success_url" value="{{ current_site }}/user/deposit_successfull">
+  <input type="text" class="hide__input-display" name="cancel_url" value="{{ current_site }}/user/deposit_failed">
+
+  {% comment %} <div class="select_convert_token_option">
+    <select name="currency">
+        <option value="" hidden>Select Currency</option>
+
+        <option value="faucetpay">FaucetPay</option>
+    </select>
+  </div> {% endcomment %}
+
+  <button type="submit">Deposit</button>
+
+</form>
 
 {% endblock content %}
 

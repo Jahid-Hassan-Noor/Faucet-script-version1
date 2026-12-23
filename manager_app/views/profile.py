@@ -27,8 +27,6 @@ def manager_profile(request):
         exp_required_for_next_level = 0
         level_message = "You have reached the maximum level."
 
-    # print(total_exp_required)
-
     progress_percent = int((exp/total_exp_required) * 100)
     progress_percent = min(progress_percent, 100)
 

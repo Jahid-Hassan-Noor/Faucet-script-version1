@@ -8,6 +8,9 @@ import requests
 import json
 import hashlib
 import time
+from core.emails import send_account_activation_email
+from django.contrib.sites.models import Site
+
 
 
 @login_required(login_url='login')
@@ -18,6 +21,7 @@ def settings(request):
     user_username = profile.user
     faucetpay_email = profile.faucetpay_email
     cwallet_id = profile.cwallet_id
+    is_email_verified = profile.is_email_verified
 
     
         # Getting Ad-Codes
@@ -34,11 +38,13 @@ def settings(request):
         # Sending user data by context  
     context = { 
                 'faucetpay_email' :faucetpay_email,
-                'cwallet_id' :cwallet_id,
+                'cwallet_id' : cwallet_id,
                 'settings_left' : settings_left,
                 'settings_right' : settings_right,
                 'settings_before_pass_reset' : settings_before_pass_reset,
+                'is_email_verified' : is_email_verified,
                }
+
 
     if request.method == 'POST':
         first_name = request.POST.get('fname')
@@ -139,4 +145,19 @@ def update_cwallet_id(request):
         else:
             messages.warning(request, f"{result_message}")
             return redirect("settings")
+    return redirect("settings")
+
+
+@login_required(login_url='login')
+def verify_email(request):
+    profile = Profile.objects.get(user = request.user)
+    user = User.objects.get(username = profile)
+    email = user.email
+    email_token = profile.email_token
+    current_site = Site.objects.get_current()
+    try:
+        send_account_activation_email(email, email_token, current_site)
+    except Exception as e:
+        print(e)
+    messages.success(request, f"Email verification link sent to {email}. Check your inbox.")
     return redirect("settings")

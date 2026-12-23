@@ -3,7 +3,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib import messages
 from user_app.models import Ptc_ad
 from django.core.paginator import Paginator
-
+from home.models import Profile
 
 @staff_member_required(login_url='error500')
 def manager_manage_ads(request):
@@ -45,6 +45,24 @@ def manager_approve_ptc_ads(request , uid):
 def manager_delete_ptc_ads(request, uid):
 
     ptc_ad = Ptc_ad.objects.get(pk = uid)
+    ptc_ad.delete()
+    messages.success(request, "Deleted Successfully.")
+    return redirect("manager_manage_ads")
+
+
+@staff_member_required(login_url='error500')
+def manager_delete_pending_ptc_ads(request, uid):
+
+    ptc_ad = Ptc_ad.objects.get(pk = uid)
+    user_uid = ptc_ad.user_uid
+    profile = Profile.objects.get(uid = user_uid)
+    advertiser_balance = profile.advertiser_balance
+    total_cost = ptc_ad.total_cost
+    update_advertiser_balance = advertiser_balance + total_cost
+                # Updating User Account
+    Profile.objects.filter( uid = user_uid ).update(  
+        advertiser_balance = update_advertiser_balance,
+    )
     ptc_ad.delete()
     messages.success(request, "Deleted Successfully.")
     return redirect("manager_pending_ads")

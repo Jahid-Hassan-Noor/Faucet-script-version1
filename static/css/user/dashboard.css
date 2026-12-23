@@ -51,16 +51,29 @@
   border-radius: 5px;
 }
 
-.referral_rewards__amount p:after {
-  content: " Coins";
-  margin-left: 5px;
-  font-size: 15px;
-  font-weight: 300;
+.ref_tokens {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.ref_tokens p {
+  margin: 10px 10px;
+  color: #000;
+  background: #fdbd4a;
+  padding: 0.4rem .5rem;
+  display: flex;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: 5px;
 }
 
 
-.referral_rewards_container .hide__input-display {
-  display: none;
+.ref_tokens p:after {
+  content: " Tokens";
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 300;
 }
 
 .referral_rewards_container .claim__div {
@@ -221,6 +234,50 @@
   font-weight: bolder;
 }
 
+/* the Delete Button */
+.delete-btn {
+  transform: translateY(0px);
+  transition: 0.3s linear;
+  background: #fc2e00;
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  color: var(--light);
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.delete-btn:hover {
+  transform: translateY(-4px);
+}
+
+.delete-btn .icon {
+  font-family: "Farsan", cursive;
+  transition: transform 0.3s;
+  display: inline-block;
+  padding: 10px 0 10px 10px ;
+  font-size: 1.2em;
+  margin: 0;
+}
+
+.delete-btn span {
+  font-family: "Farsan", cursive;
+  transition: transform 0.3s;
+  display: inline-block;
+  padding: 10px 10px 10px 5px;
+  font-size: 1.2em;
+  margin: 0;
+}
+
+/* copy referral */
+.delete-btn .delete-pending-offerwall {
+  z-index: 3;
+  font-weight: bolder;
+}
+
 .referral-img {
   transition: all 0.3s ease-out;
   display: inline-block;
@@ -236,9 +293,6 @@
 
 .referral-img:hover img {
   transition: all 0.3s ease-out;
-}
-
-.referral-img:hover img {
   transform: scale(1.2, 1.2);
 }
 

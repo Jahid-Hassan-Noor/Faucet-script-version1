@@ -72,12 +72,12 @@
     new Chart(ctx, {
       type: 'bar',
       data: {
-        labels: ['Manual-Faucet', 'Auto-Faucet', 'Short-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        labels: ['Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
         datasets: [{
           label: 'Total claims',
-          data: [{{ manual_faucet_claims }}, {{ auto_faucet_claims }}, {{ short_faucet_claims }}, {{ shortlinks_claims }}, {{ ptc_claims }}, {{ rps_claims }}, {{ offerwall_claims }}],
+          data: [{{ faucet_claims }}, {{ shortlinks_claims }}, {{ ptc_claims }}, {{ rps_claims }}, {{ offerwall_claims }}],
           borderWidth: 1,
-          backgroundColor: ['#6A6AF9', '#67FF00', '#FD3434', '#9B59B6', '#18E5F1', '#1165E2'],
+          backgroundColor: ['#6A6AF9', '#67FF00', '#FD3434', '#9B59B6', '#18E5F1'],
           borderRadius: 10,
         }],
       },

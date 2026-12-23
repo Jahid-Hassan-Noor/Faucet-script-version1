@@ -14,8 +14,127 @@
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
-{% include 'includes/under_construction.html' %}
 
+
+<!-- Check the status of the page -->
+{% if feature_offerwall.is_on %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-star'></i>
+        <span class="text">
+            <h3>{{ request.user.profile.offerwall_points }}</h3>
+            <p>Offerwall Points</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ feature_offerwall.top_ads }}</div>
+
+<!-- Form of Converting offerwall poins to tokens -->
+<div class="convert_card_container">
+
+  <div class="ads-codes">{{ feature_offerwall.left_ads }}</div>
+
+  <div class="convert_card">
+      <div class="icon"><i class='bx bx-transfer-alt'></i></div>
+      <div class="content">
+          <span class="title">Convert Offerwall Points</span>
+          <p class="message">1 Offerwall Points = {{ offerwall_points_to_tokens }} Tokens</p>
+      </div>
+
+      <form method="post" action="{% url 'offerwall_points_to_tokens' %}">
+          {% csrf_token %}
+          <div class="input-field">
+              <input type="number" id="offerwall_points_amount" name="offerwall_points_amount" placeholder="Enter amount" required>
+              <i class='bx bxs-star'></i>
+          </div>
+          <div class="actions">
+              <button type="submit" class="convert">Convert</button>
+          </div>
+      </form>
+  </div>
+
+  <div class="ads-codes">{{ feature_offerwall.right_ads }}</div>
+
+</div>
+{% if cpx.is_on %}
+
+<div class="cpx_container">
+  <script>
+      const script1 = {
+          div_id: "onerow",
+          theme_style: 7,
+          order_by: 1,
+          display_mode: 3 ,
+        limit_surveys:8
+      };
+       
+       
+      const config = {
+          general_config: {
+            app_id: {{ cpx_app_id }}, // replace your app_id
+            ext_user_id: "{{ username }}", // string
+            email: "{{ email }}", // string
+            username: "{{ email }}", // string
+            secure_hash: "{{ cpx_secure_hash }}",
+          },
+          style_config: {
+              text_color: "#2b2b2b", // string // hex, rgba, colorcode
+               survey_box: {
+                  topbar_background_color: "#1DA05E", // string // hex, rgba, colorcode
+                  box_background_color: "white", // string // hex, rgba, colorcode
+                  rounded_borders: true, // boolean true || false
+                  stars_filled: "#ffaf20", // string // hex, rgba, colorcode
+                  stars_empty: "rgb(221 221 221)", // string, rgb, colorcode
+                  accent_color_small_box: "#1DA05E", // string, rgb, colorcode defines the accent color for the row box layout
+                  place_stars_bottom_small_box: true // default: false (stars are top)
+              },  
+          },
+          script_config: [script1], // Object Array
+          debug: false, // boolean
+           useIFrame: true, //boolean    
+           iFramePosition: 3 // 1 right (default), 2 left // 3 = center 
+      };
+
+      window.config = config;
+  </script>
+  <div id="onerow"></div>
+  <script type="text/javascript" src="https://cdn.cpx-research.com/assets/js/script_tag_v2.0.js"></script>
+</div>
+
+{% endif %}
+
+<div class="offerwall-container">
+
+    <ul class="cards">
+
+    {% if available_offerwalls %}
+    {% for of in available_offerwalls %}
+        <li>
+          <a href="{% url 'offerwall_iframe_page' of.offerwall_name %}" class="card">
+            <img src="/static/img/offerwall/{{ of.offerwall_image_with_extension }}" class="card__image" alt="" />
+            <div class="card__overlay">
+              <div class="card__header">
+                <svg class="card__arc" xmlns="http://www.w3.org/2000/svg"><path /></svg>                     
+                <img class="card__thumb" src="/static/img/robogirl.jpg" alt="" />
+                <div class="card__header-text">
+                  <h3 class="card__title"> {{ of.offerwall_name }} </h3>
+                </div>
+              </div>
+              <p class="card__description">{{ of.offerwall_description }}</p>
+            </div>
+          </a>      
+        </li>
+        
+        {% endfor %}
+        {% endif %}
+      </ul>
+
+</div>
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
 
 
 {% endblock content %}

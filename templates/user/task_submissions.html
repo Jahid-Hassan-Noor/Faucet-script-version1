@@ -1,0 +1,131 @@
+{% extends "user/base.html" %}
+
+{% block title %}Task Submissions{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/security.css">
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+<!-- Fontawsome icons -->
+<link href="/static/vendor/fontawesome/css/all.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block createtasks_active %}active{% endblock createtasks_active %}
+{% block page_name %}Task Submissions{% endblock page_name %}
+
+{% block content %}
+{% include 'includes/beautyToast.html' %}
+<!-- Check the status of the page -->
+{% if mt_status %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bx-task'></i>
+        <span class="text">
+            <h3>{{ total_submissions }}</h3>
+            <p>Total Submissions</p>
+        </span>
+    </li>
+</ul>
+
+<!-- Submissions list -->
+<div class="ip_address_list">
+    <div class="ip_address_list_head">
+        <h3>Submissions</h3>
+    </div>
+    {% if submissions %}
+    {% for ip in submissions %}
+    
+    <div class="list_element">
+        <span> {{forloop.counter}}. {{ip.username}} </span>
+        <span class="block_reason"> {{ip.text_proof}} </span>
+        <form method="post" action="{% url 'submission_details' ip.uid %}">
+            {% csrf_token %}
+            <button type="submit" class="ip_list_element__btn">check</button>
+        </form>
+    </div>
+    {% endfor %}
+    {% endif %}
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination_label">Page: {{ submissions.number }}/{{ submissions.paginator.num_pages }} </div>
+        <div class="pagination_container">
+            {% if submissions.has_previous %}
+                <a href="?page=1">
+                    <button class="button">
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+                <a href="?page={{ submissions.previous_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                {% else %}
+                
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+        
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                
+                {% endif %}
+        
+                {% for num_page in submissions.paginator.page_range %}
+                    {% if submissions.number == num_page %}
+                        <div class="links">
+                            <a href="#" class="link active"> {{ num_page }} </a>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+        
+                {% if submissions.has_next %}
+                <a href="?page={{ submissions.next_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-right'></i>
+                    </button>
+                </a>
+                
+                <a href="?page={{ submissions.paginator.num_pages }}">
+                    <button class="button">
+                        <i class='bx bx-chevrons-right'></i>
+                    </button>
+                </a>
+        
+                {% else %}
+                
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevron-right'></i>
+                </button>
+                </a>
+        
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevrons-right'></i>
+                </button>
+                </a>
+    
+            {% endif %}
+    
+        </div>
+    </div>
+</div>
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

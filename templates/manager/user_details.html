@@ -5,9 +5,12 @@
 <!-- Specific CSS goes HERE -->
 {% block stylesheets %}
 <link rel="stylesheet" href="/static/css/manager/user_details.css">
+<link rel="stylesheet" href="/static/css/manager/users.css"/>
+<link rel="stylesheet" href="/static/css/manager/table2.css" />
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
+{% block users_active %}active{% endblock users_active %}
 {% block page_name %}User Details{% endblock page_name %}
 
 {% block content %}
@@ -126,20 +129,51 @@
       </span>
     </li>
     <li>
-      <i class="bx bxs-group"></i>
-      <span class="text">
-        <h3>{{ total_referrals }}</h3>
-        <p>Total Referrals</p>
-      </span>
-    </li>
-    <li>
       <i class='bx bxs-megaphone'></i>
       <span class="text">
         <h3>{{ advertiser_balance }}</h3>
         <p>Advertiser Balance</p>
       </span>
     </li>
+    <li>
+      <i class='bx bxs-dollar-circle'></i>
+      <span class="text">
+        <h3>{{ total_deposit }} $</h3>
+        <p>Total Deposited</p>
+      </span>
+    </li>
 </ul>
+
+<!-- User Withdrawals --> 
+<div class="pp__table container" data-aos="zoom-in">   
+  <div class="table__header">
+    <h1>User Withdrawals</h1>
+  </div>
+  {% if withdrawals %}
+  <div class="table__body">
+    <table>
+      <thead>
+        <tr>
+          <th> Sr. No. </th>
+          <th> Amount </th>
+          <th> Currency </th>
+          <th> Time </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for w in withdrawals %}
+          <tr>
+            <td> {{ forloop.counter }} </td>
+            <td> <strong> {{ w.amount }} </strong></td>                    
+            <td> <strong> {{ w.currency }} </strong></td>                    
+            <td> {{ w.withdraw_time }} </td>
+          </tr>
+          {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div> 
 
 <!-- Deposit Balance Card --> 
 
@@ -171,38 +205,136 @@
 
 <!--  Referred Accounts -->
 
-<div class="pp__table container">   
-    <div class="table__header">
-      <h1>User Referrals</h1>
-    </div>
-    <div class="table__body">
+<!-- Buttons -->
+<div class="section_headers">
+    <a href="{% url 'manager_delete_all_referrals' user.uid %}" class="section_buttons active">
+        <div>
+            Delete All
+        </div>
+    </a>
+    <a href="{% url 'manager_ban_all_referrals' user.uid %}" class="section_buttons">
+        <div>
+            Ban All
+        </div>
+    </a>
+  </div>
+      
+    <!-- All Users Table --> 
+  <div class="table-data">
+    <div class="users">
+      <div class="head">
+          <h3>All Referrals</h3>
+      </div>
       <table>
-          <thead>
-              <tr>
-                  <th> Sr. No. </th>
-                  <th> UserID </th>
-                  <th> Level </th>
-              </tr>
-          </thead>
-          {% if user_referrals %}
-          <tbody>
+        <thead>
+            <tr>
+                <th> Sr. No. </th>
+                <th>User</th>
+                <th>Balance</th>
+                <th>Level</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        {% if referrals %}
+        <tbody>
+          {% for u in referrals %}
+          <tr>
+            <td> {{forloop.counter}} </td>
+            <td>
+              <a href="{% url 'manager_user_details' u.user.username %}" class="user_link"> <p> {{ u.user.username }} </p> </a>
+            </td>
+            <td> {{ u.balance }} </td>
+            <td> {{ u.level }} </td>
+            {% if u.is_account_banned %}
   
-            {% for p in user_referrals %}
+            <td><span class="status banned">Banned</span></td>
   
-              <tr>
-                  <td> {{forloop.counter}} </td>
-                  <td> {{p.user}} </td>
-                  <td> <strong> {{p.level}} </strong></td>                        
-              </tr>
-              
-              {% endfor %}
-              
-          </tbody>
-          {% endif %}
+            {% else %}
+            
+            <td><span class="status not_banned">Okay</span></td>
+  
+            {% endif %}
+          </tr>
+          {% endfor %}
+        
+        </tbody>
+        {% endif %}
       </table>
-    </div> 
-</div> 
-
+  
+      <!-- Pagination -->
+      <div class="pagination">
+        <div class="pagination_label">Page: {{ referrals.number }}/{{ referrals.paginator.num_pages }} </div>
+        <div class="pagination_container">
+        {% if referrals.has_previous %}
+          <a href="?page=1">
+            <button class="button">
+              <i class='bx bx-chevrons-left'></i>
+            </button>
+          </a>
+          <a href="?page={{ referrals.previous_page_number }}">
+            <button class="button">
+              <i class='bx bx-chevron-left'></i>
+            </button>
+          </a>
+          {% else %}
+          
+          <a href="#">
+            <button class="button" disabled>
+              <i class='bx bx-chevrons-left'></i>
+            </button>
+          </a>
+  
+          <a href="#">
+            <button class="button" disabled>
+              <i class='bx bx-chevron-left'></i>
+            </button>
+          </a>
+          
+          {% endif %}
+  
+          {% for num_page in referrals.paginator.page_range %}
+          {% if referrals.number == num_page %}
+          <div class="links">
+            <a href="#" class="link active"> {{ num_page }} </a>
+          </div>
+          {% endif %}
+          {% endfor %}
+  
+          {% if referrals.has_next %}
+          <a href="?page={{ referrals.next_page_number }}">
+            <button class="button">
+              <i class='bx bx-chevron-right'></i>
+            </button>
+          </a>
+          
+          <a href="?page={{ referrals.paginator.num_pages }}">
+            <button class="button">
+              <i class='bx bx-chevrons-right'></i>
+            </button>
+          </a>
+  
+          {% else %}
+          
+          <a href="#">
+            <button class="button" disabled>
+              <i class='bx bx-chevron-right'></i>
+            </button>
+          </a>
+  
+          <a href="#">
+            <button class="button" disabled>
+              <i class='bx bx-chevrons-right'></i>
+            </button>
+          </a>
+  
+          {% endif %}
+  
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
 {% endblock content %}
 
 
@@ -292,12 +424,12 @@ $(document).on('submit','#deposit-balance',function(e){
     new Chart(ctx, {
         type: 'bar',
         data: {
-        labels: ['Manual-Faucet', 'Auto-Faucet', 'Short-Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
+        labels: ['Faucet', 'Shortlinks', 'PTC', 'RPS', 'Offerwall'],
         datasets: [{
             label: 'Total claims',
-            data: [{{ manual_faucet_claims }}, {{ auto_faucet_claims }}, {{ short_faucet_claims }}, {{ shortlinks_claims }}, {{ ptc_claims }}, {{ rps_claims }}, {{ offerwall_claims }}],
+            data: [{{ faucet_claims }}, {{ shortlinks_claims }}, {{ ptc_claims }}, {{ rps_claims }}, {{ offerwall_claims }}],
             borderWidth: 1,
-            backgroundColor: ['#6A6AF9', '#67FF00', '#FF5733', '#FD3434', '#9B59B6', '#18E5F1', '#1165E2'],
+            backgroundColor: ['#6A6AF9', '#67FF00', '#FF5733', '#FD3434', '#9B59B6'],
             borderRadius: 10,
         }],
     },

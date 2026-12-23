@@ -4,3 +4,4 @@ from notifications.models import *
 # Register your models here.
 
 admin.site.register(Notification),
+admin.site.register(Error_notification),

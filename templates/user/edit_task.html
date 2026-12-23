@@ -1,0 +1,58 @@
+{% extends "user/base.html" %}
+
+{% block title %}Edit Task{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/createads.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block createtasks_active %}active{% endblock createtasks_active %}
+{% block page_name %}Edit Task{% endblock page_name %}
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+<!-- Check the status of the page -->
+{% if mt_status %}
+
+<!-- Form of Editing Tasks -->
+<form method="post" class="createads_form" action="{% url 'edit_task' mt.uid %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Edit Task</span>
+  </div>
+  <label>
+    <input required type="text" class="input ptc_title" name="title" value="{{ mt.mt_title }}"/>
+    <span>Task Title</span>
+  </label>
+
+  <label>
+    <textarea required rows="3"  type="text"  placeholder="Write your PTC ads's Description here."  class="input01" name="description">{{ mt.mt_description }}</textarea>
+  </label>
+
+  <div class="input_fields">
+    <label>
+      <input required type="number" value="{{ mt.repeat_in }}" class="input" name="repeat_in"/>
+      <span>Repeat Every x Days(Put 0 for one time tasks).</span>
+    </label>
+  </div>
+  <div class="form__status-check">
+    <span class="checkbox_text">Image Proof</span>
+    <input type="checkbox" name="image_proof" {% if mt.image_proof %} checked {% endif %}/>
+  </div>
+    <button type="submit">Change</button>
+</form>
+
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

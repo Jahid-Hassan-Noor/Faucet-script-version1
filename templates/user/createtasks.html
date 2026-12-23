@@ -1,0 +1,122 @@
+{% extends "user/base.html" %}
+
+{% block title %}Create Tasks{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/createads.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block createtasks_active %}active{% endblock createtasks_active %}
+{% block page_name %}Create Tasks{% endblock page_name %}
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+<!-- Check the status of the page -->
+{% if mt_status %}
+
+  <!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'create_tasks' %}" class="section_buttons active">
+      <div class="withdrawals_head">
+        Create Tasks
+      </div>
+  </a>
+  <a href="{% url 'manage_tasks' %}" class="section_buttons">
+      <div class="withdrawals_head">
+        Manage Tasks
+      </div>
+  </a>
+</div>
+
+
+<!-- Createads Option Container -->
+<h1 class="createads_header">Create Task Options</h1>
+<div class="createads_options_body">
+    {% if mt_options %}
+    {% for p in mt_options %}
+    <div class="createads_option_container">
+        
+      <div class="createads_option">
+          <span class="createads_option_header"> {{ p.option_name }} </span>
+          <div class="createads_option_data">
+    
+            <p class="token_cost"> {{ p.token_cost }} </p>
+            <p class="extra_token_cost"> {{ p.extra_tokens_per_step }} </p>
+            <p class="minimum_views"> {{ p.minimum_views }} </p>
+    
+          </div>
+      </div>
+      
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+<div class="ads-codes">{{ create_ads_before_create_new }}</div>
+
+<!-- Form of Creating New PTC Tasks -->
+<form method="post" class="createads_form" action="{% url 'create_tasks' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Create New Micro Task</span>
+  </div>
+  <label>
+    <input required type="text" class="input ptc_title" name="title"/>
+    <span>Task Title</span>
+  </label>
+
+  <label>
+    <textarea required rows="3"  type="text"  placeholder="Write your PTC ads's Description here."  class="input01" name="description"></textarea>
+  </label>
+
+  <label>
+    <textarea required rows="2"  type="text"  placeholder="Paste here the url. For example https://claimcrypto.cc"  class="input01" name="link"></textarea>
+  </label>
+
+  <div class="input_fields">
+    <div class="select_createads_option">
+      <select name="option_name">
+      <option value="" hidden>Select Task Option</option>
+
+        {% if mt_options %}
+        {% for p in mt_options %}
+        <option value="{{ p.option_name }}">{{ p.option_name }}</option>
+        {% endfor %}
+        {% endif %}
+
+      </select>
+    </div>
+    <label>
+      <input required type="number" value="1" class="input" name="total_views"/>
+      <span>Total views</span>
+    </label>
+    <label>
+      <input required type="number" value="1" class="input" name="steps"/>
+      <span>Steps</span>
+    </label>
+    <label>
+      <input required type="number" value="0" class="input" name="repeat_in"/>
+      <span>Repeat Every x Days(Put 0 for one time tasks).</span>
+    </label>
+  </div>
+  <div class="form__status-check">
+    <span class="checkbox_text">Image Proof</span>
+    <input type="checkbox" name="image_proof"/>
+  </div>
+    <button type="submit">Create</button>
+</form>
+
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}

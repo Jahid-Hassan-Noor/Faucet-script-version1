@@ -1,0 +1,75 @@
+{% extends "manager/base.html" %} 
+{% block title %}Offerwall{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link rel="stylesheet" href="/static/css/manager/offerwall.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
+
+{% endblock stylesheets %} 
+{% block offerwall_active %}active{% endblock offerwall_active %}
+{% block page_name %}Offerwall{% endblock page_name %} 
+{% block content %} 
+{% include 'includes/beautyToast.html' %}
+
+
+<div class="settings_head_container">
+  <!-- Buttons -->
+  <div class="section_headers">
+    <a href="{% url 'manager_offerwall' %}" class="section_buttons">
+        <div class="withdrawals_head">
+            Offerwall Details
+        </div>
+    </a>
+    <a href="#" class="section_buttons active">
+        <div class="withdrawals_head">
+            Manage Offerwalls
+        </div>
+    </a>
+</div>
+</div>
+
+<!-- Currencies Option Container -->
+<div class="offerwall_body">
+  {% if offerwalls %}
+  {% for p in offerwalls %}
+  <form method="post" class="feature_form"  action="{% url 'manager_manage_offerwalls' %}">
+      {% csrf_token %}
+      <div class="form__status-check">
+          <span class="checkbox_text">Offerwall Status</span>
+          <input id="okayToEmail" type="checkbox" name="offerwall_status" {% if p.is_on %} checked {% endif %} />
+          <label for="okayToEmail" class="checkbox_level"> is Active </label>
+      </div>
+      <div class="form_textarea">
+          <label>Offerwall Name</label>
+          <input required type="text" class="input01" name="offerwall_name" value="{{ p.offerwall_name }}" readonly/>
+      </div>
+      <div class="form_textarea">
+          <label>Offerwall Image with Extension</label>
+          <input required type="text" class="input01" name="offerwall_image_with_extension" value="{{ p.offerwall_image_with_extension }}" readonly/>
+      </div>
+      <div class="form_textarea">
+          <label>Offerwall Description</label>
+          <input required type="text" class="input01" name="offerwall_description" value="{{ p.offerwall_description }}"/>
+      </div>
+      <div class="form_textarea">
+          <label>Offerwall Secret Key(if has)</label>
+          <input required type="text" class="input01" name="offerwall_secret_key" value="{{ p.offerwall_secret_key }}"/>
+      </div>
+      <div class="form_textarea">
+          <label>Offerwall Public Key(or API Key)</label>
+          <input required type="text" class="input01" name="offerwall_public_key" value="{{ p.offerwall_public_key }}"/>
+      </div>
+      <button type="submit">Update</button>
+  </form>
+      
+  {% endfor %}
+  {% endif %}
+</div>
+
+
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

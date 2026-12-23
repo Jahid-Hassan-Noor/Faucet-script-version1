@@ -1,0 +1,135 @@
+{% extends "manager/base.html" %} 
+{% block title %}Micro Tasks{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link rel="stylesheet" href="/static/css/manager/ptc.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
+
+{% endblock stylesheets %} 
+{% block mt_active %}active{% endblock mt_active %}
+{% block page_name %}Micro Tasks{% endblock page_name %} 
+{% block content %} 
+
+{% include 'includes/beautyToast.html' %}
+<!-- Micro Tasks Option Container -->
+<h1 class="options_header">Micro Tasks Options</h1>
+<div class="ptc_options_body">
+  {% if mtasks_options %}
+  {% for p in mtasks_options %}
+  <div class="ptc_option_container">
+    
+    <div class="ptc_option">
+      <span class="ptc_option_header"> {{ p.option_name }} </span>
+      <div class="ptc_option_data">
+        
+        <p class="your_commission"> {{ p.your_commission }} </p>
+        <p class="minimum_views"> {{ p.minimum_views }} </p>
+        <p class="token_cost"> {{ p.token_cost }} </p>
+        <p class="extra_tokens_step"> {{ p.extra_tokens_per_step }} </p>
+        <p class="exp_per_step"> {{ p.exp_per_step }} </p>
+        
+      </div>
+      
+      <form action="{% url 'manager_mtasks_option_delete' p.uid %}" method="post" class="ptc_option_button_delete">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+      </form>
+    </div>
+    
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
+
+
+<!-- Form of Creating options -->
+<h1 class="options_header">Create Micro Tasks Options</h1>
+<form method="post" class="feature_form" action="{% url 'manager_mtasks_options' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Create Micro Tasks Option</span>
+  </div>
+  <label>
+    <input required type="text" class="input" name="option_name"/>
+    <span>Option Name</span>
+  </label>
+
+  <div class="input_fields">
+
+    <label>
+      <input required type="number" value="1" class="input" name="your_commission"/>
+      <span>Your commission(%)</span>
+    </label>
+
+    <label>
+      <input required type="number" value="1" class="input" name="minimum_views"/>
+      <span>Minimum views</span>
+    </label>
+
+    <label>
+      <input required type="number" value="1" class="input" name="token_cost"/>
+      <span>Token per view</span>
+    </label>
+
+    <label>
+      <input required type="number" value="1" class="input" name="extra_tokens_per_step"/>
+      <span>Extra Tokens per Step</span>
+    </label>
+
+    <label>
+      <input required type="number" value="1" class="input" name="exp_per_step"/>
+      <span>Exp per Step</span>
+    </label>
+
+  </div>
+    <button type="submit">Add</button>
+</form>
+
+
+<!-- Form of Status and Ads codes -->
+<form method="post" class="feature_form" action="{% url 'manager_mtasks' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Micro Tasks Status</span>
+    <input id="okayToEmail" type="checkbox" name="feature_checkbox" {% if feature_settings.is_on %} checked {% endif %} />
+    <label for="okayToEmail" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
+    <span>Title</span>
+  </label>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Feature Description:</label>
+      <textarea required rows="6"  type="text"  placeholder="Feature Description"  class="input01" name="feature_description">{{ feature_settings.feature_description }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Top Ads:</label>
+      <textarea rows="6" placeholder="Top Ads" class="input01" name="feature_top_ads">{{ feature_settings.top_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Bottom Ads:</label>
+      <textarea rows="6" placeholder="Bottom Ads" class="input01" name="feature_bottom_ads">{{ feature_settings.bottom_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Left Ads:</label>
+      <textarea rows="6" placeholder="Left Ads" class="input01" name="feature_left_ads">{{ feature_settings.left_ads }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Right Ads:</label>
+      <textarea rows="6" placeholder="Right Ads" class="input01" name="feature_right_ads">{{ feature_settings.right_ads }}</textarea>
+    </div>
+  </div>
+    <button type="submit">Update</button>
+</form>
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} {% endblock javascripts %}

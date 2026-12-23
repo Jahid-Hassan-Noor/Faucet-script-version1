@@ -1,0 +1,51 @@
+{% extends "manager/base.html" %}
+
+{% block title %} Offerwall Details {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/dashboard.css" />
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet" />
+{% endblock stylesheets %}
+{% block offerwall_active %}active{% endblock offerwall_active %}
+{% block page_name %}Offerwall Details{% endblock page_name %} 
+{% block content %} 
+
+{% include 'includes/beautyToast.html' %}
+
+<!-- Offerwall Details -->
+
+<div id="referral">
+  <div class="referral-img">
+    <img src="/static/img/offerwall/{{ offerwall.offerwall_image_with_extension }}" alt="Offerwall image" />
+  </div>
+
+  <div class="referral-details">
+      <h1>Details of the Pending Offerwall</h1>
+
+      <p class="referral-information">{{ pending_offerwall.other_details }}</p>
+      <input class="referral-link" id="referral-link" value="{{ pending_offerwall.offerwall_name }}" readonly>
+
+      <div class="referral-control">
+        <!-- Confirm Button -->
+        <a href="{% url 'manager_confirm_pending_offerwall' pending_offerwall.uid %}" class="referral-btn">
+          <i class='bx bxs-check-circle icon'></i>
+          <span class="copy-referral">Confirm</span>
+        </a>
+      </div>
+      <div class="referral-control">
+        <!-- Delete Button -->
+        <a href="{% url 'manager_delete_pending_offerwall' pending_offerwall.uid %}" class="delete-btn">
+            <i class='bx bxs-x-circle icon'></i>
+            <span class="delete-pending-offerwall">Delete</span>
+        </a>
+      </div>
+  </div>
+</div>
+
+
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} 
+{% endblock javascripts %}

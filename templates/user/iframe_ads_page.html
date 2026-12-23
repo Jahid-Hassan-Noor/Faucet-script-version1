@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iFrame Ads</title>
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="/static/css/user/ptc_ads_page.css">
+</head>
+<body>
+    <script src="/static/vendor/JQuery/JQuery.min.js"></script>
+    {% include 'includes/sweetalert.html' %}
+    <div class="ptc_ads_container">
+        <div class="ptc_header">iFrame Ads</div>
+            <form method="post" class="claim__ptc" id="ptc-claim-form">
+                {% csrf_token %}
+                <span class="hide__display" id="ptc-wait">{{ ptc_wait }}</span>
+                <input type="text" class="hide__display" name="user-uid" id="user-uid" value="{{ user_uid }}">
+                <input type="text" class="hide__display" name="ptc-uid" id="ptc-uid" value="{{ ptc_uid }}">
+                <button disabled type="submit" id="claim-button">Collect</button>
+                <a href='{% url "dashboard" %}' class="dashboard_btn" id="go-dashboard">Go Dashboard</a>
+            </form>
+    </div>
+    <div class="iframe">
+        <iframe src="{{ ptc_link }}" frameborder="0" class="iframe_display"></iframe>
+    </div>
+    <script src="/static/js/user/ptc_ads_page.js"></script>
+    <script type="text/javascript">
+
+    $(document).on('submit','#ptc-claim-form',function(e){
+        e.preventDefault();
+        $.ajax({
+            type:'POST',
+            url:'{% url "ptc_iframe_claim_page" %}',
+            data:
+            {
+                ptc_uid:$("#ptc-uid").val(),
+                user_uid:$("#user-uid").val(),
+                csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(message){
+                $('#claim-button').hide();
+                $('#go-dashboard').show();
+                Swal.fire({
+
+                    icon: message.icon_type,
+                    title: message.message_type,
+                    text: message.return_message,
+                });
+            }
+        })
+    });
+    let url = '{{ ptc_link }}';
+    $('#claim-button').click(() => {
+        let win = window.open(url, '_blank');
+        win.focus();
+    });
+    </script>
+</body>
+</html>

@@ -8,21 +8,35 @@
 <link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
 
 {% endblock stylesheets %}
-
 {% block createads_active %}active{% endblock createads_active %}
 {% block page_name %}Create Ads{% endblock page_name %}
-
 {% block content %}
 
 {% include 'includes/beautyToast.html' %}
 <!-- Check the status of the page -->
 {% if createads_status %}
 
+  <!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'createads' %}" class="section_buttons active">
+      <div class="withdrawals_head">
+        Create Ads
+      </div>
+  </a>
+  <a href="{% url 'manageads' %}" class="section_buttons">
+      <div class="withdrawals_head">
+        Manage Ads
+      </div>
+  </a>
+</div>
+
+
 <!-- Createads Option Container -->
 <h1 class="createads_header">Create Ads Options</h1>
+<h1 class="createads_header">iFrame Ads Options</h1>
 <div class="createads_options_body">
-    {% if createads_options %}
-    {% for p in createads_options %}
+    {% if iframe_ads_options %}
+    {% for p in iframe_ads_options %}
     <div class="createads_option_container">
         
       <div class="createads_option">
@@ -43,14 +57,37 @@
 
 <div class="ads-codes">{{ create_ads_before_create_new }}</div>
 
+<h1 class="createads_header">Window Ads Options</h1>
+<div class="createads_options_body">
+    {% if window_ads_options %}
+    {% for p in window_ads_options %}
+    <div class="createads_option_container">
+        
+      <div class="createads_option">
+          <span class="createads_option_header"> {{ p.option_name }} </span>
+          <div class="createads_option_data">
+    
+              <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
+              <p class="minimum_views"> {{ p.minimum_views }} </p>
+              <p class="token_cost"> {{ p.token_cost }} </p>
+    
+          </div>
+      </div>
+      
+    </div>
+    {% endfor %}
+    {% endif %}
+</div>
+
+
 <!-- Form of Creating New PTC Ads -->
 <form method="post" class="createads_form" action="{% url 'createads' %}">
     {% csrf_token %}
 
   <div class="form__status-check">
-    <span class="checkbox_text">Create New PTC Option</span>
+    <span class="checkbox_text">Create New iFrame AD</span>
   </div>
-
+  <input required type="hidden" name="ad_type" value="iframe"/>
   <label>
     <input required type="text" class="input ptc_title" name="ptc_title"/>
     <span>PTC Title</span>
@@ -69,8 +106,55 @@
     <select name="ptc_option_name">
     <option value="" hidden>Select Ads Option</option>
 
-      {% if createads_options %}
-      {% for p in createads_options %}
+      {% if iframe_ads_options %}
+      {% for p in iframe_ads_options %}
+      <option value="{{ p.option_name }}">{{ p.option_name }}</option>
+      {% endfor %}
+      {% endif %}
+
+    </select>
+  </div>
+
+
+    <label>
+      <input required type="number" value="1" class="input" name="total_views"/>
+      <span>Total views</span>
+    </label>
+
+  </div>
+    <button type="submit">Create</button>
+</form>
+
+
+<!-- Form of Creating New PTC Ads -->
+<form method="post" class="createads_form" action="{% url 'createads' %}">
+    {% csrf_token %}
+
+  <div class="form__status-check">
+    <span class="checkbox_text">Create New Window AD</span>
+  </div>
+
+  <input required type="hidden" name="ad_type" value="window"/>
+  <label>
+    <input required type="text" class="input ptc_title" name="ptc_title"/>
+    <span>PTC Title</span>
+  </label>
+
+  <label>
+    <textarea required rows="3"  type="text"  placeholder="Write your PTC ads's Description here."  class="input01" name="ptc_description"></textarea>
+  </label>
+
+  <label>
+    <textarea required rows="2"  type="text"  placeholder="Paste here the url. For example https://claimcrypto.cc"  class="input01" name="ptc_link"></textarea>
+  </label>
+
+  <div class="input_fields">
+  <div class="select_createads_option">
+    <select name="ptc_option_name">
+    <option value="" hidden>Select Ads Option</option>
+
+      {% if window_ads_options %}
+      {% for p in window_ads_options %}
       <option value="{{ p.option_name }}">{{ p.option_name }}</option>
       {% endfor %}
       {% endif %}
@@ -89,7 +173,7 @@
 </form>
 
 {% else %}
-{% include 'includes/under_maintenance.html' %}
+{% include 'includes/under_construction.html' %}
 {% endif %}
 {% endblock content %}
 

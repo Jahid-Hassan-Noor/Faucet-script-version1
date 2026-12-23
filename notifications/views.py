@@ -4,9 +4,7 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpResponseRedirect, HttpResponse
 from home.models import *
-# from manager_app.models import *
 from notifications.models import *
-# from user_app.views.views_common_functions import *
 
 # Create your views here.
 @staff_member_required(login_url='error500')
@@ -54,10 +52,7 @@ def send_notification_to_region(request):
 
         try:
             for user in selected_users:
-
-                print(user.username)
-
-                username = user.username
+                username = user.user.username
 
                 # Create new notification
                 create_new_notification = Notification( 

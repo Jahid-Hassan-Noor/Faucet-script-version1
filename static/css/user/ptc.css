@@ -63,7 +63,7 @@
 }
 
 .ptc__rewards .token_reward:after {
-  content: " Coins";
+  content: " Tokens";
   margin-left: 5px;
   font-size: 15px;
   font-weight: 300;
@@ -71,6 +71,27 @@
 
 .ptc__rewards .seconds_wait:after {
   content: " seconds";
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ptc__rewards .extra_tokens_step:after {
+  content: " + tokens/step";
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ptc__rewards .exp_per_step:after {
+  content: " exp/step";
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 300;
+}
+
+.ptc__rewards .steps:after {
+  content: " steps";
   margin-left: 5px;
   font-size: 15px;
   font-weight: 300;

@@ -11,11 +11,10 @@ def profile(request):
     user_uid = profile.uid
     level = profile.level
     exp = profile.exp
-    levelx = level - 1
 
     level_up_button = "hide"
-    if level < 25:
-        total_exp_required = 5 + 10*level*level + 5*(levelx)*level
+    if level < 99:
+        total_exp_required = (level+1)*10 + 10*level*level + 10*(level-1)*level
         exp_required_for_next_level = total_exp_required - exp
         level_message = "There will be upgrade button once you have enough exp points. Level up to earn more rewards."
         if exp >= total_exp_required:

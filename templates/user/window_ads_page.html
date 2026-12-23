@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window Ads</title>
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
+    <!-- Base CSS -->
+    <link rel="stylesheet" href="/static/css/user/ptc_ads_page.css">
+</head>
+<body>
+    <script src="/static/vendor/JQuery/JQuery.min.js"></script>
+    {% include 'includes/sweetalert.html' %}
+    <div class="ptc_ads_container">
+        <div class="ptc_header">Window Ads</div>
+        <button type="button" id="start-btn" class="dashboard_btn" onclick="startview( {{ ptc_watch_time }} , '{{ ptc_link }}')">Start Now</button>
+        <form method="post" class="claim__ptc" id="ptc-claim-form">
+            {% csrf_token %}
+            <input type="text" class="hide__display" name="user-uid" id="user-uid" value="{{ user_uid }}">
+            <input type="text" class="hide__display" name="ptc-uid" id="ptc-uid" value="{{ ptc_uid }}">
+            <button type="submit" id="claim-button">Collect</button>
+            <a href='{% url "dashboard" %}' class="dashboard_btn" id="go-dashboard">Go Dashboard</a>
+        </form>
+    </div>
+    {% comment %} <script src="/static/js/user/ptc_ads_page.js"></script> {% endcomment %}
+    <script type="text/javascript">
+
+        $('#claim-button').hide();
+        $('#go-dashboard').hide();
+
+        function startview(timer, url) {
+          myWindow = window.open(url);
+        
+          if (typeof myWindow == "undefined" || myWindow == null) {
+            alert(
+              "Ah Error! Looks like window is not opening at your device. Please reload this page."
+            );
+            return;
+          }
+          --timer;
+          const count = setInterval(() => {
+            if (timer < 0) {
+              $("#start-btn").css("display", "none");
+              document.title = "Ready To Claim!";
+              $('#claim-button').show();
+              clearInterval(count);
+            } else {
+              if (timer > 1) {
+                document.title = `${timer}`;
+                if (document.hasFocus()) {
+                  Swal.fire({
+                      icon: "warning",
+                      title: "Opps...!",
+                      text: "You leave the page or closed the ad! You have to stay on the website until timer end",
+                  });
+                  clearInterval(count);
+                $('#start-btn').hide();
+                $('#go-dashboard').show();
+                }
+              } else {
+                document.title = `${timer}`;
+              }
+              --timer;
+            }
+          }, 1000);
+        }
+
+    $(document).on('submit','#ptc-claim-form',function(e){
+        e.preventDefault();
+        $.ajax({
+            type:'POST',
+            url:'{% url "ptc_window_claim_page" %}',
+            data:
+            {
+                ptc_uid:$("#ptc-uid").val(),
+                user_uid:$("#user-uid").val(),
+                csrfmiddlewaretoken:$('input[name=csrfmiddlewaretoken]').val()
+            },
+            success: function(message){
+                document.title = "Successful!";
+                $('#start-btn').hide();
+                $('#claim-button').hide();
+                $('#go-dashboard').show();
+                Swal.fire({
+                    icon: message.icon_type,
+                    title: message.message_type,
+                    text: message.return_message,
+                });
+            }
+        })
+    });
+    </script>
+</body>
+</html>

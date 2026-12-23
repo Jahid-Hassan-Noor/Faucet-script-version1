@@ -1,0 +1,80 @@
+{% extends "user/base.html" %}
+
+{% block title %}iFrame ADs{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/ptc.css">
+
+{% endblock stylesheets %}
+{% block ptc_iframe_active %}active{% endblock ptc_iframe_active %}
+{% block page_name %}iFrame ADs{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature.is_on %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-help-circle'></i>
+        <span class="text">
+            <h3>{{ ptcs_left }}</h3>
+            <p>ADs left</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ level_bonus }}%</h3>
+            <h3 class="ptc_wait" id="ptc-wait">{{ ptc_wait }}</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ feature_ptc.top_ads }}</div>
+
+<!-- ptc Claim Container -->
+
+<div class="ptc_container">
+    
+    {% if available_ptcs %}
+    {% for p in available_ptcs %}
+    <div class="ptc">
+        <span class="ptc_header"> {{ p.ptc_title }} </span>
+        <p class="ptc_description"><i class='bx bx-send'></i>{{ p.ptc_description }}</p>
+        <div class="ptc__rewards">
+            <p class="token_reward"> {{ p.token_reward }} </p>
+            <p class="seconds_wait"> {{ p.seconds_to_watch }} </p>
+        </div>
+
+        <form action="{% url 'ptc_iframe_ads_page' p.uid %}" method="post" class="claim__ptc">
+            {% csrf_token %}
+            <input type="text" class="hide__input-display" name="user-uid" id="user-uid" value="{{ request.user.profile.uid }}">
+            <div class="claim__div">
+                <button type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bxs-gift'></i> Collect Rewards</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+</div>
+
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/ptc.js"></script>
+{% endblock javascripts %}

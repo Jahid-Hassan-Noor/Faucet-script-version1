@@ -25,7 +25,7 @@
                 PTC Ads
             </div>
         </a>
-        <a href="{% url 'manager_pending_ads' %}" class="section_buttons active">
+        <a href="#" class="section_buttons active">
             <div class="manageads_head">
                 Pending Ads
             </div>
@@ -36,6 +36,7 @@
         {% for i in pending_ads %}
         
         <div class="list_element">
+            <h2>AD Type: {{i.ad_type}} </h2>
             <h2>{{i.ptc_title}} </h2>
             <h3>{{i.ptc_link}} </h3>
             <span> {{i.ptc_description}} </span>
@@ -46,7 +47,7 @@
                     Approve
                 </div>
             </a>
-            <a href="{% url 'manager_delete_ptc_ads' i.uid %}" class="section_buttons">
+            <a href="{% url 'manager_delete_pending_ptc_ads' i.uid %}" class="section_buttons">
                 <div class="manageads_head">
                     Delete
                 </div>

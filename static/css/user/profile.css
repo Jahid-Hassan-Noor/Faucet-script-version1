@@ -23,6 +23,13 @@
   border: solid 5px var(--blue);
   border-radius: 50%;
 }
+
+#content .user__sb-img img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: solid 5px var(--blue);
+}
 #content .user__profile-text {
   padding: 20px;
   position: relative;

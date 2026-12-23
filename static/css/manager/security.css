@@ -1,3 +1,128 @@
+/* Block Browser section */
+.browser_container {
+  display: grid;
+  flex-direction: row;
+  position: relative;
+  margin-top: 20px;
+  justify-content: center;
+  align-items: center;
+}
+.browser_container h2 {
+  font-size:25px;
+  color:#888;
+  text-align:center;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+}
+.browser_container .list {
+  display:flex;
+  justify-content:center;
+  align-items: center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+.form-element {
+  position:relative;
+  width:100px;
+  height:100px;
+}
+.form-element input {
+  display:none;
+}
+.form-element label {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  cursor:pointer;
+  border:2px solid #ddd;
+  background:#fff;
+  box-shadow:0px 5px 20px 2px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:all 200ms ease-in-out;
+  border-radius:5px;
+}
+.form-element .icon {
+  margin-top:10px;
+  font-size:30px;
+  color:#555;
+  transition:all 200ms ease-in-out;
+}
+.form-element .title {
+  font-size:15px;
+  color:#555;
+  padding:5px 0px;
+  transition:all 200ms ease-in-out;
+}
+.form-element label:before {
+  content:"✓";
+  position:absolute;
+  width:18px;
+  height:18px;
+  top:8px;
+  left:8px;
+  background:#0d0df1;
+  color:#fff;
+  text-align:center;
+  line-height:18px;
+  font-size:14px;
+  font-weight:600;
+  border-radius:50%;
+  opacity:0;
+  transform:scale(0.5);
+  transition:all 200ms ease-in-out;
+}
+.form-element input:checked + label:before {
+  opacity:1;
+  transform:scale(1);
+}
+.form-element input:checked + label .icon {
+  color:#0d0df1;
+}
+.form-element input:checked + label .title {
+  color:#0d0df1;
+}
+.form-element input:checked + label {
+  border:2px solid #0d0df1;
+}
+
+.browser_container .actions {
+  margin: 0.75rem auto;
+}
+
+.browser_container .submit {
+  display: inline-flex;
+  padding: 10px 50px;
+  background-color: var(--red);
+  color: var(--light);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  justify-content: center;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  border-width: 1px;
+  border: 2px solid;
+  border-color: transparent;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.browser_container .submit:hover {
+  background-color: transparent;
+  color: var(--red);
+  border-color: var(--red);
+}
+
+
+
+
+
+
+
+
 /* Search Card  */
 .search_card {
   margin: auto;
@@ -102,7 +227,7 @@ form .input-field input {
 .search_card .search {
   display: inline-flex;
   padding: 0.5rem 1rem;
-  background-color: var(--green);
+  background-color: var(--red);
   color: var(--light);
   font-size: 1rem;
   line-height: 1.5rem;
@@ -112,9 +237,20 @@ form .input-field input {
   cursor: pointer;
   border-radius: 0.375rem;
   border-width: 1px;
+  border: 2px solid;
   border-color: transparent;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
+
+.search_card .search:hover {
+  background-color: transparent;
+  color: var(--red);
+  border-color: var(--red);
+}
+
+
+
+
 
 /* IP Addresses List  */
 .ip_address_list {
@@ -150,6 +286,10 @@ form .input-field input {
 
 .list_element .block_reason {
   margin: auto;
+  max-width: 600px;            /* Set a specific width for the filename container */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ip_list_element__btn {
@@ -256,4 +396,8 @@ form .input-field input {
     height: 25px;
     font-size: 10px;
   }
+
+.list_element .block_reason {
+  max-width: 150px;            /* Set a specific width for the filename container */
+}
 }

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ccpayment-site-verification" content="91a8651859745d25095a46fdda893cfa"/>
     <title>Home</title>
       <!-- Favicons -->
 <link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
@@ -17,11 +18,15 @@
 <link href="/static/vendor/aos/aos.css" rel="stylesheet">
 
 <!-- Template Main CSS File -->
-<link href="/static/css/home/home.css" rel="stylesheet">
+<link href="/static/css/home/index.css" rel="stylesheet">
+{% if website_status != "on" %}
+<link rel="stylesheet" href="/static/css/includes/css/under_development.css">
+{% endif %}
 
 </head>
-
-
+{% if anti_adblocker == "on" %}
+{% include 'includes/anti_adblocker.html' %}
+{% endif %}
 <body>
     
   <!-- ======= Header ======= -->
@@ -97,14 +102,13 @@
         <h2 class="home__title">Welcome to<br>{{ website_name }}</h2>
         {% include 'includes/sweetalert.html' %}
         <p class="home__description"> {{ website_description }} </p>
-
+        {% if website_status == "on" %}
         {% if user.is_authenticated %}
 
         <div class="home__buttons">
           <a href="{% url 'dashboard' %}" class="button button--dashboard button--flex">
             <i class='bx bxs-dashboard button__logged-icon'></i>
             Go to Dashboard
-          
           </a>
         </div>
 
@@ -118,8 +122,19 @@
           </a>
         </div>
         {% endif %}
+        {% else %}
+        <div class="home__buttons">
+          <a href="#" class="button button--dashboard button--flex">
+            <i class='bx bxs-wrench button__logged-icon'></i>
+            Under Maintenace
+          </a>
+        </div>
+        {% endif %}
       </div>
-    </div>      
+    </div>
+    {% if website_status != "on" %}
+    {% include 'includes/under_maintenance.html' %}
+    {% endif %}
     <div class="home__scroll" data-aos="zoom-in">
       <a href="#stats" class="home__scroll-button button--flex">
         <i class='bx bx-mouse home__scroll-mouse'></i>
@@ -228,7 +243,7 @@
             <tr>
               <td> {{ forloop.counter }} </td>
               <td> {{ w.username }} </td>
-              <td> <strong> {{ w.amount }} tokens </strong></td>                    
+              <td> <strong> {{ w.amount }} </strong></td>                    
               <td> <strong> {{ w.currency }} </strong></td>                    
             </tr>
             {% endfor %}

@@ -1,0 +1,81 @@
+{% extends "user/base.html" %}
+
+{% block title %}Micro Tasks{% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/ptc.css">
+
+{% endblock stylesheets %}
+{% block micro_tasks_active %}active{% endblock micro_tasks_active %}
+{% block page_name %}Micro Tasks{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_mt %}
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+    <li>
+        <i class='bx bxs-help-circle'></i>
+        <span class="text">
+            <h3>{{ mts_left }}</h3>
+            <p>Tasks left</p>
+        </span>
+    </li>
+    <li>
+        <i class='bx bxs-badge-dollar'></i>
+        <span class="text">
+            <h3 class="level_bonus">+{{ level_bonus }}%</h3>
+            <h3 class="ptc_wait" id="ptc-wait">{{ ptc_wait }}</h3>
+            <p>Level Bonus</p>
+        </span>
+    </li>
+</ul>
+
+<div class="ads-codes">{{ feature_mt.top_ads }}</div>
+
+<!-- ptc Claim Container -->
+
+<div class="ptc_container">
+    
+    {% if available_mts %}
+    {% for p in available_mts %}
+    <div class="ptc">
+        <span class="ptc_header"> {{ p.mt_title }} </span>
+        <p class="ptc_description"><i class='bx bx-send'></i>{{ p.mt_description }}</p>
+        <div class="ptc__rewards">
+            <p class="token_reward"> {{ p.token_reward }} </p>
+            <p class="steps"> {{ p.steps }} </p>
+            <p class="extra_tokens_step"> {{ p.extra_tokens_per_step }} </p>
+            <p class="exp_per_step"> {{ p.exp_per_step }} </p>
+        </div>
+
+        <form action="{% url 'micro_task_details' p.uid %}" method="post" class="claim__ptc">
+            {% csrf_token %}
+            <div class="claim__div">
+                <button type="submit" class="claim__button " id= "claim-button" >
+                    <span class="button__text" id="button-text"><i class='bx bx-send'></i> Start</span>
+                </button>
+            </div>
+        </form>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+</div>
+
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+<script src="/static/js/user/ptc.js"></script>
+{% endblock javascripts %}

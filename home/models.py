@@ -1,12 +1,12 @@
 from django.db import models
 from django.contrib.auth.models import User
-from user_app.models import Wallet
 from core.models import core_model
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.contrib.sites.models import Site
 import uuid
 from core.emails import *
+from django.utils.timezone import now
 
 # Create your models here.
 
@@ -15,35 +15,30 @@ class Profile(core_model):
     balance = models.FloatField(max_length=20 , default=0)
     advertiser_balance = models.FloatField(max_length=20 , default=0)
     energy = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
+    coupon = models.IntegerField(default=0 , blank=True, null=True)
     level = models.IntegerField(default=0 , blank=True, null=True)
     exp = models.IntegerField(default=0 , blank=True, null=True)
+    offerwall_points = models.IntegerField(default=0 , blank=True, null=True)
     faucetpay_email = models.CharField( max_length=100 , null=True , blank=True )
     cwallet_id = models.CharField( max_length=100 , null=True , blank=True )
+    total_deposit = models.IntegerField(default=0 , blank=True, null=True)
     ip_address = models.CharField( max_length=100 , null=True , blank=True )
     country = models.CharField( max_length=100 , null=True , blank=True )
     referral_rewards = models.FloatField(max_length=20 , default=0 , blank=True, null=True)
     referral_code = models.CharField( max_length=100 , null=True , blank=True )
-    referred_by = models.ForeignKey(User, on_delete= models.CASCADE, blank=True, null=True, related_name='ref_by')
+    referred_by = models.ForeignKey(User, on_delete=models.SET_NULL, blank=True, null=True, related_name='ref_by')
+    referrer_uid = models.CharField( max_length=150 , null=True , blank=True )
     is_email_verified = models.BooleanField(default=False)
     is_account_banned = models.BooleanField(default=False)
     email_token = models.CharField(max_length=100 , null=True , blank=True)
     password_reset_token = models.CharField(max_length=100 , null=True , blank=True)
     created_at = models.DateTimeField(auto_now_add=True, null=True, blank=True )
-    updated_at = models.DateTimeField(auto_now=True, null=True, blank=True )
-    last_manual_faucet_claim = models.IntegerField( default = 1683179400 )
-    last_auto_faucet_claim = models.IntegerField( default = 1683179400 )
-    last_short_faucet_claim = models.IntegerField( default = 1683179400 )
-    last_shortlink_claim = models.IntegerField( default = 1683179400 )
-    last_rps_played = models.IntegerField( default = 1683179400 )
-    last_ptc_claim = models.IntegerField( default = 1683179400 )
-    manual_faucet_wait = models.IntegerField( default = 1683179400 )
-    auto_faucet_wait = models.IntegerField( default = 1683179400 )
-    ptc_wait = models.IntegerField( default = 1683179400 )
-    short_faucet_violation_checker = models.IntegerField( default = 1683179400 )
-    shortlink_timeout = models.IntegerField( default = 1683179400 )
-    current_shortlink_secrete_token = models.CharField( max_length=100 , null=True , blank=True )
-    currently_claiming_shortlink = models.CharField(max_length=100 , null=True , blank=True)
+    updated_at = models.DateTimeField(default=now, editable=True)
+    last_daily_bonus_claim = models.DateTimeField(default=now, editable=True)
+    last_faucet_claim = models.DateTimeField(default=now, editable=True)
+    ptc_wait = models.DateTimeField(default=now, editable=True)
     currently_claiming_ptc = models.CharField(max_length=100 , null=True , blank=True)
+    profile_lock_until = models.DateTimeField(default=now, editable=True)
     
 
     def __str__(self):
@@ -79,11 +74,12 @@ def send_email_token( sender, instance , created , **kwargs):
                 email_token=email_token,
                 referral_code=email_token,
             )
-            Wallet.objects.create(
-                user=instance,
-            )
             email = instance.email
-            send_account_activation_email(email, email_token, current_site)
+
+            email_verification_setting = Setting.objects.get( setting_name = "email_verification" )
+            email_verification = email_verification_setting.setting_value
+            if email_verification == "on":
+                send_account_activation_email(email, email_token, current_site)
     except Exception as e:
         print(e)
 

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="ccpayment-site-verification" content="91a8651859745d25095a46fdda893cfa"/>
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/static/img/favicon.png" />
     
@@ -17,6 +18,8 @@
     {% block stylesheets %}{% endblock stylesheets %}
 	
 </head>
+
+
 <body>
 	<!-- SIDEBAR -->
 	<section class="sidebar" id="sidebar">
@@ -79,25 +82,31 @@
 					<span class="text">Manage Ads</span>
 				</a>
 			</li>
-
-			<li class="sidebar__section-title" data-text="Earn Tokens">Earning Section</li> 
-
-			<li class="{% block manual_faucet_active %}{% endblock manual_faucet_active %}">
-				<a href="{% url 'manager_manual_faucet' %}">
-					<i class='bx bxs-gift'></i>
-					<span class="text">Manual-Faucet</span>
+			<li class="{% block managetasks_active %}{% endblock managetasks_active %}">
+				<a href="{% url 'manager_manage_tasks' %}">
+					<i class='bx bx-edit'></i>
+					<span class="text">Manage Tasks</span>
 				</a>
 			</li>
-			<li class="{% block auto_faucet_active %}{% endblock auto_faucet_active %}">
-				<a href="{% url 'manager_auto_faucet' %}">
-					<i class='bx bxs-timer'></i>
-					<span class="text">Auto-Faucet</span>
+			<li class="{% block revenue_share_active %}{% endblock revenue_share_active %}">
+				<a href="{% url 'manager_revenue_share' %}">
+					<i class='bx bxs-offer'></i>
+					<span class="text">Revenue Share</span>
 				</a>
 			</li>
-			<li class="{% block short_faucet_active %}{% endblock short_faucet_active %}">
-				<a href="{% url 'manager_short_faucet' %}">
+
+			<li class="sidebar__section-title" data-text="Earn Tokens">Earning Sections</li> 
+
+			<li class="{% block daily_bonus_active %}{% endblock daily_bonus_active %}">
+				<a href="{% url 'manager_daily_bonus' %}">
+					<i class='bx bxs-calendar-check'></i>
+					<span class="text">Daily Bonus</span>
+				</a>
+			</li>
+			<li class="{% block faucet_active %}{% endblock faucet_active %}">
+				<a href="{% url 'manager_faucet' %}">
 					<i class='bx bxs-zap'></i>
-					<span class="text">Short-Faucet</span>
+					<span class="text">Faucet</span>
 				</a>
 			</li>
 			<li class="{% block shortlinks_active %}{% endblock shortlinks_active %}">
@@ -122,6 +131,18 @@
 				<a href="{% url 'manager_ptc' %}">
 					<i class='bx bx-show-alt'></i>
 					<span class="text">PTC</span>
+				</a>
+			</li>
+			<li class="{% block mt_active %}{% endblock mt_active %}">
+				<a href="{% url 'manager_mtasks' %}">
+					<i class='bx bx-task'></i>
+					<span class="text">Micro Tasks</span>
+				</a>
+			</li>
+			<li class="{% block lottery_active %}{% endblock lottery_active %}">
+				<a href="{% url 'manager_lottery' %}">
+					<i class='bx bxs-dice-3'></i>
+					<span class="text">Lottery</span>
 				</a>
 			</li>
 
@@ -195,26 +216,12 @@
 			<!-- ======= Footer ======= -->
 			<footer class="footer">
 				<div class="footer__bg">
-					<div class="footer__container container grid">
-						<div>
-							<h1 class="footer__title"> {{ website_name }} </h1>
-							<span class="footer__subtitle"> {{ website_description }} </span>
-						</div>
-				
-						<div class="footer__socials">
-							<a href="#telegram" target="_blank" class="footer__social">
-								<i class='bx bxl-telegram'></i>
-							</a>
-						</div>
-					</div>
-				
 					<p class="footer__copyright">
 				
 						Code with <i class='bx bxs-heart footer__love'></i> 
 						&#169; <span id="currentYear"></span> {{ website_name }}. All rights reserved.
 					
 					</p>
-					</div>
 				</div>
 			</footer>
 					

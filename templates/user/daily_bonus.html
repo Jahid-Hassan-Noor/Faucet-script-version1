@@ -1,0 +1,107 @@
+{% extends "user/base.html" %}
+
+{% block title %} Daily Bonus {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/daily_bonus.css" />
+{% endblock stylesheets %}
+{% block daily_bonus_active %}active{% endblock daily_bonus_active %}
+{% block page_name %}Daily Bonus{% endblock page_name %} 
+
+{% block content %} 
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_daily_bonus.is_on %}
+
+
+<!-- Daily Bonus timer Container -->
+
+<!-- Daily Bonus timer Container -->
+<div class="daily_bonus_timer_container">
+  <div class="daily_bonus_left">
+    <i class='bx bxs-stopwatch daily_bonus_timer_icon'></i>
+  </div>
+  <div id="daily_bonus_timer">
+    <h3 class="timer_from_model" id="timer-from-model">{{ time_left }}</h3>
+    <strong>Time left to Next Daily Bonus</strong>
+    <h2> {{ daily_coupon_reward }} Coupons</h2>
+    <div class="daily_bonus_counter">
+      <div class="daily_bonus_box">
+        <span id="hours"></span>
+        <p>Hours</p>
+      </div>
+      <div class="daily_bonus_box">
+        <span id="minutes"></span>
+        <p>Minutes</p>
+      </div>
+      <div class="daily_bonus_box">
+        <span id="seconds"></span>
+        <p>Seconds</p>
+      </div>
+    </div>
+    <form action="{% url 'daily_bonus' %}" method="post" id="claim_button" class="claim_button">
+      {% csrf_token %}
+      <button type="submit">Claim Now!</button>
+    </form>
+    <strong id="waiting_to_claim" ><i class='bx bx-send'></i>You have already claimed today's reward. Please come back tomorrow.</strong>
+    <P><i class='bx bx-send'></i>1 Coupon = {{ coupon_to_token }} Tokens</P>
+    <P><i class='bx bx-send'></i>1 Coupon = {{ coupon_to_energy }} Energy</P>
+    <P><i class='bx bx-send'></i>1 EXP Point = {{ exp_to_coupon }} Coupons</P>
+  </div>
+</div>
+
+
+
+<!-- Box of showing setting Data -->
+<ul class="box-info">
+  <li>
+    <i class='bx bxs-extension'></i>
+    <span class="text">
+      <h3>{{ coupon }}</h3>
+      <p>Your Coupons</p>
+    </span>
+  </li>
+</ul>
+
+<div class="ads-codes">{{ feature_daily_bonus.top_ads }}</div>
+
+<!-- Form of Converting coupos -->
+<form action="{% url 'convert_coupons' %}" method="post" class="convert_form">
+  {% csrf_token %}
+
+<div class="form__status-check">
+  <span class="checkbox_text">Redeem Coupons</span>
+</div>
+
+<label>
+  <input required type="number" value="{{ daily_coupon_reward }}" class="input amount" name="amount"/>
+  <span>Coupons</span>
+</label>
+
+
+<div class="select_convert_option">
+  <select name="reward">
+    <option value="" hidden>Select Reward</option>
+    <option value="token">Tokens</option>
+    <option value="exp">Exp Points</option>
+    <option value="energy">Energy</option>
+  </select>
+
+</div>
+  <button type="submit">Redeem</button>
+</form>
+
+<div class="ads-codes">{{ feature_daily_bonus.bottom_ads }}</div>
+  
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} 
+<script src="/static/js/user/daily_bonus.js"></script>
+{% endblock javascripts %}

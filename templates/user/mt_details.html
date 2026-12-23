@@ -1,0 +1,114 @@
+{% extends "user/base.html" %}
+
+{% block title %} Task Details {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/user/mt_details.css" />
+{% endblock stylesheets %}
+{% block micro_tasks_active %}active{% endblock micro_tasks_active %}
+{% block page_name %}Task Details{% endblock page_name %} 
+
+{% block content %} 
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_mt.is_on %}
+<div class="mt_details_container">
+  <div id="mt_details_timer">
+    <h3>{{ mt_title }}</h3>
+    <div class="mt_details_counter">
+      <div class="mt_details_box">
+        <span>{{ token_reward }}</span>
+        <p>Tokens</p>
+      </div>
+    </div>
+    <strong id="waiting_to_claim"><i class='bx bx-send'></i>{{ mt_description }}</strong>
+    <h3>Task Catagory: {{ mt_option_name }} </h3>
+    <div class="claim_button">
+      <button onclick="startTask()">Start Now!</button>
+    </div>
+    <P><i class='bx bx-send'></i>{{ steps }} Steps</P>
+    <P><i class='bx bx-send'></i>{{ exp_per_step }} exp/step</P>
+  </div>
+</div>
+
+<div class="ads-codes">{{ feature_mt.top_ads }}</div>
+
+<!-- Form of Converting coupos -->
+<div class="upload-container">
+  <div class="ads-codes">{{ feature_mt.left_ads }}</div>
+  <div class="submit-proof">
+  <form action="{% url 'submit_micro_task' %}" method="post" id="fileUploadForm" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="email">Enter the Required Proof</label>
+    <input type="text" id="email" name="text_proof" placeholder="Enter Proof" required>
+    <input type="text" name="user_uid" value="{{ request.user.profile.uid }}" style="display: none;">
+    <input type="text" name="mt_uid" value="{{ mt_uid }}" style="display: none;">
+    
+    <h3>Upload File</h3>
+    <div id="dropArea" class="drop-area">
+      <p>Drop files here</p>
+      <p>Or</p>
+      <button type="button" id="browseButton">Browse</button>
+      <input type="file" name="image" id="fileInput" {% if image_proof %} required {% endif %} style="display: none;">
+    </div>
+    
+    <div id="fileList" class="file-list"></div>
+
+    <button type="submit" id="sendButton">Submit</button>
+  </form>
+</div>
+  <div class="ads-codes">{{ feature_mt.right_ads }}</div>
+</div>
+  
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %}
+<script src="/static/vendor/JQuery/JQuery.min.js"></script>
+<script type="text/javascript">
+
+var url = '{{ mt_link }}';
+function startTask() {
+    var win = window.open(url, '_blank');
+    win.location;
+}
+document.getElementById("browseButton").addEventListener("click", () => {
+  document.getElementById("fileInput").click();
+});
+
+document.getElementById("fileInput").addEventListener("change", handleFiles);
+
+function handleFiles(event) {
+    const fileList = document.getElementById("fileList");
+    fileList.innerHTML = ""; // Clear previous list
+    Array.from(event.target.files).forEach(file => {
+        const fileItem = document.createElement("div");
+        fileItem.className = "file-item";
+
+        const fileName = document.createElement("div");
+        fileName.className = "file-name";
+        fileName.textContent = file.name;
+
+        const progressBar = document.createElement("div");
+        progressBar.className = "progress-bar";
+        progressBar.style.width = "0%";
+
+        fileItem.appendChild(fileName);
+        fileItem.appendChild(progressBar);
+        fileList.appendChild(fileItem);
+
+        // Mock progress update
+        setTimeout(() => {
+            progressBar.style.width = "100%";
+        }, 500);
+    });
+}
+
+  </script>
+{% endblock javascripts %}

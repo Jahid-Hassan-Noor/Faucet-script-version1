@@ -1,0 +1,109 @@
+{% extends "user/base.html" %}
+
+{% block title %} Lottery Tickets {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/all_feature_forms.css" />
+<link rel="stylesheet" href="/static/css/user/lottery.css" />
+{% endblock stylesheets %}
+{% block lottery_active %}active{% endblock lottery_active %}
+{% block page_name %}Lottery Tickets{% endblock page_name %} 
+
+{% block content %} 
+
+{% include 'includes/sweetalert.html' %}
+
+<!-- Check the status of the page -->
+{% if feature_lottery.is_on %}
+
+<!-- Buttons -->
+<div class="section_headers">
+  <a href="{% url 'lottery' %}" class="section_buttons">
+      <div>
+          Lottery
+      </div>
+  </a>
+  <a href="#" class="section_buttons active">
+      <div>
+          Lottery Tickets
+      </div>
+  </a>
+</div>
+
+
+<!-- buy lottery tickets Container -->
+{% if lottery_status == "running" %}
+
+<ul class="box-info">
+  <li>
+    <i class='bx bx-money'></i>
+    <span class="text">
+      <h3>{{ lottery_ticket_price }} Tokens</h3>
+      <p>Ticket Price</p>
+    </span>
+  </li>
+</ul>
+
+
+<form method="post" class="feature_form">
+  {% csrf_token %}
+<div class="form__status-check">
+  <span class="checkbox_text">Buy Tickets</span>
+</div>
+<label>
+  <input required type="number" class="input" name="tickets" value="3"/>
+  <span>Amount of Tickets</span>
+</label>
+  <button type="submit">Buy</button>
+</form>
+
+
+<div class="ads-codes">{{ feature_lottery.top_ads }}</div>
+<!--  Lottery Tickets -->
+
+<div class="pp__table container">   
+  <div class="table__header">
+    <h1>Your Lottery Tickets</h1>
+  </div>
+  <div class="table__body">
+    <table>
+        <thead>
+            <tr>
+                <th> Sr. No. </th>
+                <th> Lucky Number </th>
+            </tr>
+        </thead>
+        {% if user_tickets %}
+        <tbody>
+
+          {% for p in user_tickets %}
+
+            <tr>
+                <td> {{forloop.counter}} </td>
+                <td> <strong> {{p.lucky_number}} </strong></td>                        
+            </tr>
+            
+            {% endfor %}
+            
+        </tbody>
+        {% endif %}
+      </table>
+    </div>
+  </div> 
+  
+{% else %}
+<div class="disclaimer">
+  No Lottery program is running right now. But greater rewards coming soon...
+</div>
+{% endif %}
+{% else %}
+{% include 'includes/under_construction.html' %}
+{% endif %}
+
+{% endblock content %}
+
+<!-- Specific JS goes HERE -->
+{% block javascripts %} 
+
+{% endblock javascripts %}

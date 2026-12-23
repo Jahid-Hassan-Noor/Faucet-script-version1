@@ -1,0 +1,372 @@
+/* Lottery Container  */
+
+.daily_bonus_timer_container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+  box-shadow: 2px 2px 10px #aaaaaa;
+  border-radius: 10px;
+  background-color: var(--light);
+  color: var(--dark);
+  padding: 20px;
+}
+.daily_bonus_left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: azure;
+  border-radius: 5px;
+}
+.daily_bonus_timer_icon {
+  font-size: 200px;
+  padding: 30px;
+  color: #06dbca;
+}
+#daily_bonus_timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.daily_bonus_counter{
+  display: flex;
+  gap: 20px;
+  margin-top: 30px;
+}
+.daily_bonus_box{
+  background-color: #06dbca;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 5px;
+}
+.daily_bonus_box span{
+  font-size: 35px;
+}
+.daily_bonus_box p{
+  font-size: 20px;
+}
+
+
+/* Draw Button */
+
+.claim_button button {
+	margin: 1.5rem auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 17px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.claim_button button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--green);
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.claim_button button:hover {
+  color: #fff;
+}
+
+.claim_button button:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.claim_button button:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.claim_button button:active:before {
+  background: var(--green);
+  transition: background 0s;
+}
+
+.hide__input-display {
+  display: none;
+}
+
+
+
+/* Media Querries  */
+
+@media screen and (max-width: 900px) {
+  
+  .daily_bonus_timer_container {
+    grid-template-columns: 1fr;
+  }
+  
+}
+
+@media screen and (max-width: 576px) {
+
+  .daily_bonus_timer_icon {
+    font-size: 110px;
+    padding: 10px;
+    color: #06dbca;
+  }
+  
+  .daily_bonus_counter{
+    gap: 5px;
+  }
+  
+  .daily_bonus_box span{
+    font-size: 22px;
+  }
+  .daily_bonus_box p{
+    font-size: 12px;
+  }
+}
+
+
+
+/* Convert form starts from here  */
+
+.convert_form {
+  margin: 2rem 0;
+  flex-direction: column;
+  background-color: var(--light);
+  padding: 20px;
+  border-radius: 10px;
+}
+.convert_form .form__status-check {
+  display: flex;
+  margin-top: 1rem;
+  margin-bottom: 1.25em;
+  font-size: 25px;
+  align-items: center;
+  justify-content: center;
+}
+
+.convert_form .form__status-check > span {
+  color: var(--dark);
+  margin-right: 1.5rem;
+}
+
+.convert_form .input_fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 24px;
+  margin-top: 36px;
+}
+
+.convert_form label {
+  display: flex;
+  position: relative;
+}
+
+.convert_form label .amount {
+  margin-bottom: 20px;
+}
+
+.convert_form label .input {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.convert_form label .input + span {
+  position: absolute;
+  left: 10px;
+  top: 15px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.convert_form label .input:placeholder-shown + span {
+  top: 15px;
+  font-size: 0.9em;
+}
+
+.convert_form label .input:focus + span,
+.convert_form label .input:valid + span {
+  top: 30px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.convert_form label .input:valid + span {
+  color: var(--green);
+}
+
+.convert_form .input01 {
+  width: 100%;
+  padding: 10px 10px 20px 10px;
+  outline: 0;
+  margin: 5px 0;
+  border: 1px solid rgba(105, 105, 105, 0.397);
+  border-radius: 5px;
+}
+
+.convert_form label .input01 + span {
+  position: absolute;
+  left: 10px;
+  top: 50px;
+  color: grey;
+  font-size: 0.9em;
+  cursor: text;
+  transition: 0.3s ease;
+}
+
+.convert_form label .input01:placeholder-shown + span {
+  top: 40px;
+  font-size: 0.9em;
+}
+
+.convert_form label .input01:focus + span,
+.convert_form label .input01:valid + span {
+  top: 50px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+select {
+  appearance: none;
+  outline: 0;
+  border: 0;
+  box-shadow: none;
+  font-size: 20px;
+  flex: 1;
+  padding: 0 1em;
+  color: #fff;
+  background-color: #2c3e50;
+  cursor: pointer;
+}
+
+/* Remove IE arrow */
+select::-ms-expand {
+  display: none;
+}
+/* Custom Select wrapper */
+.select_convert_option {
+  background-color: #2c3e50;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  border-radius: 0.25em;
+  overflow: hidden;
+}
+/* Arrow */
+.select_convert_option::after {
+  content: "\25BC";
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1rem;
+  background-color: #34495e;
+  transition: 0.25s all ease;
+  pointer-events: none;
+}
+/* Transition */
+.select_convert_option:hover::after {
+  color: #f39c12;
+}
+
+.convert_form button {
+  margin: 1.5rem auto;
+  font-family: inherit;
+  display: flex;
+  width: 8rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  line-height: 2.5em;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  transition: color 0.5s;
+  z-index: 1;
+  font-size: 17px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.convert_form button:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--green);
+  height: 150px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.convert_form button:hover {
+  color: #fff;
+}
+
+.convert_form button:before {
+  top: 100%;
+  left: 100%;
+  transition: all 0.7s;
+}
+
+.convert_form button:hover:before {
+  top: -30px;
+  left: -30px;
+}
+
+.convert_form button:active:before {
+  background: var(--green);
+  transition: background 0s;
+}
+
+
+
+@media screen and (max-width: 780px) {
+  .convert_form .input_fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .convert_form .form__status-check {
+    font-size: 18px;
+  }
+  .convert_form .form__status-check > span {
+    color: var(--dark);
+    margin-right: 1rem;
+  }
+  .select_convert_option {
+    width: 100%;
+    height: 2rem;
+  }
+
+  .select_convert_option::after {
+    padding: 0.5rem;
+  }
+
+  select {
+    font-size: 15px;
+  }
+}
+

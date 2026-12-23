@@ -1,4 +1,13 @@
 /* ptc_option Container  */
+#content .options_header {
+  margin-top: 36px;
+  color: var(--dark);
+  background-color: var(--light);
+  border-radius: 20px;
+  text-align: center;
+  padding: 5px;
+}
+
 #content .ptc_options_body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -79,6 +88,20 @@
 .ptc_option_data .minimum_views:after {
   content: "minimum views";
   margin-left: 2px;
+  font-size: 12px;
+  font-weight: 300;
+}
+
+.ptc_option_data .extra_tokens_step:after {
+  content: " + tokens/step";
+  margin-left: 5px;
+  font-size: 12px;
+  font-weight: 300;
+}
+
+.ptc_option_data .exp_per_step:after {
+  content: " exp/step";
+  margin-left: 5px;
   font-size: 12px;
   font-weight: 300;
 }

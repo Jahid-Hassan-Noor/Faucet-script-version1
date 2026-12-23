@@ -14,42 +14,80 @@
 
 {% include 'includes/beautyToast.html' %}
 
-<!-- PTC Option Container -->
+<h1 class="options_header">PTC Ads Options</h1>
+<!-- PTC Iframe Ads Option Container -->
+<h1 class="options_header">iFrame Ads Options</h1>
 <div class="ptc_options_body">
-{% if ptc_options %}
-{% for p in ptc_options %}
-<div class="ptc_option_container">
+  {% if iframe_ads_options %}
+  {% for p in iframe_ads_options %}
+  <div class="ptc_option_container">
     
-  <div class="ptc_option">
+    <div class="ptc_option">
       <span class="ptc_option_header"> {{ p.option_name }} </span>
       <div class="ptc_option_data">
-
-          <p class="your_commission"> {{ p.your_commission }} </p>
-          <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
-          <p class="minimum_views"> {{ p.minimum_views }} </p>
-          <p class="token_cost"> {{ p.token_cost }} </p>
-
+        
+        <p class="your_commission"> {{ p.your_commission }} </p>
+        <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
+        <p class="minimum_views"> {{ p.minimum_views }} </p>
+        <p class="token_cost"> {{ p.token_cost }} </p>
+        
       </div>
-
-      <form action="{% url 'manager_ptc_option_delete' p.uid %}" method="post" class="ptc_option_button_delete">
-          {% csrf_token %}
-          <button type="submit">Delete</button>
+      
+      <form action="{% url 'manager_ptc_option_delete' "iframe" p.uid %}" method="post" class="ptc_option_button_delete">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
       </form>
+    </div>
+    
   </div>
-  
-</div>
-{% endfor %}
-{% endif %}
+  {% endfor %}
+  {% endif %}
 </div>
 
-
+<!-- PTC Window Ads Option Container -->
+<h1 class="options_header">Window Ads Options</h1>
+<div class="ptc_options_body">
+  {% if window_ads_options %}
+  {% for p in window_ads_options %}
+  <div class="ptc_option_container">
+    
+    <div class="ptc_option">
+      <span class="ptc_option_header"> {{ p.option_name }} </span>
+      <div class="ptc_option_data">
+        
+        <p class="your_commission"> {{ p.your_commission }} </p>
+        <p class="seconds_to_watch"> {{ p.seconds_to_watch }} </p>
+        <p class="minimum_views"> {{ p.minimum_views }} </p>
+        <p class="token_cost"> {{ p.token_cost }} </p>
+        
+      </div>
+      
+      <form action="{% url 'manager_ptc_option_delete' "window" p.uid %}" method="post" class="ptc_option_button_delete">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+      </form>
+    </div>
+    
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
 
 <!-- Form of Creating PTC optios -->
+<h1 class="options_header">Create PTC Ads Options</h1>
 <form method="post" class="feature_form" action="{% url 'manager_ptc_options' %}">
     {% csrf_token %}
 
   <div class="form__status-check">
-    <span class="checkbox_text">Create New PTC Option</span>
+    <span class="checkbox_text">Create PTC Ads Option</span>
+  </div>
+  <div class="form__status-check">
+    <span class="checkbox_text">iFrame</span>
+    <input id="iframe-ad" checked="checked" type="radio" name="ad_type" value="iframe"/>
+  </div>
+  <div class="form__status-check">
+    <span class="checkbox_text">Window</span>
+    <input id="window-ad" type="radio" name="ad_type" value="window"/>
   </div>
 
   <label>
@@ -61,7 +99,7 @@
 
     <label>
       <input required type="number" value="1" class="input" name="your_commission"/>
-      <span>Your commission</span>
+      <span>Your commission(%)</span>
     </label>
 
     <label>
@@ -84,6 +122,57 @@
 </form>
 
 
+<!-- Form of Extra PTCs -->
+<form method="post" class="feature_form" action="{% url 'manager_extraptc_update_settings' %}">
+    {% csrf_token %}
+  <div class="form__status-check">
+    <span class="checkbox_text">Bitcotasks Status</span>
+    <input id="bitcotasks_statusid" type="checkbox" name="bitcotasks_status" {% if bitcotasks_status == "on" %} checked {% endif %} />
+    <label for="bitcotasks_statusid" class="checkbox_level"> is on </label>
+  </div>
+  <div class="form__status-check">
+    <span class="checkbox_text">Offerwallme Status</span>
+    <input id="offerwallme_statusid" type="checkbox" name="offerwallme_status" {% if offerwallme_status == "on" %} checked {% endif %} />
+    <label for="offerwallme_statusid" class="checkbox_level"> is on </label>
+  </div>
+  <label>
+    <input required type="number" class="input" name="extraptc_exp" value="{{ extraptc_exp }}"/>
+    <span>Extra PTC EXP Reward</span>
+  </label>
+  <div class="input_fields">
+    <div class="form_textarea">
+      <label>Bitcotasks PTC API</label>
+      <textarea rows="6" placeholder="Bitcotasks PTC API" class="input01" name="bitcotasks_ptcapi">{{ bitcotasks_ptcapi }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Bitcotasks API Key</label>
+      <textarea rows="6" placeholder="Bitcotasks API Key" class="input01" name="bitcotasks_api_key">{{ bitcotasks_api_key }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Bitcotasks Secret Key</label>
+      <textarea rows="6" placeholder="Bitcotasks Secret Key" class="input01" name="bitcotasks_secret_key">{{ bitcotasks_secret_key }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Offerwallme PTC API</label>
+      <textarea rows="6" placeholder="Offerwallme PTC API" class="input01" name="offerwallme_ptcapi">{{ offerwallme_ptcapi }}</textarea>
+    </div>
+
+    <div class="form_textarea">
+      <label>Offerwallme API Key</label>
+      <textarea rows="6" placeholder="Offerwallme API Key" class="input01" name="offerwallme_api_key">{{ offerwallme_api_key }}</textarea>
+    </div>
+    
+    <div class="form_textarea">
+      <label>Offerwallme Secret Key</label>
+      <textarea rows="6" placeholder="Offerwallme Secret Key" class="input01" name="offerwallme_secret_key">{{ offerwallme_secret_key }}</textarea>
+    </div>
+  </div>
+  <button type="submit">Update</button>
+</form>
+
 <!-- Form of Status and Ads codes -->
 <form method="post" class="feature_form" action="{% url 'manager_ptc' %}">
     {% csrf_token %}
@@ -95,6 +184,10 @@
   <label>
     <input required type="text" class="input" name="feature_title" value="{{ feature_settings.feature_title }}"/>
     <span>Title</span>
+  </label>
+  <label>
+    <input required type="number" class="input" name="ptc_exp" value="{{ ptc_exp }}"/>
+    <span>PTC EXP Reward</span>
   </label>
   <div class="input_fields">
     <div class="form_textarea">

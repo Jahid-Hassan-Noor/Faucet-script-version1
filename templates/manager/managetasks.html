@@ -1,0 +1,149 @@
+{% extends "manager/base.html" %}
+
+{% block title %} Manage Micro Tasks {% endblock title %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/manager/manageads.css">
+<link href="/static/vendor/beautyToast/beautyToast.css" rel="stylesheet">
+
+{% endblock stylesheets %}
+{% block managetasks_active %}active{% endblock managetasks_active %}
+{% block page_name %}Manage Micro Tasks{% endblock page_name %}
+
+{% block content %}
+
+{% include 'includes/beautyToast.html' %}
+
+
+<!-- Manageads -->
+<div class="manageads">
+    <!-- Buttons -->
+    <div class="section_headers">
+        <a href="#" class="section_buttons active">
+            <div class="manageads_head">
+                Micro Tasks
+            </div>
+        </a>
+        <a href="{% url 'manager_pending_tasks' %}" class="section_buttons">
+            <div class="manageads_head">
+                Pending Tasks
+            </div>
+        </a>
+    </div>
+    <div class="list_element_container">
+        {% if approved_tasks %}
+        {% for i in approved_tasks %}
+        
+        <div class="list_element">
+            <h2>Publisher: {{i.username}} </h2>
+            <h2>{{i.mt_title}} </h2>
+            <h3>{{i.mt_link}} </h3>
+            <span> {{i.mt_description}} </span>
+            <h2> {{i.mt_option_name}} </h2>
+            <h3> {{i.views_left}}/{{i.total_views}} views left</h3>
+            <h3> {{i.token_reward}} Tokens/view </h3>
+            {% if i.repeat_in == 0 %}
+            <h3> One-time Task</h3>
+            {% elif i.repeat_in == 1 %}
+            <h3> Repeat everyday</h3>
+            {% else  %}
+            <h3> Repeat every {{i.repeat_in}} Days</h3>
+            {% endif %}
+            {% if i.image_proof %}
+            <h3>Image Proof Required</h3>
+            {% else  %}
+            <h3>Image Proof Optional</h3>
+            {% endif %}
+            <h3> {{i.total_submissions}} submissions</h3>
+            <h3> {{i.accepted_submissions}} accepted</h3>
+            <h3> {{i.rejected_submissions}} rejected</h3>
+            <a href="{% url 'manager_delete_task' i.uid %}" class="section_buttons">
+                <div class="manageads_head">
+                    Delete
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination_label">Page: {{ approved_tasks.number }}/{{ approved_tasks.paginator.num_pages }} </div>
+        <div class="pagination_container">
+            {% if users.has_previous %}
+                <a href="?page=1">
+                    <button class="button">
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+                <a href="?page={{ users.previous_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                {% else %}
+                
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevrons-left'></i>
+                    </button>
+                </a>
+        
+                <a href="#">
+                    <button class="button" disabled>
+                        <i class='bx bx-chevron-left'></i>
+                    </button>
+                </a>
+                
+                {% endif %}
+        
+                {% for num_page in approved_tasks.paginator.page_range %}
+                    {% if approved_tasks.number == num_page %}
+                        <div class="links">
+                            <a href="#" class="link active"> {{ num_page }} </a>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+        
+                {% if approved_tasks.has_next %}
+                <a href="?page={{ users.next_page_number }}">
+                    <button class="button">
+                        <i class='bx bx-chevron-right'></i>
+                    </button>
+                </a>
+                
+                <a href="?page={{ users.paginator.num_pages }}">
+                    <button class="button">
+                        <i class='bx bx-chevrons-right'></i>
+                    </button>
+                </a>
+        
+                {% else %}
+                
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevron-right'></i>
+                </button>
+                </a>
+        
+                <a href="#">
+                <button class="button" disabled>
+                    <i class='bx bx-chevrons-right'></i>
+                </button>
+                </a>
+    
+            {% endif %}
+    
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+
+
+<!-- Specific JS goes HERE --> 
+{% block javascripts %}
+
+{% endblock javascripts %}
